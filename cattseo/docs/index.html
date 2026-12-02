@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CattSEO – Documentation</title>
+<style>
+/*
+ * Contents: 1. Colors  2. Layout  3. Navigation  4. Text  5. Boxes and tables  6. Small screens
+ */
+/* 1. Colors */
+:root{--bg:#fff;--fg:#1d2327;--muted:#50575e;--line:#dcdcde;--soft:#f6f7f7;--accent:#2563eb;--ok:#1a7f37;--warn:#9a6700}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e8eaed;--muted:#a0a6ad;--line:#33373d;--soft:#1f2227;--accent:#7aa7ff;--ok:#56c26b;--warn:#e3b341}}
+/* 2. Layout */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{display:grid;grid-template-columns:250px 1fr;max-width:1160px;margin:0 auto}
+main{padding:40px 48px 80px;min-width:0}
+/* 3. Navigation */
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:40px 20px;border-right:1px solid var(--line)}
+nav b{display:block;font-size:20px;margin-bottom:4px}
+nav small{color:var(--muted)}
+nav ol{list-style:none;padding:0;margin:24px 0 0}
+nav li{margin:2px 0}
+nav a{display:block;padding:5px 10px;border-radius:6px;color:var(--fg);text-decoration:none;font-size:15px}
+nav a:hover{background:var(--soft)}
+/* 4. Text */
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+h2{font-size:24px;margin:56px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 8px}
+p,li{max-width:72ch}
+a{color:var(--accent)}
+code,kbd{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto}
+pre code{background:none;border:0;padding:0}
+.lead{font-size:18px;color:var(--muted);margin-top:0}
+/* 5. Boxes and tables */
+.note{border-left:4px solid var(--accent);background:var(--soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.note.warn{border-color:var(--warn)}
+.note.ok{border-color:var(--ok)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:8px 10px}
+th{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card b{display:block;margin-bottom:4px}
+/* 6. Small screens */
+@media (max-width:820px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:24px 16px}main{padding:24px 16px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Contents">
+	<b>CattSEO</b>
+	<small>Version 1.0 · Morcatt Labs</small>
+	<ol>
+		<li><a href="#overview">What it does</a></li>
+		<li><a href="#requirements">Requirements</a></li>
+		<li><a href="#install">Installation</a></li>
+		<li><a href="#licence">Licence and updates</a></li>
+		<li><a href="#languages">1. Languages</a></li>
+		<li><a href="#switcher">2. Language switcher</a></li>
+		<li><a href="#translate">3. Translating</a></li>
+		<li><a href="#addresses">4. Translated addresses</a></li>
+		<li><a href="#seo">5. SEO per language</a></li>
+		<li><a href="#check">6. Overview checks</a></li>
+		<li><a href="#sitemaps">Sitemaps and hreflang</a></li>
+		<li><a href="#machine">Automatic translation</a></li>
+		<li><a href="#import">Moving from another plugin</a></li>
+		<li><a href="#tools">Export, import, uninstall</a></li>
+		<li><a href="#woocommerce">WooCommerce</a></li>
+		<li><a href="#packs">Theme and plugin texts</a></li>
+		<li><a href="#speed">Speed and caching</a></li>
+		<li><a href="#developers">For developers</a></li>
+		<li><a href="#faq">FAQ</a></li>
+		<li><a href="#support">Support</a></li>
+	</ol>
+</nav>
+<main>
+<h1>CattSEO documentation</h1>
+<p class="lead">Multilingual SEO for WordPress that stays light: your site in several languages, translated on the server from a dictionary you own, with nothing extra loaded in your visitors' browsers.</p>
+
+<h2 id="overview">What it does</h2>
+<div class="grid">
+	<div class="card"><b>Language addresses</b>Main language at <code>/page/</code>, others at <code>/ru/page/</code> or a translated address like <code>/ru/o-nas/</code>.</div>
+	<div class="card"><b>Search engines</b>hreflang + x-default, translated canonical, title, description, Open Graph and sitemaps.</div>
+	<div class="card"><b>Your dictionary</b>Every text translated once, by you or by DeepL / Google with your own key. Reused everywhere.</div>
+	<div class="card"><b>Checks</b>One click checks every page in every language and tells you what to fix, with a link to the place.</div>
+</div>
+<p>Links, menus, canonical, <code>og:url</code>, feeds, <code>&lt;html lang&gt;</code> and theme / plugin texts all follow the visitor's language automatically.</p>
+
+<h2 id="requirements">Requirements</h2>
+<ul>
+	<li>WordPress 6.0 or newer (tested up to 7.1), PHP 7.4 or newer, MySQL 5.7+ / MariaDB 10.3+.</li>
+	<li>Pretty permalinks (Settings → Permalinks: anything except "Plain").</li>
+	<li>Works with any theme and with or without an SEO plugin (Rank Math and Yoast SEO are supported directly).</li>
+	<li>Only one multilingual plugin can rewrite addresses at a time. While WPML, Polylang, TranslatePress or Weglot is active, CattSEO waits (see <a href="#import">Moving from another plugin</a>).</li>
+</ul>
+
+<h2 id="install">Installation</h2>
+<ol>
+	<li>Go to <b>Plugins → Add New → Upload Plugin</b>, choose <code>cattseo.zip</code>, then <b>Install Now</b> and <b>Activate</b>.</li>
+	<li>A new menu item, <b>CattSEO</b>, appears in the admin sidebar.</li>
+	<li>Follow steps 1–6 below. The whole setup takes about ten minutes, plus the time to translate.</li>
+</ol>
+<div class="note">The admin screens are available in English, Romanian and Russian. They follow the language of your WordPress profile (Users → Profile → Language).</div>
+
+<h2 id="licence">Licence and updates</h2>
+<p>After activation, CattSEO asks for your licence key (it is in your purchase email and in your customer account). Once the key is active, updates appear in <b>Dashboard → Updates</b> like for any plugin, and <b>CattSEO → Account</b> shows your licence, plan and invoices.</p>
+<ul>
+	<li>Licences and updates are handled by Freemius. Its code runs only in the admin and in scheduled tasks; nothing is added to your visitors' pages.</li>
+	<li>Moving a site? Deactivate the licence in <b>CattSEO → Account</b> on the old site, then activate it on the new one.</li>
+</ul>
+
+<h2 id="languages">1. Languages</h2>
+<p><b>CattSEO → Languages.</b> The main language is the one your content is written in; it has no prefix in the address. Add each extra language:</p>
+<table>
+	<tr><th>Field</th><th>Example</th><th>What it is</th></tr>
+	<tr><td>URL code</td><td><code>ru</code></td><td>The prefix in the address: <code>/ru/</code>. Lowercase letters only.</td></tr>
+	<tr><td>WordPress locale</td><td><code>ru_RU</code></td><td>Used for <code>&lt;html lang&gt;</code>, <code>og:locale</code> and the theme / plugin translations.</td></tr>
+	<tr><td>Name</td><td>Русский</td><td>Shown to visitors; write it in its own language.</td></tr>
+	<tr><td>Short</td><td>RU</td><td>Shown in the compact switcher.</td></tr>
+	<tr><td>Published</td><td>✓</td><td>Untick to prepare a language before launch: you can translate it, but its addresses, switcher and hreflang stay off until you tick it.</td></tr>
+</table>
+<p>Options on the same screen: add translated addresses to the sitemap, use translated addresses, translate image alt texts.</p>
+
+<h2 id="switcher">2. Language switcher</h2>
+<h3>In a menu (recommended)</h3>
+<p><b>Appearance → Menus</b> → box <b>Languages (CattSEO)</b> → tick <b>Opposite language</b> → <b>Add to Menu</b>. With two languages it shows the short name of the other one (for example <b>RU</b> on English pages, <b>EN</b> on Russian pages) and always links to the same page in that language.</p>
+<h3>Anywhere else</h3>
+<p>Use the shortcode <code>[cattseo_switcher]</code> in a block, widget or template. It prints a link to the current page in every other language, with the classes <code>cattseo-lang</code> and <code>cattseo-lang-ru</code> for styling.</p>
+
+<h2 id="translate">3. Translating</h2>
+<p><b>CattSEO → Translations</b> is your dictionary: the original on the left, the translation on the right.</p>
+<ol>
+	<li>Press <b>Scan the whole site</b>. CattSEO opens every page, post and category like a visitor and collects its texts.</li>
+	<li>Choose a page in the filter (or "All pages") and write the translations. <b>Save translations</b>.</li>
+	<li>Open <b>View translated page</b> to see the result.</li>
+</ol>
+<h3>Statuses</h3>
+<table>
+	<tr><th>Status</th><th>Meaning</th></tr>
+	<tr><td>Not translated</td><td>The original is shown in the other language for now.</td></tr>
+	<tr><td>Translated</td><td>Written or checked by a person.</td></tr>
+	<tr><td>Automatic, to review</td><td>Filled by DeepL / Google; check it when you can.</td></tr>
+	<tr><td>Stays the same</td><td>Names, brands, prices, phone numbers, quotes. Counted as done; the original is shown. <b>Mark … as "stays the same"</b> suggests them for you.</td></tr>
+	<tr><td>Archived</td><td>Texts the last full scan no longer found on any page. Kept in the database, can be brought back.</td></tr>
+</table>
+<h3>Text types</h3>
+<ul>
+	<li><b>Page text</b> – everything in the HTML: text, <code>title</code>, <code>alt</code>, <code>aria-label</code>, <code>placeholder</code>, button values, <code>&lt;title&gt;</code>, meta description, Open Graph and Twitter texts.</li>
+	<li><b>Text from scripts</b> – texts a script writes into the page after it loads (pop-ups, counters). Add them by hand with this type. A tiny script with their translations (under 1&nbsp;KB) is then loaded on translated pages only; nothing is loaded when there are none.</li>
+	<li><b>Theme / plugin texts</b> – texts that come from WordPress translations (<code>__()</code>), by text domain.</li>
+</ul>
+<div class="note">Changed a page in the main language? Open it in the editor filter and press <b>Scan this page</b>: new texts appear as "Not translated", unchanged ones keep their translation.</div>
+<p>To keep part of a page untranslated, add the attribute <code>data-no-translation</code> to its HTML element (for example with "Additional CSS class(es)" → HTML anchor or a Custom HTML block).</p>
+
+<h2 id="addresses">4. Translated addresses</h2>
+<p><b>CattSEO → Addresses.</b> Each page and post can have its own address in each language, written with Latin letters, for example <code>/ru/o-nas/</code> instead of <code>/ru/about-us/</code>.</p>
+<ul>
+	<li><b>Fill the empty ones with suggestions</b> creates addresses from the translated titles, with automatic transliteration from Cyrillic. Review them, then <b>Save addresses</b>.</li>
+	<li>Old addresses keep working: they redirect with <b>301</b> to the new ones, so nothing already indexed by Google is lost. If you change a translated address later, the previous one redirects too.</li>
+	<li>Addresses already used by another page, reserved WordPress words and language codes are refused, with a message.</li>
+	<li>An empty field keeps the main-language address with the prefix (<code>/ru/about-us/</code>).</li>
+</ul>
+<div class="note ok">Add a new page later? Set its translated address here; until then it works at <code>/ru/its-main-address/</code>.</div>
+
+<h2 id="seo">5. SEO per language</h2>
+<p><b>CattSEO → SEO</b> lists every page with its main-language title and description (from your SEO plugin) and, next to them, the ones for each language.</p>
+<ul>
+	<li>Live counters: titles 30–60 characters, descriptions 120–160. Yellow means a little outside the range, red means too long or empty.</li>
+	<li>Duplicates between pages are flagged.</li>
+	<li>An empty field uses the dictionary translation of the main-language text (shown in grey).</li>
+	<li>The texts go into <code>&lt;title&gt;</code>, meta description, <code>og:title</code>, <code>og:description</code>, <code>twitter:*</code>. If a page has no meta description at all, one is added.</li>
+</ul>
+
+<h2 id="check">6. Overview checks</h2>
+<p><b>CattSEO → Overview → Check now</b> opens every page in every language once, like a visitor, with a progress bar (about 20 pages in 25 seconds). Visitors are not affected. For each page it checks:</p>
+<ul>
+	<li>the page opens (200), the language attribute, canonical, hreflang for each language and x-default, noindex;</li>
+	<li>title and description: missing, too short, too long, duplicated, still in the main language;</li>
+	<li>one H1, image alt texts, texts left untranslated, a missing translated address, texts waiting in the editor.</li>
+</ul>
+<p>Every finding has a link to the place where it is fixed. Cards at the top show, per language, how much is translated and how many pages have no problems. You can also turn on a check every night at 03:30.</p>
+
+<h2 id="sitemaps">Sitemaps and hreflang</h2>
+<table>
+	<tr><th>Sitemap</th><th>What CattSEO adds</th></tr>
+	<tr><td>WordPress core (<code>/wp-sitemap.xml</code>)</td><td>A sitemap per language, e.g. <code>/wp-sitemap-cattseo-ru-1.xml</code>, with every translated address.</td></tr>
+	<tr><td>Rank Math (<code>/sitemap_index.xml</code>)</td><td>Translated addresses in the same sitemaps, each with <code>xhtml:link</code> hreflang alternates.</td></tr>
+	<tr><td>Yoast SEO (<code>/sitemap_index.xml</code>)</td><td>The same as Rank Math.</td></tr>
+</table>
+<p>Every page also gets <code>&lt;link rel="alternate" hreflang="…"&gt;</code> tags for each published language plus <code>x-default</code> (the main language).</p>
+<div class="note">Rank Math caches its sitemaps. If a new page does not show up, open Rank Math → Sitemap Settings, save once, and reload the sitemap.</div>
+
+<h2 id="machine">Automatic translation (optional)</h2>
+<p><b>CattSEO → Automatic translation:</b> choose DeepL or Google Cloud Translation and paste your own API key. A button then appears in the editor: <b>Translate the empty ones on this screen automatically</b>.</p>
+<ul>
+	<li>Requests go to the service only when you press that button, never from visitors' pages.</li>
+	<li>Results are marked "Automatic, to review".</li>
+	<li>DeepL Free keys (ending in <code>:fx</code>) are detected automatically.</li>
+	<li>The key is never included in exports.</li>
+</ul>
+
+<h2 id="import">Moving from another plugin</h2>
+<p>CattSEO does not need any other plugin. If you already use <b>TranslatePress</b>, an importer brings your translations over:</p>
+<ol>
+	<li>Make a full backup of the site.</li>
+	<li>Install and activate CattSEO. While TranslatePress is active, CattSEO waits: it does not change any address.</li>
+	<li>Open <b>CattSEO → Import</b>, check the numbers, press <b>Import translations</b>. TranslatePress data is only read, never changed.</li>
+	<li>Deactivate TranslatePress. CattSEO takes over at once; its language switchers in your menus become CattSEO switchers (same menu items).</li>
+	<li>Clear your page cache, then run <b>Overview → Check now</b>.</li>
+</ol>
+<p>To go back, deactivate CattSEO and activate TranslatePress again: its menu switchers come back too. With WPML, Polylang or Weglot active, CattSEO also waits; import from them is not available yet.</p>
+
+<h2 id="tools">Export, import, uninstall</h2>
+<p><b>CattSEO → Tools.</b></p>
+<ul>
+	<li><b>Export</b> downloads a <code>.json</code> file with any of: languages and settings, translated addresses and SEO texts, the whole dictionary. API keys are never exported.</li>
+	<li><b>Import</b> reads such a file on this or another copy of the site (staging, a moved site). Pages are matched by their main-language address, so different post IDs do not matter. Existing translations are kept unless you tick "Replace translations that already exist here".</li>
+	<li><b>When CattSEO is deleted</b>: by default all data is kept, so reinstalling brings everything back. Choose "Delete all CattSEO data…" (with a confirmation) to remove the two CattSEO tables, its options and page data when you delete the plugin. Deactivating never removes anything.</li>
+</ul>
+
+<h2 id="woocommerce">WooCommerce</h2>
+<p>CattSEO works with WooCommerce out of the box (tested with WooCommerce 11.3, block cart and checkout).</p>
+<ul>
+	<li><b>Products, categories and the shop</b> get language addresses like any page: <code>/de/product/fruehstueckskorb/</code>, <code>/de/laden/</code>. Set them in the Addresses tab; old addresses redirect with 301.</li>
+	<li><b>Product names and descriptions</b> come from your dictionary everywhere, also in the cart, checkout and mini-cart blocks (which are drawn by JavaScript) and in the "added to your cart" message. Scan the site, then translate them in the Translations tab.</li>
+	<li><b>Payment and shipping methods</b>: their titles, descriptions and instructions are collected by the scan and shown translated at checkout and on the order page.</li>
+	<li><b>Orders stay in the main language</b> in the admin (product names, payment method), so you read every order the same way; the customer sees them translated.</li>
+	<li>Product structured data (JSON-LD), canonical, hreflang and the Yoast / Rank Math product sitemaps follow the language.</li>
+	<li>WooCommerce's own texts ("Add to cart", "Checkout"…) come from its language packs; see the next section.</li>
+</ul>
+
+<h2 id="packs">Theme and plugin texts</h2>
+<p>Texts written by WordPress, your theme and plugins (buttons, form labels, "Add to cart") come from their official <b>language packs</b>, exactly as on a single-language site. CattSEO switches the locale for each language, so they appear translated as soon as the packs are installed.</p>
+<ol>
+	<li>Go to <b>Settings → General → Site Language</b>, choose the language (for example Deutsch) and save: WordPress downloads the packs for WordPress, your theme and your plugins.</li>
+	<li>Set the Site Language back to your main language and save. The packs stay installed.</li>
+	<li>Run <b>Translations → Scan the whole site</b>. Texts already translated by a language pack are marked "Stays the same" automatically, so only your own content is left to translate.</li>
+</ol>
+<p>A text without a pack (or that you want worded differently) can still be translated in the editor.</p>
+
+<h2 id="speed">Speed and caching</h2>
+<ul>
+	<li><b>0&nbsp;KB on visitors' pages:</b> no scripts, styles or fonts are added (except the optional tiny script for "Text from scripts").</li>
+	<li>Translation happens once per page view on the server, in a few milliseconds. Page caches (WP-Optimize, WP Super Cache, LiteSpeed Cache, W3 Total Cache, host caches) keep working and store one copy per language.</li>
+	<li>After a big change (new translations, new addresses), clear the page cache once.</li>
+	<li>The dictionary lives in two small tables of its own, so the posts table stays untouched and lookups stay fast even with many thousands of texts.</li>
+</ul>
+
+<h2 id="developers">For developers</h2>
+<h3>Filters</h3>
+<table>
+	<tr><th>Filter</th><th>Use</th></tr>
+	<tr><td><code>cattseo_skip_url</code></td><td>Return <code>true</code> to leave an address untouched (no language prefix). Args: <code>$skip</code>, <code>$url</code>.</td></tr>
+	<tr><td><code>cattseo_alternates</code></td><td>Change the hreflang alternates of the current page (array of hreflang ⇒ URL).</td></tr>
+	<tr><td><code>cattseo_suggest_slug</code></td><td>Change a suggested translated address. Args: <code>$slug</code>, <code>$post_id</code>, <code>$lang</code>, <code>$translated_title</code>.</td></tr>
+	<tr><td><code>cattseo_brand_words</code></td><td>Extra single words that "stay the same" (brand names).</td></tr>
+	<tr><td><code>cattseo_looks_universal</code></td><td>Decide whether a text needs no translation.</td></tr>
+	<tr><td><code>cattseo_post_types</code></td><td>Content types that get translated addresses, scans and checks (default: pages, posts and every public custom type, e.g. products).</td></tr>
+	<tr><td><code>cattseo_health_targets</code></td><td>Change which posts the Overview checks (array of IDs). WooCommerce cart, checkout and account pages are left out by default.</td></tr>
+	<tr><td><code>cattseo_import_sources</code></td><td>Register an import source class (see <code>includes/import/</code>).</td></tr>
+</table>
+<h3>Markup</h3>
+<ul>
+	<li><code>data-no-translation</code> on any element keeps it (and its children) in the original language.</li>
+	<li>Switcher links have <code>data-cattseo-lang="ru"</code> and the classes <code>cattseo-lang cattseo-lang-ru</code>.</li>
+</ul>
+<h3>Turning the engine off</h3>
+<pre><code>// wp-config.php – keep the admin, stop translating and rewriting addresses.
+define( 'CATTSEO_DISABLE_ENGINE', true );</code></pre>
+
+<h2 id="faq">FAQ</h2>
+<h3>Will Google see the translated pages?</h3>
+<p>Yes. Each language has its own real addresses, served from the server with the right language, canonical and hreflang, and listed in your sitemap. Nothing is translated in the browser.</p>
+<h3>Does it translate my content automatically?</h3>
+<p>Only if you connect DeepL or Google and press the button. Otherwise you (or your translator) write the translations; that is usually best for SEO.</p>
+<h3>Can I have different titles and descriptions per language?</h3>
+<p>Yes, in the SEO tab.</p>
+<h3>What about WooCommerce, forms and page builders?</h3>
+<p>WooCommerce is supported directly (see <a href="#woocommerce">WooCommerce</a>). For blocks, page builders and most plugins CattSEO translates the final HTML, so their content is collected by the scan like any other text. Texts written later by scripts can be added as "Text from scripts".</p>
+<h3>How many languages?</h3>
+<p>As many as you need. The "Opposite language" menu item is meant for two; with more languages use one menu item per language or the shortcode.</p>
+<h3>A page shows "texts look untranslated" but they should stay the same.</h3>
+<p>Open the Translations tab, select them and choose "Stays the same (no translation needed)".</p>
+
+<h2 id="support">Support</h2>
+<p>Before writing, please run <b>Overview → Check now</b> and include the WordPress and PHP versions, your theme, your SEO and cache plugins and what you expected to see. Contact: <a href="mailto:morosancatalin1@gmail.com?subject=CattSEO">morosancatalin1@gmail.com</a> · <a href="https://morcatt-labs.github.io/cattseo/">morcatt-labs.github.io/cattseo</a>.</p>
+<p><small>CattSEO is made by Morcatt Labs. Licensed under GPLv2 or later.</small></p>
+</main>
+</div>
+</body>
+</html>

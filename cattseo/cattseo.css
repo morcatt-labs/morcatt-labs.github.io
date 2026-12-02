@@ -1,0 +1,41 @@
+/* CattSEO page – on top of ../style.css. Contents: hero, grid, screenshots, pricing, buttons, small screens. */
+
+/* Hero */
+.cs-hero { text-align: center; padding-top: 20px !important; }
+.cs-icon { border-radius: 18px; display: block; margin: 12px auto 0; }
+.cs-hero h1 { font-size: 34px; margin-top: 14px; }
+.cs-hero h1 span { display: block; font-size: 26px; margin-top: 4px; }
+.cs-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 18px 0 !important; }
+.cs-facts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; color: var(--muted); font-size: 15px; }
+.cs-facts strong { color: var(--text); }
+
+/* Feature grid */
+.cs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 24px; }
+.cs-grid h3, .cs h3 { font-size: 17px; margin: 18px 0 4px; }
+
+/* Screenshots */
+.cs-shot { display: block; width: 100%; height: auto; margin: 16px 0 6px; border: 1px solid var(--line); border-radius: 12px; }
+
+/* Pricing */
+.cs-prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 16px 0; }
+.cs-price { border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px 18px; text-align: center; }
+.cs-price h3 { margin-top: 14px; }
+.cs-best { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.cs-amount { font-size: 34px; font-weight: 700; margin: 4px 0 12px !important; }
+.cs-amount span { font-size: 15px; font-weight: 400; color: var(--muted); }
+.cs-small { font-size: 14px; color: var(--muted); }
+
+/* Buttons */
+.cs-btn { display: inline-block; padding: 11px 20px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+.cs-btn:hover, .cs-btn:focus-visible { filter: brightness(1.08); }
+@media (prefers-color-scheme: dark) {
+  .cs-btn { color: #0b1220; }
+}
+.cs-btn-ghost { background: transparent; color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+
+/* Small screens */
+@media (max-width: 520px) {
+  .cs-hero h1 { font-size: 28px; }
+  .cs-hero h1 span { font-size: 21px; }
+  .cs-amount { font-size: 30px; }
+}
