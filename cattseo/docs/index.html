@@ -191,6 +191,8 @@ th{background:var(--soft)}
 	<tr><td>Yoast SEO (<code>/sitemap_index.xml</code>)</td><td>The same as Rank Math.</td></tr>
 </table>
 <p>Every page also gets <code>&lt;link rel="alternate" hreflang="…"&gt;</code> tags for each published language plus <code>x-default</code> (the main language).</p>
+<p>Each page also declares its language for every search engine: <code>&lt;html lang&gt;</code> plus <code>&lt;meta http-equiv="content-language"&gt;</code>, which Bing reads (for Bing, hreflang is only a weak signal). Yandex follows hreflang like Google. Open Graph gets <code>og:locale</code> and <code>og:locale:alternate</code>.</p>
+<p>Pages not meant for search engines are left out of the translated sitemaps: WooCommerce cart, checkout and account, and pages set to noindex in Yoast SEO or Rank Math. RSS feeds of the other languages (<code>/ru/feed/</code>) are translated too.</p>
 <div class="note">Rank Math caches its sitemaps. If a new page does not show up, open Rank Math → Sitemap Settings, save once, and reload the sitemap.</div>
 
 <h2 id="machine">Automatic translation (optional)</h2>
@@ -259,6 +261,7 @@ th{background:var(--soft)}
 	<tr><td><code>cattseo_brand_words</code></td><td>Extra single words that "stay the same" (brand names).</td></tr>
 	<tr><td><code>cattseo_looks_universal</code></td><td>Decide whether a text needs no translation.</td></tr>
 	<tr><td><code>cattseo_post_types</code></td><td>Content types that get translated addresses, scans and checks (default: pages, posts and every public custom type, e.g. products).</td></tr>
+	<tr><td><code>cattseo_skip_in_sitemap</code></td><td>Return <code>true</code> to leave an address out of the translated sitemaps. Args: <code>$skip</code>, <code>$loc</code>, <code>$post_id</code>.</td></tr>
 	<tr><td><code>cattseo_health_targets</code></td><td>Change which posts the Overview checks (array of IDs). WooCommerce cart, checkout and account pages are left out by default.</td></tr>
 	<tr><td><code>cattseo_import_sources</code></td><td>Register an import source class (see <code>includes/import/</code>).</td></tr>
 </table>
