@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" as="image" href="img/overview.webp" fetchpriority="high">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CattSEO","applicationCategory":"BusinessApplication","operatingSystem":"WordPress 6.0+","description":"Multilingual SEO plugin for WordPress: server-side translation, language addresses, hreflang, translated SEO texts, sitemaps and WooCommerce support.","url":"https://morcatt-labs.github.io/cattseo/","image":"https://morcatt-labs.github.io/cattseo/img/og.jpg","softwareVersion":"1.0.1","author":{"@type":"Organization","name":"Morcatt Labs","url":"https://morcatt-labs.github.io/"},"offers":[{"@type":"Offer","name":"1 site","price":"39","priceCurrency":"USD"},{"@type":"Offer","name":"5 sites","price":"79","priceCurrency":"USD"},{"@type":"Offer","name":"Unlimited sites","price":"149","priceCurrency":"USD"}]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CattSEO","applicationCategory":"BusinessApplication","operatingSystem":"WordPress 6.0+","description":"Multilingual SEO plugin for WordPress: server-side translation, language addresses, hreflang, translated SEO texts, sitemaps and WooCommerce support.","url":"https://morcatt-labs.github.io/cattseo/","image":"https://morcatt-labs.github.io/cattseo/img/og.jpg","softwareVersion":"1.0.2","author":{"@type":"Organization","name":"Morcatt Labs","url":"https://morcatt-labs.github.io/"},"offers":[{"@type":"Offer","name":"1 site","price":"39","priceCurrency":"USD"},{"@type":"Offer","name":"5 sites","price":"79","priceCurrency":"USD"},{"@type":"Offer","name":"Unlimited sites","price":"149","priceCurrency":"USD"}]}
 </script>
 </head>
 <body>
@@ -48,10 +48,10 @@
 <section id="features">
 <h2>What it does</h2>
 <div class="cs-grid">
-<div><h3>Language addresses</h3><p>Main language at <code>/page/</code>, others at <code>/de/page/</code> or a translated address like <code>/de/zimmer-und-preise/</code>. Old addresses redirect with 301.</p></div>
+<div><h3>Language addresses</h3><p>Main language at <code>/page/</code>, others at <code>/de/page/</code> or a translated address like <code>/de/zimmer-und-preise/</code>, also for categories and tags (<code>/de/category/reisetipps/</code>). Old addresses redirect with 301.</p></div>
 <div><h3>Built for search engines</h3><p>hreflang and x-default, translated canonical, title, description, Open Graph, structured data and sitemaps (WordPress, Yoast SEO, Rank Math).</p></div>
 <div><h3>Your own dictionary</h3><p>Scan the site once, translate every text side by side. Names, prices and brands can stay the same. Optional DeepL or Google with your own key.</p></div>
-<div><h3>Tells you what to fix</h3><p>One click checks every page in every language: status, language, canonical, hreflang, titles, descriptions, H1, alt texts and untranslated text.</p></div>
+<div><h3>Tells you what to fix</h3><p>One click checks every page in every language: status, language, canonical, hreflang, titles, descriptions, H1, alt texts and untranslated text, then the sitemap itself.</p></div>
 </div>
 </section>
 
@@ -70,7 +70,7 @@
 
 <section>
 <h2>The whole shop, in every language</h2>
-<p>Product names, descriptions and payment methods appear translated everywhere, also in the cart and checkout blocks. Orders stay in your language in the admin, so you read every order the same way.</p>
+<p>Product names, descriptions and payment methods appear translated everywhere, also in the cart and checkout blocks. Orders stay in your language in the admin, so you read every order the same way. Order e-mails reach each customer in the language they ordered in, even when you send them later from the admin.</p>
 <img class="cs-shot" src="img/checkout-de.webp" alt="WooCommerce checkout in German" width="1200" height="800" loading="lazy">
 </section>
 
@@ -78,6 +78,7 @@
 <h2>Fast by design</h2>
 <ul>
 <li>No front-end JavaScript, styles or fonts. No external requests from your visitors' pages.</li>
+<li>The language switcher is a menu item, a block or a shortcode: plain links drawn on the server.</li>
 <li>Translation takes a few milliseconds on the server; page caches keep working, one copy per language.</li>
 <li>Licences and updates run only in the admin. Visitors never load them.</li>
 <li>Export, import and a clean uninstall: your translations stay in your WordPress database.</li>

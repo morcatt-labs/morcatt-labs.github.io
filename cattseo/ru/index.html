@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preload" as="image" href="../img/overview.webp" fetchpriority="high">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CattSEO","inLanguage":"ru","applicationCategory":"BusinessApplication","operatingSystem":"WordPress 6.0+","description":"Плагин мультиязычного SEO для WordPress: перевод на сервере, адреса для каждого языка, hreflang, переведённые SEO-тексты, карты сайта и WooCommerce.","url":"https://morcatt-labs.github.io/cattseo/ru/","image":"https://morcatt-labs.github.io/cattseo/img/og.jpg","softwareVersion":"1.0.1","author":{"@type":"Organization","name":"Morcatt Labs","url":"https://morcatt-labs.github.io/"},"offers":[{"@type":"Offer","name":"1 сайт","price":"39","priceCurrency":"USD"},{"@type":"Offer","name":"5 сайтов","price":"79","priceCurrency":"USD"},{"@type":"Offer","name":"Без ограничения сайтов","price":"149","priceCurrency":"USD"}]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CattSEO","inLanguage":"ru","applicationCategory":"BusinessApplication","operatingSystem":"WordPress 6.0+","description":"Плагин мультиязычного SEO для WordPress: перевод на сервере, адреса для каждого языка, hreflang, переведённые SEO-тексты, карты сайта и WooCommerce.","url":"https://morcatt-labs.github.io/cattseo/ru/","image":"https://morcatt-labs.github.io/cattseo/img/og.jpg","softwareVersion":"1.0.2","author":{"@type":"Organization","name":"Morcatt Labs","url":"https://morcatt-labs.github.io/"},"offers":[{"@type":"Offer","name":"1 сайт","price":"39","priceCurrency":"USD"},{"@type":"Offer","name":"5 сайтов","price":"79","priceCurrency":"USD"},{"@type":"Offer","name":"Без ограничения сайтов","price":"149","priceCurrency":"USD"}]}
 </script>
 </head>
 <body>
@@ -49,10 +49,10 @@
 <section id="vozmozhnosti">
 <h2>Что умеет</h2>
 <div class="cs-grid">
-<div><h3>Адреса для каждого языка</h3><p>Основной язык по адресу <code>/stranitsa/</code>, остальные по <code>/ru/stranitsa/</code> или по переведённому адресу, например <code>/ru/o-nas/</code>. Старые адреса перенаправляют на новые (301).</p></div>
+<div><h3>Адреса для каждого языка</h3><p>Основной язык по адресу <code>/stranitsa/</code>, остальные по <code>/ru/stranitsa/</code> или по переведённому адресу, например <code>/ru/o-nas/</code>, а также для рубрик и меток (<code>/ru/category/novosti/</code>). Старые адреса перенаправляют на новые (301).</p></div>
 <div><h3>Сделано для поисковиков</h3><p>hreflang и x-default, переведённые canonical, заголовок, описание, Open Graph, структурированные данные и карты сайта (WordPress, Yoast SEO, Rank Math).</p></div>
 <div><h3>Ваш собственный словарь</h3><p>Один раз сканируете сайт и переводите каждый текст рядом с оригиналом. Имена, цены и бренды можно оставить без изменений. По желанию – DeepL или Google с вашим ключом.</p></div>
-<div><h3>Подсказывает, что исправить</h3><p>Один клик проверяет каждую страницу на каждом языке: ответ сервера, язык, canonical, hreflang, заголовки, описания, H1, alt-тексты и непереведённый текст.</p></div>
+<div><h3>Подсказывает, что исправить</h3><p>Один клик проверяет каждую страницу на каждом языке: ответ сервера, язык, canonical, hreflang, заголовки, описания, H1, alt-тексты и непереведённый текст, а затем и саму карту сайта.</p></div>
 </div>
 </section>
 
@@ -71,7 +71,7 @@
 
 <section>
 <h2>Весь магазин на каждом языке</h2>
-<p>Названия и описания товаров и способы оплаты переведены везде, в том числе в корзине и при оформлении заказа. Заказы в админке остаются на вашем языке, чтобы вы читали их одинаково.</p>
+<p>Названия и описания товаров и способы оплаты переведены везде, в том числе в корзине и при оформлении заказа. Заказы в админке остаются на вашем языке, чтобы вы читали их одинаково. Письма о заказе приходят каждому покупателю на языке, на котором он оформил заказ, даже если вы отправляете их позже из админки.</p>
 <img class="cs-shot" src="../img/checkout-de.webp" alt="Оформление заказа WooCommerce на немецком" width="1200" height="800" loading="lazy">
 </section>
 
@@ -79,6 +79,7 @@
 <h2>Быстрый по устройству</h2>
 <ul>
 <li>Никакого дополнительного JavaScript, стилей или шрифтов на сайте. Ни одного внешнего запроса со страниц посетителей.</li>
+<li>Переключатель языка – пункт меню, блок или шорткод: обычные ссылки, сформированные на сервере.</li>
 <li>Перевод занимает несколько миллисекунд на сервере; кэш страниц продолжает работать, по одной копии на язык.</li>
 <li>Лицензия и обновления работают только в админке. Посетители их никогда не загружают.</li>
 <li>Экспорт, импорт и чистое удаление: переводы остаются в вашей базе данных WordPress.</li>

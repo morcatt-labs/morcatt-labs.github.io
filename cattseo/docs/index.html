@@ -127,8 +127,10 @@ th{background:var(--soft)}
 <h2 id="switcher">2. Language switcher</h2>
 <h3>In a menu (recommended)</h3>
 <p><b>Appearance → Menus</b> → box <b>Languages (CattSEO)</b> → tick <b>Opposite language</b> → <b>Add to Menu</b>. With two languages it shows the short name of the other one (for example <b>RU</b> on English pages, <b>EN</b> on Russian pages) and always links to the same page in that language.</p>
+<h3>As a block (block themes, headers, widgets)</h3>
+<p>In the block editor, the site editor or the widget screen, add the block <b>Language switcher</b>. In its settings choose short codes (<b>EN · RU</b>) or language names (<b>English · Русский</b>) and whether the current language is shown too (as plain text, marked <code>aria-current</code>). Colour, font size and spacing come from the block's Style panel. The block is drawn on the server: visitors' pages get plain links, no script or style.</p>
 <h3>Anywhere else</h3>
-<p>Use the shortcode <code>[cattseo_switcher]</code> in a block, widget or template. It prints a link to the current page in every other language, with the classes <code>cattseo-lang</code> and <code>cattseo-lang-ru</code> for styling.</p>
+<p>Use the shortcode <code>[cattseo_switcher]</code> in a classic widget or template. It prints a link to the current page in every other language, with the classes <code>cattseo-lang</code> and <code>cattseo-lang-ru</code> for styling. <code>[cattseo_switcher display="name" current="1"]</code> shows language names and the current language too.</p>
 
 <h2 id="translate">3. Translating</h2>
 <p><b>CattSEO → Translations</b> is your dictionary: the original on the left, the translation on the right.</p>
@@ -163,6 +165,8 @@ th{background:var(--soft)}
 	<li>Addresses already used by another page, reserved WordPress words and language codes are refused, with a message.</li>
 	<li>An empty field keeps the main-language address with the prefix (<code>/ru/about-us/</code>).</li>
 </ul>
+<h3>Categories and tags</h3>
+<p>Below the pages, the table <b>Categories and tags</b> does the same for post categories and tags, WooCommerce product categories and tags and other public taxonomies: <code>/de/category/reisetipps/</code> instead of <code>/de/category/travel-tips/</code>. The part before the name (<code>category</code>, <code>product-category</code>) stays as it is. Sub-categories use the translated name of their parent (<code>/de/product-category/geschenke/kinder/</code>); pagination and feeds of these archives work too. Old addresses redirect with 301, like for pages. Suggestions come from the translated category name in the dictionary.</p>
 <div class="note ok">Add a new page later? Set its translated address here; until then it works at <code>/ru/its-main-address/</code>.</div>
 
 <h2 id="seo">5. SEO per language</h2>
@@ -180,6 +184,15 @@ th{background:var(--soft)}
 	<li>the page opens (200), the language attribute, canonical, hreflang for each language and x-default, noindex;</li>
 	<li>title and description: missing, too short, too long, duplicated, still in the main language;</li>
 	<li>one H1, image alt texts, texts left untranslated, a missing translated address, texts waiting in the editor.</li>
+</ul>
+<p>At the end it checks the <b>sitemap</b> search engines are given (Yoast SEO, Rank Math or the WordPress sitemap):</p>
+<ul>
+	<li>the index and every sitemap in it open and are valid XML;</li>
+	<li>every language has addresses in it;</li>
+	<li>each address lists all its translations and x-default (Yoast SEO and Rank Math), and every translation named there is itself in the sitemap;</li>
+	<li>no translated page is missing while its main-language page is listed;</li>
+	<li>a sample of translated addresses (up to 8 per language) opens without a redirect, is not noindex and has its own canonical;</li>
+	<li>robots.txt names the sitemap.</li>
 </ul>
 <p>Every finding has a link to the place where it is fixed. Cards at the top show, per language, how much is translated and how many pages have no problems. You can also turn on a check every night at 03:30.</p>
 
@@ -230,6 +243,7 @@ th{background:var(--soft)}
 	<li><b>Product names and descriptions</b> come from your dictionary everywhere, also in the cart, checkout and mini-cart blocks (which are drawn by JavaScript) and in the "added to your cart" message. Scan the site, then translate them in the Translations tab.</li>
 	<li><b>Payment and shipping methods</b>: their titles, descriptions and instructions are collected by the scan and shown translated at checkout and on the order page.</li>
 	<li><b>Orders stay in the main language</b> in the admin (product names, payment method), so you read every order the same way; the customer sees them translated.</li>
+	<li><b>E-mails to the customer are in the language of the order.</b> CattSEO remembers the language the order was placed in. Order confirmations, "completed", notes, invoices and refunds are written in that language, also when you send them later from the admin: WooCommerce's texts from its language pack, product names and your own e-mail texts from the dictionary, links to the translated pages. E-mails to the shop owner stay in the main language. Nothing from an e-mail is ever added to the dictionary.</li>
 	<li>Product structured data (JSON-LD), canonical, hreflang and the Yoast / Rank Math product sitemaps follow the language.</li>
 	<li>WooCommerce's own texts ("Add to cart", "Checkout"…) come from its language packs; see the next section.</li>
 </ul>
@@ -260,6 +274,8 @@ th{background:var(--soft)}
 	<tr><td><code>cattseo_suggest_slug</code></td><td>Change a suggested translated address. Args: <code>$slug</code>, <code>$post_id</code>, <code>$lang</code>, <code>$translated_title</code>.</td></tr>
 	<tr><td><code>cattseo_brand_words</code></td><td>Extra single words that "stay the same" (brand names).</td></tr>
 	<tr><td><code>cattseo_looks_universal</code></td><td>Decide whether a text needs no translation.</td></tr>
+	<tr><td><code>cattseo_suggest_term_slug</code></td><td>Change a suggested translated category / tag address. Args: <code>$slug</code>, <code>$term_id</code>, <code>$lang</code>, <code>$translated_name</code>.</td></tr>
+	<tr><td><code>cattseo_taxonomies</code></td><td>Taxonomies whose archives get translated addresses (default: every public taxonomy with its own address, e.g. categories, tags, product categories).</td></tr>
 	<tr><td><code>cattseo_post_types</code></td><td>Content types that get translated addresses, scans and checks (default: pages, posts and every public custom type, e.g. products).</td></tr>
 	<tr><td><code>cattseo_skip_in_sitemap</code></td><td>Return <code>true</code> to leave an address out of the translated sitemaps. Args: <code>$skip</code>, <code>$loc</code>, <code>$post_id</code>.</td></tr>
 	<tr><td><code>cattseo_health_targets</code></td><td>Change which posts the Overview checks (array of IDs). WooCommerce cart, checkout and account pages are left out by default.</td></tr>
