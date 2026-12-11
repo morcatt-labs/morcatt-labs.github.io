@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" as="image" href="img/overview.webp" fetchpriority="high">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CattSEO","applicationCategory":"BusinessApplication","operatingSystem":"WordPress 6.0+","description":"Multilingual SEO plugin for WordPress: server-side translation, language addresses, hreflang, translated SEO texts, sitemaps and WooCommerce support.","url":"https://morcatt-labs.github.io/cattseo/","image":"https://morcatt-labs.github.io/cattseo/img/og.jpg","softwareVersion":"1.0.3","author":{"@type":"Organization","name":"Morcatt Labs","url":"https://morcatt-labs.github.io/"},"offers":[{"@type":"Offer","name":"1 site","price":"39","priceCurrency":"USD"},{"@type":"Offer","name":"5 sites","price":"79","priceCurrency":"USD"},{"@type":"Offer","name":"Unlimited sites","price":"149","priceCurrency":"USD"}]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CattSEO","applicationCategory":"BusinessApplication","operatingSystem":"WordPress 6.0+","description":"Multilingual SEO plugin for WordPress: server-side translation, language addresses, hreflang, translated SEO texts, sitemaps and WooCommerce support.","url":"https://morcatt-labs.github.io/cattseo/","image":"https://morcatt-labs.github.io/cattseo/img/og.jpg","softwareVersion":"1.0.6","author":{"@type":"Organization","name":"Morcatt Labs","url":"https://morcatt-labs.github.io/"},"offers":[{"@type":"Offer","name":"1 site","price":"39","priceCurrency":"USD"},{"@type":"Offer","name":"5 sites","price":"79","priceCurrency":"USD"},{"@type":"Offer","name":"Unlimited sites","price":"149","priceCurrency":"USD"}]}
 </script>
 </head>
 <body>
@@ -53,7 +53,7 @@
 <div><h3>Language addresses</h3><p>Main language at <code>/page/</code>, others at <code>/de/page/</code> or a translated address like <code>/de/zimmer-und-preise/</code>, also for categories and tags (<code>/de/category/reisetipps/</code>). Old addresses redirect with 301.</p></div>
 <div><h3>Built for search engines</h3><p>hreflang and x-default, translated canonical, title, description, Open Graph, structured data and sitemaps (WordPress, Yoast SEO, Rank Math). Yandex <code>Clean-param</code> for campaign tags.</p></div>
 <div><h3>Your own dictionary</h3><p>Scan the site once, translate every text side by side. Names, prices and brands can stay the same. Optional DeepL or Google with your own key.</p></div>
-<div><h3>Tells you what to fix</h3><p>One click checks every page in every language: status, language, canonical, hreflang, titles, descriptions, H1, alt texts and untranslated text, share images and image sizes, then the sitemap itself.</p></div>
+<div><h3>Tells you what to fix <span class="cs-pro">Pro</span></h3><p>One click checks every page in every language: status, language, canonical, hreflang, titles, descriptions, H1, alt texts and untranslated text, share images and image sizes, then the sitemap itself.</p></div>
 </div>
 </section>
 
@@ -64,14 +64,14 @@
 </section>
 
 <section>
-<h2>SEO in every language</h2>
+<h2>SEO in every language <span class="cs-pro">Pro</span></h2>
 <p>Write the title and description of every page for each language, next to the main-language ones, with live character counters and duplicate warnings. Give each page its own address in each language, with suggestions and automatic transliteration. Shared links show a picture in the right language too: pair an image with its translated copy once, or pick one for a single page.</p>
 <img class="cs-shot" src="img/seo.webp" alt="Per-language titles and descriptions" width="1200" height="800" loading="lazy">
 <img class="cs-shot" src="img/addresses.webp" alt="Translated addresses with 301 redirects" width="1200" height="800" loading="lazy">
 </section>
 
 <section>
-<h2>The whole shop, in every language</h2>
+<h2>The whole shop, in every language <span class="cs-pro">Pro</span></h2>
 <p>Product names, descriptions and payment methods appear translated everywhere, also in the cart and checkout blocks. Orders stay in your language in the admin, so you read every order the same way. Order e-mails reach each customer in the language they ordered in, even when you send them later from the admin.</p>
 <img class="cs-shot" src="img/checkout-de.webp" alt="WooCommerce checkout in German" width="1200" height="800" loading="lazy">
 </section>
@@ -89,7 +89,24 @@
 
 <section id="pricing">
 <h2>Pricing</h2>
-<p>One plan with every feature. Pay per year, cancel any time. When a licence ends, CattSEO keeps working; only updates and support stop.</p>
+<table class="cs-compare">
+<tr><th scope="col">Feature</th><th scope="col">Lite (free)</th><th scope="col">Pro</th></tr>
+<tr><td>Any number of languages, at /de/ /es/ /ru/ addresses</td><td>✓</td><td>✓</td></tr>
+<tr><td>hreflang and x-default, translated canonical, meta, Open Graph and structured data</td><td>✓</td><td>✓</td></tr>
+<tr><td>Translated sitemaps (WordPress, Yoast SEO, Rank Math)</td><td>✓</td><td>✓</td></tr>
+<tr><td>Translation editor and site scan</td><td>✓</td><td>✓</td></tr>
+<tr><td>Language switcher: menu item, block, shortcode</td><td>✓</td><td>✓</td></tr>
+<tr><td>Export and import, Yandex Clean-param</td><td>✓</td><td>✓</td></tr>
+<tr><td>Translated addresses (/de/ueber-uns/) with 301 redirects</td><td>–</td><td>✓</td></tr>
+<tr><td>Title, description and share image per language</td><td>–</td><td>✓</td></tr>
+<tr><td>Overview: every page checked in every language</td><td>–</td><td>✓</td></tr>
+<tr><td>WooCommerce: cart, checkout, payments and order e-mails</td><td>–</td><td>✓</td></tr>
+<tr><td>Automatic translation with your DeepL or Google key</td><td>–</td><td>✓</td></tr>
+<tr><td>Import from TranslatePress</td><td>–</td><td>✓</td></tr>
+<tr><td>Support by e-mail</td><td>–</td><td>✓</td></tr>
+</table>
+<p class="cs-small">CattSEO Lite is free and nothing in it is locked or time-limited. It is waiting for review in the WordPress.org plugin directory; once approved, you install it from Plugins → Add New Plugin, like any free plugin. Moving to Pro later keeps your languages and translations.</p>
+<p>CattSEO Pro has every feature. Pay per year, cancel any time. When a licence ends, CattSEO keeps working; only updates and support stop.</p>
 <div class="cs-prices">
 <div class="cs-price"><h3>1 site</h3><p class="cs-amount">$39<span>/year</span></p><a class="cs-btn" href="https://checkout.freemius.com/plugin/47261/plan/83225/licenses/1/" rel="noopener">Buy for 1 site</a></div>
 <div class="cs-price cs-best"><h3>5 sites</h3><p class="cs-amount">$79<span>/year</span></p><a class="cs-btn" href="https://checkout.freemius.com/plugin/47261/plan/83225/licenses/5/" rel="noopener">Buy for 5 sites</a></div>
@@ -100,6 +117,8 @@
 
 <section>
 <h2>Questions</h2>
+<h3>Is there a free version?</h3>
+<p>Yes: CattSEO Lite, with every language and the core SEO (see the table under Pricing). It is in review for the WordPress.org plugin directory.</p>
 <h3>What do I need?</h3>
 <p>WordPress 6.0 or newer, PHP 7.4 or newer and pretty permalinks. Any theme, block themes included.</p>
 <h3>Does CattSEO translate automatically?</h3>

@@ -1,4 +1,4 @@
-/* CattSEO page – on top of ../style.css. Contents: hero, grid, screenshots, pricing, buttons, small screens. */
+/* CattSEO page – on top of ../style.css. Contents: hero, grid, screenshots, pricing, Lite / Pro, buttons, small screens. */
 
 /* Hero */
 .cs-hero { text-align: center; padding-top: 20px !important; }
@@ -25,6 +25,15 @@
 .cs-amount span { font-size: 15px; font-weight: 400; color: var(--muted); }
 .cs-small { font-size: 14px; color: var(--muted); }
 
+/* Lite / Pro */
+.cs-compare { width: 100%; border-collapse: collapse; margin: 16px 0 8px; font-size: 15px; }
+.cs-compare th, .cs-compare td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.cs-compare th:not(:first-child), .cs-compare td:not(:first-child) { text-align: center; width: 92px; }
+.cs-pro { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+@media (prefers-color-scheme: dark) {
+  .cs-pro { color: #0b1220; }
+}
+
 /* Buttons */
 .cs-btn { display: inline-block; padding: 11px 20px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
 .cs-btn:hover, .cs-btn:focus-visible { filter: brightness(1.08); }
@@ -38,4 +47,7 @@
   .cs-hero h1 { font-size: 28px; }
   .cs-hero h1 span { font-size: 21px; }
   .cs-amount { font-size: 30px; }
+  .cs-compare { font-size: 14px; }
+  .cs-compare th, .cs-compare td { padding: 8px 4px; }
+  .cs-compare th:not(:first-child), .cs-compare td:not(:first-child) { width: 64px; }
 }
