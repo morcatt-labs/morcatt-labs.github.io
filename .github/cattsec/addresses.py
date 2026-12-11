@@ -2,7 +2,7 @@
 
 - IPsum (stamparm): adrese văzute în mai multe liste publice de atacatori; păstrăm doar cele din cel puțin 2 liste.
 - FireHOL level2: rețele care au atacat în ultimele zile (blocklist.de, DShield, GreenSnow și altele).
-- Tor: adresele de ieșire ale rețelei Tor, de la Tor Project.
+- Tor: adresele de ieșire ale rețelei Tor (copia FireHOL a listei Tor Project; Tor Project direct, dacă aceea lipsește).
 - DB-IP Lite: țara fiecărei adrese IPv4 (CC BY 4.0, „IP Geolocation by DB-IP”).
 
 Telefonul nu întreabă pe nimeni despre adresele din jurnalul NAS-ului: le caută în aceste fișiere, pe telefon.
@@ -18,7 +18,9 @@ import zlib
 
 IPSUM = "https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt"
 FIREHOL = "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/firehol_level2.netset"
-TOR = "https://check.torproject.org/torbulkexitlist"
+# Tor Project nu răspunde de pe serverele GitHub Actions; copia FireHOL e pe aceeași gazdă ca restul listelor.
+TOR = ["https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/tor_exits.ipset",
+       "https://check.torproject.org/torbulkexitlist"]
 DBIP = "https://download.db-ip.com/free/dbip-country-lite-{month}.csv.gz"
 
 # O rețea mai mare de atât într-o listă e mai degrabă o greșeală decât un atacator: o aruncăm.
@@ -29,7 +31,7 @@ def _get(url, path, max_age=6 * 3600):
     import time
     if not (os.path.exists(path) and os.path.getsize(path) > 0 and time.time() - os.path.getmtime(path) < max_age):
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        subprocess.run(["curl", "-s", "-L", "-f", "-m", "120", "-A", "Mozilla/5.0 (Morcatt Labs pack builder)", "-o", path, url], check=True)
+        subprocess.run(["curl", "-s", "-L", "-f", "-m", "120", "--retry", "3", "--retry-delay", "5", "-A", "Mozilla/5.0 (Morcatt Labs pack builder)", "-o", path, url], check=True)
     return path
 
 
@@ -59,9 +61,18 @@ def addresses(cache):
         if int(count) >= 2 and _public(n, n):
             ipsum[n] = min(int(count), 255)
     tor = set()
-    for line in open(_get(TOR, os.path.join(cache, "tor.txt")), encoding="utf-8"):
+    path = None
+    for i, url in enumerate(TOR):
+        try:
+            path = _get(url, os.path.join(cache, f"tor{i}.txt"))
+            break
+        except subprocess.CalledProcessError:
+            continue
+    if path is None:
+        raise ValueError("Tor: nicio sursă nu răspunde")
+    for line in open(path, encoding="utf-8"):
         line = line.strip()
-        if line and ":" not in line:
+        if line and not line.startswith("#") and ":" not in line:
             n = int(ipaddress.IPv4Address(line))
             if _public(n, n):
                 tor.add(n)
