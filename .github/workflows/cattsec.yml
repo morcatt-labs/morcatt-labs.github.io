@@ -2,6 +2,7 @@
 # Se face o dată pe zi, se semnează cu cheia Morcatt Labs și se pune în cattdeck/security/.
 # Telefonul verifică semnătura cu cheia publică din aplicație; fără ea, pachetul e aruncat.
 # Când nu s-a schimbat nimic, nu se face niciun commit.
+# O breșă nouă sau un ghid de urgență Synology schimbat deschide un issue, ca să vină un email.
 name: CattSec
 
 on:
@@ -12,6 +13,7 @@ on:
 permissions:
   contents: write
   pages: write
+  issues: write
 
 concurrency:
   group: cattsec
@@ -24,6 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Țin minte lista de ieri
+        run: cp cattdeck/security/advisories.json "$RUNNER_TEMP/old-advisories.json" || true
+
       - name: Fac pachetul
         env:
           CATTSEC_KEY: ${{ secrets.CATTSEC_KEY }}
@@ -34,11 +39,16 @@ jobs:
           printf '%s' 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAieKpLyM/qbwUvTq+Hs02nL6XlOzCboWKRrFlM9n/B4+1fArW7wUJTMHB+BZegBGuwS3TtqlKB8QbNxEkvhF6g==' | base64 -d > "$RUNNER_TEMP/pub.der"
           openssl dgst -sha256 -verify "$RUNNER_TEMP/pub.der" -keyform DER -signature cattdeck/security/index.sig cattdeck/security/index.json
 
+      - name: Ce e nou la Synology
+        run: |
+          python3 -I .github/cattsec/watch.py "$RUNNER_TEMP/old-advisories.json" cattdeck/security/advisories.json \
+            .github/cattsec/watch.json > "$RUNNER_TEMP/news.md"
+
       - name: Public, dacă e ceva nou
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add cattdeck/security
+          git add cattdeck/security .github/cattsec/watch.json
           if git diff --cached --quiet; then
             echo "Nimic nou."
             exit 0
@@ -47,3 +57,15 @@ jobs:
             commit -q -m "Cattdeck: listele de siguranță actualizate"
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || true
+
+      - name: Anunț prin issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/news.md" ]; then
+            echo "Nimic nou la Synology."
+            exit 0
+          fi
+          title=$(head -n 1 "$RUNNER_TEMP/news.md")
+          tail -n +2 "$RUNNER_TEMP/news.md" > "$RUNNER_TEMP/body.md"
+          gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
