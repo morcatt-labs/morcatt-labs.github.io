@@ -177,13 +177,22 @@ th{background:var(--soft)}
 	<li>An empty field uses the dictionary translation of the main-language text (shown in grey).</li>
 	<li>The texts go into <code>&lt;title&gt;</code>, meta description, <code>og:title</code>, <code>og:description</code>, <code>twitter:*</code>. If a page has no meta description at all, one is added.</li>
 </ul>
+<h3 id="share-images">Share images per language</h3>
+<p>The <b>share image</b> (<code>og:image</code>) is the picture Facebook, Telegram, Viber, LinkedIn and others show when someone sends a link. If it has text on it, that text appears in every language. Two ways to fix it, both in <b>CattSEO → SEO</b>:</p>
+<ul>
+	<li><b>Share images in &lt;language&gt;</b> (the box at the top): upload a copy of the picture with the text in that language, then pair the two with <b>Choose…</b>. Wherever a page shares the original, its version in that language shares the copy: <code>og:image</code>, <code>twitter:image</code>, width, height and type, and the same picture in the structured data (logo, primary image, WooCommerce product). The box lists the pictures your pages share now (after a check in the Overview), most used first.</li>
+	<li><b>Share image</b> under a page's title and description: a picture of its own for that page in that language. It wins over the pairs, and a page without any share image gets this one.</li>
+</ul>
+<p>Use a landscape picture of 1200×630 pixels. Messengers keep old previews for a while; Telegram refreshes a link when you send it to <code>@WebpageBot</code>, Facebook in its Sharing Debugger.</p>
 
 <h2 id="check">6. Overview checks</h2>
 <p><b>CattSEO → Overview → Check now</b> opens every page in every language once, like a visitor, with a progress bar (about 20 pages in 25 seconds). Visitors are not affected. For each page it checks:</p>
 <ul>
 	<li>the page opens (200), the language attribute, canonical, hreflang for each language and x-default, noindex;</li>
 	<li>title and description: missing, too short, too long, duplicated, still in the main language;</li>
-	<li>one H1, image alt texts, texts left untranslated, a missing translated address, texts waiting in the editor.</li>
+	<li>one H1, image alt texts, texts left untranslated, a missing translated address, texts waiting in the editor;</li>
+	<li>the share image: missing, small (under 600×315), vertical (a warning) or square (a tip); 1200×630 works best;</li>
+	<li>speed, once per page in the main language: images without <code>width</code> and <code>height</code> (the page jumps while they load) and a first big image loaded lazily (it appears later than it could).</li>
 </ul>
 <p>At the end it checks the <b>sitemap</b> search engines are given (Yoast SEO, Rank Math or the WordPress sitemap):</p>
 <ul>
@@ -206,6 +215,8 @@ th{background:var(--soft)}
 <p>Every page also gets <code>&lt;link rel="alternate" hreflang="…"&gt;</code> tags for each published language plus <code>x-default</code> (the main language).</p>
 <p>Each page also declares its language for every search engine: <code>&lt;html lang&gt;</code> plus <code>&lt;meta http-equiv="content-language"&gt;</code>, which Bing reads (for Bing, hreflang is only a weak signal). Yandex follows hreflang like Google. Open Graph gets <code>og:locale</code> and <code>og:locale:alternate</code>.</p>
 <p>Pages not meant for search engines are left out of the translated sitemaps: WooCommerce cart, checkout and account, and pages set to noindex in Yoast SEO or Rank Math. RSS feeds of the other languages (<code>/ru/feed/</code>) are translated too.</p>
+<h3 id="yandex">Yandex: campaign tags</h3>
+<p>Links shared with campaign tags (<code>?utm_source=…</code>, <code>?mtm_campaign=…</code>, <code>?gclid=…</code>) are the same page. Google learns it from the canonical address. For Yandex, CattSEO adds a <code>Clean-param</code> line to the robots.txt made by WordPress (or Yoast SEO / Rank Math); other search engines skip it. Turn it off in <b>Languages → Yandex</b>. If your robots.txt is a file on the server, WordPress cannot change it: the Languages tab then shows the line to paste at the end of the file.</p>
 <div class="note">Rank Math caches its sitemaps. If a new page does not show up, open Rank Math → Sitemap Settings, save once, and reload the sitemap.</div>
 
 <h2 id="machine">Automatic translation (optional)</h2>
@@ -279,6 +290,7 @@ th{background:var(--soft)}
 	<tr><td><code>cattseo_post_types</code></td><td>Content types that get translated addresses, scans and checks (default: pages, posts and every public custom type, e.g. products).</td></tr>
 	<tr><td><code>cattseo_skip_in_sitemap</code></td><td>Return <code>true</code> to leave an address out of the translated sitemaps. Args: <code>$skip</code>, <code>$loc</code>, <code>$post_id</code>.</td></tr>
 	<tr><td><code>cattseo_health_targets</code></td><td>Change which posts the Overview checks (array of IDs). WooCommerce cart, checkout and account pages are left out by default.</td></tr>
+	<tr><td><code>cattseo_clean_params</code></td><td>The campaign and click tags in the Yandex <code>Clean-param</code> line (array of parameter names).</td></tr>
 	<tr><td><code>cattseo_import_sources</code></td><td>Register an import source class (see <code>includes/import/</code>).</td></tr>
 </table>
 <h3>Markup</h3>
