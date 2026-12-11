@@ -1,0 +1,49 @@
+# Lista de breșe CattSec pentru Cattdeck: avertismentele Synology, cu semnele CISA KEV și EPSS.
+# Se face o dată pe zi, se semnează cu cheia Morcatt Labs și se pune în cattdeck/security/.
+# Telefonul verifică semnătura cu cheia publică din aplicație; fără ea, pachetul e aruncat.
+# Când nu s-a schimbat nimic, nu se face niciun commit.
+name: CattSec
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: cattsec
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fac pachetul
+        env:
+          CATTSEC_KEY: ${{ secrets.CATTSEC_KEY }}
+        run: python3 -I .github/cattsec/build_pack.py cattdeck/security --cache "$RUNNER_TEMP/cattsec"
+
+      - name: Verific semnătura înainte de publicare
+        run: |
+          printf '%s' 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAieKpLyM/qbwUvTq+Hs02nL6XlOzCboWKRrFlM9n/B4+1fArW7wUJTMHB+BZegBGuwS3TtqlKB8QbNxEkvhF6g==' | base64 -d > "$RUNNER_TEMP/pub.der"
+          openssl dgst -sha256 -verify "$RUNNER_TEMP/pub.der" -keyform DER -signature cattdeck/security/index.sig cattdeck/security/index.json
+
+      - name: Public, dacă e ceva nou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add cattdeck/security
+          if git diff --cached --quiet; then
+            echo "Nimic nou."
+            exit 0
+          fi
+          git -c user.name="Morcatt Labs" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Cattdeck: lista de breșe actualizată"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || true
