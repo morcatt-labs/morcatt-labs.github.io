@@ -20,6 +20,19 @@
 .give b { font-size: 18px; }
 .give span { color: var(--muted); font-size: 15px; }
 .note { color: var(--muted); font-size: 15px; }
+.bon {
+  margin: 18px 0 16px; padding: 16px 18px; border: 1px dashed var(--muted); border-radius: 6px;
+  background: var(--bg); font: 15px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.bon .head { margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); color: var(--muted); }
+.bon .head b { color: var(--text); letter-spacing: 0.06em; }
+.bon dl { margin: 0; }
+.bon dl div { display: flex; align-items: baseline; }
+.bon dt { flex: 1 1 auto; display: flex; min-width: 0; white-space: nowrap; }
+.bon dt::after { content: ""; flex: 1 1 auto; min-width: 12px; margin: 0 6px; border-bottom: 2px dotted var(--muted); opacity: 0.45; }
+.bon dd { margin: 0; text-align: right; max-width: 60%; }
+.bon .sum { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-weight: 700; }
+@media (max-width: 520px) { .bon { font-size: 13px; padding: 12px; } }
 </style>
 </head>
 <body>
@@ -32,13 +45,30 @@
 <h1>Be part of the story&nbsp;<span class="heart" aria-hidden="true">♥</span></h1>
 <p class="lead">Cattdeck is free. No ads, no subscriptions, nothing locked.</p>
 <p>The story is simple: run your whole Synology NAS from your phone, without walking to a computer. Cattdeck is made in Moldova, by Morcatt Labs.</p>
-<p>If it has saved you that walk even once, you can help it go further.</p>
+<div class="bon">
+<p class="head"><b>CATTDECK · RECEIPT</b><br>Morcatt Labs · Moldova</p>
+<dl>
+<div><dt>Know-how</dt><dd>a few years</dd></div>
+<div><dt>Late nights of coding</dt><dd>too many</dd></div>
+<div><dt>Apple licence</dt><dd>$99 / year</dd></div>
+<div><dt>Google Play account</dt><dd>$25, once</dd></div>
+<div><dt>Alerts server</dt><dd>never sleeps</dd></div>
+<div><dt>Paperwork</dt><dd>endless</dd></div>
+<div><dt>My wife’s patience</dt><dd>priceless, but limited</dd></div>
+</dl>
+<dl class="sum">
+<div><dt>You pay</dt><dd>0</dd></div>
+<div><dt>Change</dt><dd>an app that works</dd></div>
+</dl>
+</div>
+<p>Want to add a line to the receipt? The buttons are below.</p>
 <div class="give">
 <a href="https://paypal.me/morcatt" rel="noopener"><b>PayPal</b><span>one time</span></a>
+<a href="https://ko-fi.com/morcatt" rel="noopener"><b>Ko-fi</b><span>with a message</span></a>
 <a href="https://www.patreon.com/MorcattLabs" rel="noopener"><b>Patreon</b><span>monthly</span></a>
 <a href="https://mia-qr.bnm.md/1/m/BNM/VIC1c7237ec75194cbc83aae90321d2ce11" rel="noopener"><b>MIA</b><span>from Moldova</span></a>
 </div>
-<p class="note">A donation is a gift. It unlocks nothing: the app is the same for everyone.</p>
+<p class="note">Not a tax receipt. A donation is a gift and unlocks nothing: the app is the same for everyone.</p>
 <p>Thank you.</p>
 </section>
 
@@ -46,13 +76,30 @@
 <h1>Fă parte din poveste&nbsp;<span class="heart" aria-hidden="true">♥</span></h1>
 <p class="lead">Cattdeck e gratuită. Fără reclame, fără abonamente, nimic blocat.</p>
 <p>Povestea e simplă: să-ți administrezi tot NAS-ul Synology de pe telefon, fără drum până la computer. Cattdeck e făcută în Moldova, de Morcatt Labs.</p>
-<p>Dacă te-a scutit măcar o dată de drumul acela, o poți ajuta să meargă mai departe.</p>
+<div class="bon">
+<p class="head"><b>CATTDECK · BON</b><br>Morcatt Labs · Moldova</p>
+<dl>
+<div><dt>Cunoștințe</dt><dd>câțiva ani</dd></div>
+<div><dt>Nopți de programare</dt><dd>prea multe</dd></div>
+<div><dt>Licența Apple</dt><dd>99 $ / an</dd></div>
+<div><dt>Contul Google Play</dt><dd>25 $, o dată</dd></div>
+<div><dt>Serverul de alerte</dt><dd>nu doarme</dd></div>
+<div><dt>Acte și formulare</dt><dd>nenumărate</dd></div>
+<div><dt>Răbdarea soției</dt><dd>neprețuită, dar limitată</dd></div>
+</dl>
+<dl class="sum">
+<div><dt>De plată pentru tine</dt><dd>0</dd></div>
+<div><dt>Rest</dt><dd>o aplicație care merge</dd></div>
+</dl>
+</div>
+<p>Vrei să pui și tu un rând pe bon? Butoanele sunt mai jos.</p>
 <div class="give">
 <a href="https://paypal.me/morcatt" rel="noopener"><b>PayPal</b><span>o singură dată</span></a>
+<a href="https://ko-fi.com/morcatt" rel="noopener"><b>Ko-fi</b><span>cu un mesaj</span></a>
 <a href="https://www.patreon.com/MorcattLabs" rel="noopener"><b>Patreon</b><span>lunar</span></a>
 <a href="https://mia-qr.bnm.md/1/m/BNM/VIC1c7237ec75194cbc83aae90321d2ce11" rel="noopener"><b>MIA</b><span>din Moldova</span></a>
 </div>
-<p class="note">Donația e un dar. Nu deblochează nimic: aplicația e aceeași pentru toți.</p>
+<p class="note">Bon nefiscal. Donația e un dar și nu deblochează nimic: aplicația e aceeași pentru toți.</p>
 <p>Mulțumim.</p>
 </section>
 
@@ -60,13 +107,30 @@
 <h1>Станьте частью истории&nbsp;<span class="heart" aria-hidden="true">♥</span></h1>
 <p class="lead">Cattdeck бесплатна. Без рекламы, без подписок, ничего не закрыто.</p>
 <p>История простая: управлять всем Synology NAS с телефона, не подходя к компьютеру. Cattdeck делают в Молдове, в Morcatt Labs.</p>
-<p>Если она хоть раз избавила вас от похода к компьютеру, вы можете помочь ей пойти дальше.</p>
+<div class="bon">
+<p class="head"><b>CATTDECK · ЧЕК</b><br>Morcatt Labs · Молдова</p>
+<dl>
+<div><dt>Знания</dt><dd>несколько лет</dd></div>
+<div><dt>Ночи за кодом</dt><dd>слишком много</dd></div>
+<div><dt>Лицензия Apple</dt><dd>99 $ в год</dd></div>
+<div><dt>Аккаунт Google Play</dt><dd>25 $, разово</dd></div>
+<div><dt>Сервер уведомлений</dt><dd>не спит</dd></div>
+<div><dt>Документы</dt><dd>бесконечно</dd></div>
+<div><dt>Терпение жены</dt><dd>бесценно, но не бесконечно</dd></div>
+</dl>
+<dl class="sum">
+<div><dt>К оплате</dt><dd>0</dd></div>
+<div><dt>Сдача</dt><dd>приложение, которое работает</dd></div>
+</dl>
+</div>
+<p>Хотите добавить строчку в чек? Кнопки ниже.</p>
 <div class="give">
 <a href="https://paypal.me/morcatt" rel="noopener"><b>PayPal</b><span>один раз</span></a>
+<a href="https://ko-fi.com/morcatt" rel="noopener"><b>Ko-fi</b><span>с сообщением</span></a>
 <a href="https://www.patreon.com/MorcattLabs" rel="noopener"><b>Patreon</b><span>ежемесячно</span></a>
 <a href="https://mia-qr.bnm.md/1/m/BNM/VIC1c7237ec75194cbc83aae90321d2ce11" rel="noopener"><b>MIA</b><span>из Молдовы</span></a>
 </div>
-<p class="note">Пожертвование — это подарок. Оно ничего не открывает: приложение одинаково для всех.</p>
+<p class="note">Чек не фискальный. Пожертвование — это подарок, оно ничего не открывает: приложение одинаково для всех.</p>
 <p>Спасибо.</p>
 </section>
 </main>
