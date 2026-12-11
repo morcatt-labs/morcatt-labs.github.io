@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Fac pachetul
         env:
@@ -44,6 +44,6 @@ jobs:
             exit 0
           fi
           git -c user.name="Morcatt Labs" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "Cattdeck: lista de breșe actualizată"
+            commit -q -m "Cattdeck: listele de siguranță actualizate"
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || true

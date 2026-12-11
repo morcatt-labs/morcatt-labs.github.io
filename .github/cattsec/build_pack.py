@@ -16,6 +16,7 @@ import tempfile
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import addresses  # noqa: E402
 import advisories  # noqa: E402
 import exploited  # noqa: E402
 
@@ -56,19 +57,38 @@ def main():
         print("Avertismente pe care nu le-am putut citi:", *problems, sep="\n  ", file=sys.stderr)
         sys.exit(2)
     exploited.annotate(adv, args.cache)
-
-    # Aceleași avertismente ca în pachetul publicat: nu facem altul. Telefonul nu are ce lua nou, iar istoricul site-ului rămâne curat.
-    old = os.path.join(args.out, "advisories.json")
-    if os.path.exists(old):
-        try:
-            if json.load(open(old, encoding="utf-8")).get("advisories") == json.loads(dump(adv)):
-                print(f"{len(adv)} avertismente, nimic nou")
-                return
-        except (ValueError, OSError):
-            pass
-
     now = int(time.time())
-    files = {"advisories.json": dump({"format": FORMAT, "generated": now, "advisories": adv})}
+
+    def previous(name):
+        path = os.path.join(args.out, name)
+        return open(path, "rb").read() if os.path.exists(path) else None
+
+    # Listele de adrese și țările: dacă o sursă nu răspunde azi, rămâne fișierul de ieri.
+    extra, notes = {}, []
+    for name, make in (("addresses.bin", addresses.addresses), ("countries.bin", addresses.countries)):
+        try:
+            extra[name], info = make(args.cache)
+            notes.append(f"{name}: {info}")
+        except Exception as e:  # noqa: BLE001
+            old = previous(name)
+            if old is None:
+                sys.exit(f"{name}: {e}")
+            print(f"{name}: păstrez fișierul de ieri ({e})", file=sys.stderr)
+            extra[name] = old
+
+    # Aceleași date ca în pachetul publicat: nu facem altul. Telefonul nu are ce lua nou, iar istoricul site-ului rămâne curat.
+    old_adv = previous("advisories.json")
+    same_adv = False
+    if old_adv is not None:
+        try:
+            same_adv = json.loads(old_adv).get("advisories") == json.loads(dump(adv))
+        except ValueError:
+            pass
+    if same_adv and all(previous(n) == d for n, d in extra.items()):
+        print(f"{len(adv)} avertismente, nimic nou")
+        return
+
+    files = {"advisories.json": old_adv if same_adv else dump({"format": FORMAT, "generated": now, "advisories": adv}), **extra}
     index = dump({
         "format": FORMAT,
         # Crește la fiecare pachet: telefonul refuză un număr mai mic decât cel pe care îl are.
@@ -83,7 +103,7 @@ def main():
     for name, data in [*files.items(), ("index.json", index), ("index.sig", signature)]:
         with open(os.path.join(args.out, name), "wb") as f:
             f.write(data)
-    print(f"{len(adv)} avertismente, {sum(len(d) for d in files.values())} octeți")
+    print(f"{len(adv)} avertismente, {sum(len(d) for d in files.values())} octeți;", *notes)
 
 
 if __name__ == "__main__":
