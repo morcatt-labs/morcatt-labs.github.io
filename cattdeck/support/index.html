@@ -33,6 +33,19 @@
 .bon dd { margin: 0; text-align: right; max-width: 60%; }
 .bon .sum { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-weight: 700; }
 @media (max-width: 520px) { .bon { font-size: 13px; padding: 12px; } }
+.goal { margin: 22px 0 8px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.goal p { margin: 0 0 8px; }
+.goal progress {
+  display: block; width: 100%; height: 10px; margin: 12px 0 8px; border: 0; border-radius: 99px;
+  background: var(--line); overflow: hidden; appearance: none; -webkit-appearance: none;
+}
+.goal progress::-webkit-progress-bar { background: var(--line); border-radius: 99px; }
+.goal progress::-webkit-progress-value { background: var(--accent); border-radius: 99px; }
+.goal progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
+.goal .sum { margin: 0; color: var(--muted); font-size: 15px; }
+.goal .sum b { color: var(--text); }
+.crew { margin-top: 28px; }
+.crew h2 { margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -61,12 +74,24 @@
 <div><dt>Change</dt><dd>an app that works</dd></div>
 </dl>
 </div>
+<div class="goal">
+<p><b>Next goal: Cattdeck on iPhone</b></p>
+<p>The Apple licence costs $99 a year. With it, Cattdeck can go to the App Store.</p>
+<progress value="0" max="99" aria-label="$0 of $99 raised"></progress>
+<p class="sum"><b>$0</b> of $99 raised</p>
+</div>
 <p>Want to add a line to the receipt? The buttons are below.</p>
 <div class="give">
 <a href="https://paypal.me/morcatt" rel="noopener"><b>PayPal</b><span>one time</span></a>
 <a href="https://ko-fi.com/morcatt" rel="noopener"><b>Ko-fi</b><span>with a message</span></a>
 <a href="https://www.patreon.com/MorcattLabs" rel="noopener"><b>Patreon</b><span>monthly</span></a>
 <a href="https://mia-qr.bnm.md/1/m/BNM/VIC1c7237ec75194cbc83aae90321d2ce11" rel="noopener"><b>MIA</b><span>from Moldova</span></a>
+</div>
+<div class="crew">
+<h2>The home crew</h2>
+<p class="note">The people who keep Cattdeck going.</p>
+<p>No names here yet. The first one could be yours.</p>
+<p class="note">Want your name here? Write it in the donation message (PayPal or Ko-fi). Without it, you stay anonymous.</p>
 </div>
 <p class="note">Not a tax receipt. A donation is a gift and unlocks nothing: the app is the same for everyone.</p>
 <p>Thank you.</p>
@@ -92,12 +117,24 @@
 <div><dt>Rest</dt><dd>o aplicație care merge</dd></div>
 </dl>
 </div>
+<div class="goal">
+<p><b>Următorul scop: Cattdeck pe iPhone</b></p>
+<p>Licența Apple costă 99 $ pe an. Cu ea, Cattdeck poate intra în App Store.</p>
+<progress value="0" max="99" aria-label="0 $ din 99 $ strânși"></progress>
+<p class="sum"><b>0 $</b> din 99 $ strânși</p>
+</div>
 <p>Vrei să pui și tu un rând pe bon? Butoanele sunt mai jos.</p>
 <div class="give">
 <a href="https://paypal.me/morcatt" rel="noopener"><b>PayPal</b><span>o singură dată</span></a>
 <a href="https://ko-fi.com/morcatt" rel="noopener"><b>Ko-fi</b><span>cu un mesaj</span></a>
 <a href="https://www.patreon.com/MorcattLabs" rel="noopener"><b>Patreon</b><span>lunar</span></a>
 <a href="https://mia-qr.bnm.md/1/m/BNM/VIC1c7237ec75194cbc83aae90321d2ce11" rel="noopener"><b>MIA</b><span>din Moldova</span></a>
+</div>
+<div class="crew">
+<h2>Cei de acasă</h2>
+<p class="note">Oamenii care țin Cattdeck în viață.</p>
+<p>Încă niciun nume aici. Primul poate fi al tău.</p>
+<p class="note">Vrei să apari aici? Scrie-ți numele în mesajul donației (PayPal sau Ko-fi). Fără el, rămâi anonim.</p>
 </div>
 <p class="note">Bon nefiscal. Donația e un dar și nu deblochează nimic: aplicația e aceeași pentru toți.</p>
 <p>Mulțumim.</p>
@@ -123,12 +160,24 @@
 <div><dt>Сдача</dt><dd>приложение, которое работает</dd></div>
 </dl>
 </div>
+<div class="goal">
+<p><b>Следующая цель: Cattdeck на iPhone</b></p>
+<p>Лицензия Apple стоит 99 $ в год. С ней Cattdeck сможет попасть в App Store.</p>
+<progress value="0" max="99" aria-label="Собрано 0 $ из 99 $"></progress>
+<p class="sum">Собрано <b>0 $</b> из 99 $</p>
+</div>
 <p>Хотите добавить строчку в чек? Кнопки ниже.</p>
 <div class="give">
 <a href="https://paypal.me/morcatt" rel="noopener"><b>PayPal</b><span>один раз</span></a>
 <a href="https://ko-fi.com/morcatt" rel="noopener"><b>Ko-fi</b><span>с сообщением</span></a>
 <a href="https://www.patreon.com/MorcattLabs" rel="noopener"><b>Patreon</b><span>ежемесячно</span></a>
 <a href="https://mia-qr.bnm.md/1/m/BNM/VIC1c7237ec75194cbc83aae90321d2ce11" rel="noopener"><b>MIA</b><span>из Молдовы</span></a>
+</div>
+<div class="crew">
+<h2>Свои</h2>
+<p class="note">Люди, благодаря которым Cattdeck живёт.</p>
+<p>Здесь пока нет имён. Первым может быть ваше.</p>
+<p class="note">Хотите попасть сюда? Напишите имя в сообщении к пожертвованию (PayPal или Ko-fi). Без этого вы остаётесь анонимным.</p>
 </div>
 <p class="note">Чек не фискальный. Пожертвование — это подарок, оно ничего не открывает: приложение одинаково для всех.</p>
 <p>Спасибо.</p>
