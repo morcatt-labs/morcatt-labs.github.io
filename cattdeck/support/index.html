@@ -33,17 +33,6 @@
 .bon dd { margin: 0; text-align: right; max-width: 60%; }
 .bon .sum { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-weight: 700; }
 @media (max-width: 520px) { .bon { font-size: 13px; padding: 12px; } }
-.goal { margin: 22px 0 8px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
-.goal p { margin: 0 0 8px; }
-.goal progress {
-  display: block; width: 100%; height: 10px; margin: 12px 0 8px; border: 0; border-radius: 99px;
-  background: var(--line); overflow: hidden; appearance: none; -webkit-appearance: none;
-}
-.goal progress::-webkit-progress-bar { background: var(--line); border-radius: 99px; }
-.goal progress::-webkit-progress-value { background: var(--accent); border-radius: 99px; }
-.goal progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
-.goal .sum { margin: 0; color: var(--muted); font-size: 15px; }
-.goal .sum b { color: var(--text); }
 .bon .yours { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .bon .yours[hidden] { display: none; }
 .bon .yours p { margin: 0 0 4px; color: var(--muted); }
@@ -81,13 +70,7 @@
 <div><dt>Change</dt><dd>an app that works</dd></div>
 </dl>
 </div>
-<div class="goal">
-<p><b>Next goal: Cattdeck on iPhone</b></p>
-<p>The Apple licence costs $99 a year. With it, Cattdeck can go to the App Store.</p>
-<progress value="11" max="99" aria-label="$11 of $99 raised"></progress>
-<p class="sum"><b>$11</b> of $99 raised</p>
-</div>
-<p>Want to add a line to the receipt? The buttons are below.</p>
+<p>A donation covers the receipt above: the costs and the work. Want to add a line? The buttons are below.</p>
 <div class="give">
 <a href="https://paypal.me/morcatt" rel="noopener"><b>PayPal</b><span>one time</span></a>
 <a href="https://ko-fi.com/morcatt" rel="noopener"><b>Ko-fi</b><span>with a message</span></a>
@@ -120,13 +103,7 @@
 <div><dt>Rest</dt><dd>o aplicație care merge</dd></div>
 </dl>
 </div>
-<div class="goal">
-<p><b>Următorul scop: Cattdeck pe iPhone</b></p>
-<p>Licența Apple costă 99 $ pe an. Cu ea, Cattdeck poate intra în App Store.</p>
-<progress value="11" max="99" aria-label="11 $ din 99 $ strânși"></progress>
-<p class="sum"><b>11 $</b> din 99 $ strânși</p>
-</div>
-<p>Vrei să pui și tu un rând pe bon? Butoanele sunt mai jos.</p>
+<p>Donația acoperă bonul de mai sus: cheltuielile și munca. Vrei să pui și tu un rând? Butoanele sunt mai jos.</p>
 <div class="give">
 <a href="https://paypal.me/morcatt" rel="noopener"><b>PayPal</b><span>o singură dată</span></a>
 <a href="https://ko-fi.com/morcatt" rel="noopener"><b>Ko-fi</b><span>cu un mesaj</span></a>
@@ -159,13 +136,7 @@
 <div><dt>Сдача</dt><dd>приложение, которое работает</dd></div>
 </dl>
 </div>
-<div class="goal">
-<p><b>Следующая цель: Cattdeck на iPhone</b></p>
-<p>Лицензия Apple стоит 99 $ в год. С ней Cattdeck сможет попасть в App Store.</p>
-<progress value="11" max="99" aria-label="Собрано 11 $ из 99 $"></progress>
-<p class="sum">Собрано <b>11 $</b> из 99 $</p>
-</div>
-<p>Хотите добавить строчку в чек? Кнопки ниже.</p>
+<p>Пожертвование покрывает чек выше: расходы и работу. Хотите добавить строчку? Кнопки ниже.</p>
 <div class="give">
 <a href="https://paypal.me/morcatt" rel="noopener"><b>PayPal</b><span>один раз</span></a>
 <a href="https://ko-fi.com/morcatt" rel="noopener"><b>Ko-fi</b><span>с сообщением</span></a>
@@ -199,11 +170,6 @@
     ru: n => 'Развернуть чек: ещё ' + n + ' ' + ({ one: 'строка', few: 'строки' }[new Intl.PluralRules('ru').select(n)] || 'строк')
   };
   const anon = { en: 'no name', ro: 'fără nume', ru: 'без имени' };
-  const sum = {
-    en: (r, g) => ['$' + r + ' of $' + g + ' raised', ['', '$' + r, ' of $' + g + ' raised']],
-    ro: (r, g) => [r + ' $ din ' + g + ' $ strânși', ['', r + ' $', ' din ' + g + ' $ strânși']],
-    ru: (r, g) => ['Собрано ' + r + ' $ из ' + g + ' $', ['Собрано ', r + ' $', ' из ' + g + ' $']]
-  };
   const safeUrl = u => typeof u === 'string' && /^https:\/\/(github\.com|ko-fi\.com)\/[\w.-]+$/.test(u);
   const row = (name, url, value) => {
     const div = document.createElement('div');
@@ -219,8 +185,6 @@
     div.append(dt, dd);
     return div;
   };
-  const r = Math.max(0, Math.round(+d.raised_usd || 0));
-  const g = Math.max(1, Math.round(+d.goal_usd || 99));
   const people = (d.people || [])
     .filter(p => p && typeof p.name === 'string' && p.name.trim())
     .map(p => ({ name: p.name.trim().slice(0, 40), url: p.url }));
@@ -246,13 +210,6 @@
       box.append(dl);
     }
     box.hidden = !people.length && !n;
-    const bar = sec.querySelector('.goal progress');
-    const txt = sec.querySelector('.goal .sum');
-    const [label, parts] = sum[lang](r, g);
-    bar.max = g; bar.value = Math.min(r, g); bar.setAttribute('aria-label', label);
-    const b = document.createElement('b');
-    b.textContent = parts[1];
-    txt.replaceChildren(parts[0], b, parts[2]);
   }
 })();
 </script>
