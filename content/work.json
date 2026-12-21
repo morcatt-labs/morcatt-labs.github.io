@@ -1,0 +1,104 @@
+{
+  "note": "Everything on morcatt.com/work/ and the selected work on the home page comes from this file. Client work stays without names. Run .github/site/build.py after a change (the Site action does it on push).",
+  "entries": [
+    {
+      "id": "cattdeck",
+      "title": "Cattdeck",
+      "year": 2026,
+      "kind": "Android and iPhone app · Morcatt Labs",
+      "icon": "/img/cattdeck.png",
+      "featured": true,
+      "summary": "A Synology NAS manager for the phone: files, Docker, packages, settings, alerts and a security check, in four languages. In a closed test on Android.",
+      "links": [{ "label": "About Cattdeck", "href": "https://labs.morcatt.com/cattdeck/" }]
+    },
+    {
+      "id": "cattseo",
+      "title": "CattSEO",
+      "year": 2026,
+      "kind": "WordPress plugin · Morcatt Labs",
+      "icon": "/img/cattseo.png",
+      "featured": true,
+      "summary": "Makes a WordPress site multilingual by translating it on the server from your own dictionary, with hreflang, translated SEO and WooCommerce.",
+      "links": [{ "label": "Features and pricing", "href": "https://morcatt.com/cattseo/" }]
+    },
+    {
+      "id": "cattport",
+      "title": "Cattport",
+      "year": 2026,
+      "kind": "DSM package · Morcatt Labs",
+      "icon": "/img/cattport.png",
+      "repo": "morcatt-labs/cattport",
+      "summary": "Puts your Docker services and links as tiles in the Synology DSM menu. In Package Center through our own package source.",
+      "links": [{ "label": "Source on GitHub", "href": "https://github.com/morcatt-labs/cattport" }]
+    },
+    {
+      "id": "perestroika",
+      "title": "Perestroika",
+      "year": 2026,
+      "kind": "DSM package · Morcatt Labs",
+      "icon": "/img/perestroika.png",
+      "icon_shape": "stamp",
+      "repo": "morcatt-labs/perestroika",
+      "summary": "Writes a docker-compose.yml for every container on a Synology NAS, even the ones made by hand. It only reads, never changes.",
+      "links": [{ "label": "Source on GitHub", "href": "https://github.com/morcatt-labs/perestroika" }]
+    },
+    {
+      "id": "football-bot",
+      "title": "Football team bot",
+      "year": 2026,
+      "kind": "Telegram bot and web panel",
+      "featured": true,
+      "summary": "Keeps track of a weekly football game, splits the players into balanced teams and runs anonymous votes. One small container on my NAS."
+    },
+    {
+      "id": "nas-bot",
+      "title": "NAS watcher",
+      "year": 2026,
+      "kind": "Telegram bot",
+      "summary": "A Telegram bot for my home NAS: a status panel, alerts and a few safe controls."
+    },
+    {
+      "id": "academic-portfolio",
+      "title": "Portfolio for a researcher",
+      "year": 2026,
+      "kind": "Client website",
+      "summary": "A public academic portfolio with research and publications, a private office to edit it, and QR code tools."
+    },
+    {
+      "id": "renovation-site",
+      "title": "Website for a renovation company",
+      "year": 2026,
+      "kind": "Client website",
+      "summary": "Service pages, a project gallery, a contact form with a small CRM and a content editor. Not launched yet."
+    },
+    {
+      "id": "smart-home",
+      "title": "Smart home for a family house",
+      "year": 2026,
+      "kind": "Home Assistant",
+      "summary": "Lights, cameras and voice commands set up room by room, with rules that stay on the home network."
+    },
+    {
+      "id": "lg-tv",
+      "title": "TV channels on an LG TV",
+      "year": 2026,
+      "kind": "Smart TV",
+      "summary": "Romanian and Moldovan TV channels on an LG smart TV."
+    },
+    {
+      "id": "medscopex",
+      "title": "MedScopeX",
+      "year": 2025,
+      "kind": "Machine learning · Flask",
+      "featured": true,
+      "summary": "Medical image analysis with a convolutional neural network, and an AI assistant to talk through the results."
+    },
+    {
+      "id": "smart-dictionary",
+      "title": "Smart dictionary",
+      "year": 2025,
+      "kind": "Web app · Flask",
+      "summary": "A Romanian dictionary with meanings, stress marks and pronunciation."
+    }
+  ]
+}

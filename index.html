@@ -3,43 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morcatt Labs</title>
-<meta name="description" content="Apps made with patience and care, to make everyday things a little easier: Cattdeck, CattSEO, Cattport and Perestroika.">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Morcatt: Cătălin's software and companies</title>
+<meta name="description" content="Morcatt is the home of Cătălin's work: Morcatt Labs, the apps and sites he has built since college, and how to reach him. Based in Moldova.">
+<link rel="canonical" href="https://morcatt.com/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14161a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morcatt">
+<meta property="og:title" content="Morcatt: Cătălin's software and companies">
+<meta property="og:description" content="Morcatt Labs, the apps and sites built since college, and how to reach me.">
+<meta property="og:url" content="https://morcatt.com/">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<header>
-<span class="brand"><img src="favicon.png" alt="" width="28" height="28">Morcatt Labs</span>
+<div class="backdrop" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="/"><img src="/favicon.png" alt="" width="30" height="30">Morcatt</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="#companies">Companies</a></li>
+<li><a href="/work/">Work</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
 </header>
-<main>
-<section class="hero">
-<img class="logo" src="logo.png" alt="Morcatt Labs logo" width="160" height="160">
-<h1>Morcatt Labs</h1>
-<p class="lead">Apps made with patience and care, to make everyday things a little easier. Made in Moldova 🇲🇩</p>
+
+<main id="main">
+<section class="wrap hero" aria-labelledby="hero-title">
+<h1 id="hero-title" class="wide">Hi, I'm Cătălin.<br> I build software.</h1>
+<p>Morcatt is the home of my work: the company I run, what I've made since college, and how to reach me. I live and work in Moldova.</p>
+<div class="actions">
+<a class="btn btn-primary" href="/work/">See my work</a>
+<a class="btn btn-quiet" href="#contact">Get in touch</a>
+</div>
 </section>
-<section>
-<h2>Cattdeck</h2>
-<p>Manage your own Synology NAS from your phone: files, Docker, packages, storage. It talks directly to your NAS, with no account and no tracking.</p>
-<p><a href="cattdeck/privacy/">Privacy policy</a></p>
+
+<section class="wrap section" id="companies" aria-labelledby="companies-title">
+<h2 id="companies-title">Companies</h2>
+<div class="company">
+<img src="/apple-touch-icon.png" alt="" width="64" height="64">
+<div>
+<h3><a href="https://labs.morcatt.com/">Morcatt Labs</a></h3>
+<span class="domain">labs.morcatt.com</span>
+<p>Apps for people who run their own NAS, home servers and websites: Cattdeck, Cattport, Perestroika and CattSEO. Also custom work in apps, websites, smart home and data.</p>
+<div class="icons" aria-hidden="true"><img src="/img/cattdeck.png" alt="" width="32" height="32"><img src="/img/cattport.png" alt="" width="32" height="32"><img class="stamp" src="/img/perestroika.png" alt="" width="32" height="32"><img src="/img/cattseo.png" alt="" width="32" height="32"></div>
+</div>
+</div>
 </section>
-<section>
-<h2>CattSEO</h2>
-<p>Multilingual SEO for WordPress: your site in several languages, translated on the server from your own dictionary, with language addresses, hreflang, translated SEO and WooCommerce support. Nothing extra loads on your visitors' pages.</p>
-<p><a href="cattseo/">CattSEO: features and pricing</a> · <a href="cattseo/docs/">Documentation</a></p>
+
+<section class="work section" aria-labelledby="selected-title">
+<div class="wrap">
+<h2 id="selected-title">Selected work</h2>
+<p class="intro">A few things I've built, from a phone app to a medical imaging model.</p>
+<!-- featured:start -->
+<ul class="cards">
+<li class="card">
+<img class="mark" src="/img/cattdeck.png" alt="" width="44" height="44">
+<div>
+<h3>Cattdeck</h3>
+<p class="meta">Android and iPhone app · Morcatt Labs</p>
+<p>A Synology NAS manager for the phone: files, Docker, packages, settings, alerts and a security check, in four languages. In a closed test on Android.</p>
+<a href="https://labs.morcatt.com/cattdeck/">About Cattdeck</a>
+</div>
+</li>
+<li class="card">
+<img class="mark" src="/img/cattseo.png" alt="" width="44" height="44">
+<div>
+<h3>CattSEO</h3>
+<p class="meta">WordPress plugin · Morcatt Labs</p>
+<p>Makes a WordPress site multilingual by translating it on the server from your own dictionary, with hreflang, translated SEO and WooCommerce.</p>
+<a href="https://morcatt.com/cattseo/">Features and pricing</a>
+</div>
+</li>
+<li class="card">
+<span class="mark letter" aria-hidden="true">F</span>
+<div>
+<h3>Football team bot</h3>
+<p class="meta">Telegram bot and web panel</p>
+<p>Keeps track of a weekly football game, splits the players into balanced teams and runs anonymous votes. One small container on my NAS.</p>
+</div>
+</li>
+<li class="card">
+<span class="mark letter" aria-hidden="true">M</span>
+<div>
+<h3>MedScopeX</h3>
+<p class="meta">Machine learning · Flask</p>
+<p>Medical image analysis with a convolutional neural network, and an AI assistant to talk through the results.</p>
+</div>
+</li>
+</ul>
+<!-- featured:end -->
+<a class="more" href="/work/">All work, year by year</a>
+</div>
 </section>
-<section>
-<h2>Cattport</h2>
-<p>Put your Docker services and links in the Synology DSM menu.</p>
-<p><a href="https://github.com/morcatt-labs/cattport">Cattport on GitHub</a> · <a href="https://morcatt-labs.github.io/packages/">Install from Package Center</a></p>
+
+<section class="wrap section" aria-labelledby="now-title">
+<h2 id="now-title">Now</h2>
+<p class="now">Cattdeck is in a closed test on Android and getting ready for Google Play. The iPhone version comes after that. On the side, I'm going through my college projects from 2018 on, to tell how all this started.</p>
+<p class="now-date">December 2026</p>
 </section>
-<section>
-<h2>Perestroika</h2>
-<p>A docker-compose.yml for every container on your Synology NAS, even the ones you made by hand in Container Manager. It only reads your containers and never changes them.</p>
-<p><a href="https://github.com/morcatt-labs/perestroika">Perestroika on GitHub</a> · <a href="https://morcatt-labs.github.io/packages/">Install from Package Center</a></p>
+
+<section class="wrap contact" id="contact" aria-labelledby="contact-title">
+<h2 id="contact-title">Say hello</h2>
+<p>A project, a question about one of my apps, or just a note. I read everything.</p>
+<a class="mail" href="mailto:contact@morcatt.com">contact@morcatt.com</a>
 </section>
 </main>
-<footer>Morcatt Labs · Moldova</footer>
+
+<footer>
+<div class="wrap">
+<p>© 2026 Morcatt, Moldova.</p>
+<nav aria-label="Footer">
+<ul>
+<li><a href="https://labs.morcatt.com/">Morcatt Labs</a></li>
+<li><a href="/cattdeck/privacy/">Cattdeck privacy</a></li>
+<li><a href="https://github.com/morcatt-labs">GitHub</a></li>
+</ul>
+</nav>
+</div>
+</footer>
 </body>
 </html>

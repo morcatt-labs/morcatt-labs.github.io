@@ -1,0 +1,52 @@
+# Redraws morcatt.com/work/ and the selected work on the home page from
+# content/work.json, with the latest release of each public repo. Runs when the data or the
+# script changes, once a day for new releases, and by hand.
+# When nothing changed, nothing is committed.
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/work.json"
+      - ".github/site/**"
+      - ".github/workflows/site.yml"
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Draw the work pages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I .github/site/build.py
+
+      - name: Publish if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add index.html work/index.html content/releases.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "Morcatt Labs"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Site: lista de lucrări actualizată"
+          git pull -q --rebase
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || true
