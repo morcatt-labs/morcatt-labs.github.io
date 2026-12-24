@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packroom, a back office for a small shop | Morcatt</title>
+<meta name="description" content="For a small online shop: every order from the check to the courier, with the stock and the parcels of the day next to it.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14161a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morcatt">
+<meta property="og:title" content="Packroom, a back office for a small shop | Morcatt">
+<meta property="og:description" content="For a small online shop: every order from the check to the courier, with the stock and the parcels of the day next to it.">
+<meta property="og:image" content="https://morcatt.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Morcatt: software that keeps your business running quietly.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/apps.css">
+</head>
+<body class="app-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/"><svg width="22" height="18" viewBox="16 22 68 56" aria-hidden="true"><path d="M16 22h19l28 27H44z"/><path class="fold" d="M44 51h19L35 78H16z"/><rect class="cur" x="57" y="67" width="27" height="11"/></svg><span>Morcatt</span></a>
+<nav aria-label="Main">
+<a href="/work/orders/">The project</a>
+<a href="/work/">Work</a>
+</nav>
+</div>
+</header>
+
+<main id="main" class="app-wrap">
+<div class="app-intro">
+<p class="app-kind">Back office for a small online shop</p>
+<h1>Packroom</h1>
+<p class="app-lead">Take an order the whole way, as a small shop does: check it, pick it from the shelves, pack it, print the label and hand it to the courier. The stock, the money to collect and the courier's list follow each step. The app opens in Romanian; the EN button at its top turns it into English. The data is a sample. Nothing you do here is saved or sent.</p>
+<noscript><p class="app-lead">This page needs JavaScript to respond. <a href="/work/orders/">Read about the project</a>.</p></noscript>
+</div>
+
+<div class="app pack" id="app" lang="ro" hidden>
+<fieldset class="app-lang">
+<legend class="vh" data-t="langLegend">Limba aplicației</legend>
+<label><input type="radio" name="lang" value="ro" aria-label="Română" checked><span>RO</span></label>
+<label><input type="radio" name="lang" value="en" aria-label="English"><span>EN</span></label>
+</fieldset>
+<div class="app-stack">
+<div class="panel-head">
+<p class="status" id="status" role="status"></p>
+<button class="btn quiet" type="button" id="add" data-t="add">Intră o comandă nouă</button>
+</div>
+
+<dl class="nums">
+<div><dt data-t="nShip">De trimis azi</dt><dd id="n-ship"></dd></div>
+<div><dt data-t="nLate">Întârziate</dt><dd id="n-late"></dd></div>
+<div><dt data-t="nWait">Așteaptă verificare</dt><dd id="n-wait"></dd></div>
+<div><dt data-t="nCash">Bani la curier</dt><dd id="n-cash"></dd></div>
+</dl>
+
+<fieldset>
+<legend class="vh" data-t="stepsLegend">Pașii unei comenzi</legend>
+<div class="steps" id="steps">
+<label><input type="radio" name="step" value="check"><span><b id="c-check"></b>De verificat</span></label>
+<label><input type="radio" name="step" value="pick"><span><b id="c-pick"></b>De adunat</span></label>
+<label><input type="radio" name="step" value="pack"><span><b id="c-pack"></b>De împachetat</span></label>
+<label><input type="radio" name="step" value="ready"><span><b id="c-ready"></b>Gata de predat</span></label>
+<label><input type="radio" name="step" value="way"><span><b id="c-way"></b>Pe drum</span></label>
+<label><input type="radio" name="step" value="closed"><span><b id="c-closed"></b>Închise</span></label>
+</div>
+</fieldset>
+
+<div class="desk">
+<section class="queue" aria-labelledby="queue-title">
+<h2 id="queue-title"></h2>
+<ul id="queue"></ul>
+</section>
+<article class="slip" id="sheet" aria-labelledby="sheet-title"></article>
+</div>
+
+<div class="app-cols even">
+<section class="panel" aria-labelledby="stock-title">
+<div class="panel-head"><h2 id="stock-title" data-t="stockTitle">Stoc</h2><small data-t="stockSub">Liber înseamnă ce e pe raft minus ce e rezervat pentru comenzile deschise</small></div>
+<ul class="stock" id="stock"></ul>
+</section>
+<section class="panel" aria-labelledby="van-title">
+<div class="panel-head"><h2 id="van-title" data-t="vanTitle">Curierul de azi</h2><small data-t="vanSub">Vine la 17:00</small></div>
+<ul class="stock" id="van"></ul>
+<p id="van-sum"></p>
+<button class="btn" type="button" id="van-go" data-t="vanGo">Curierul a luat coletele</button>
+</section>
+</div>
+</div>
+</div>
+
+<p class="app-foot">Need an app like this for your business? Write to <a href="mailto:contact@morcatt.com">contact@morcatt.com</a>.</p>
+</main>
+
+<script>
+(function () {
+  /* The sample day stands at 14:20. Each step moves the clock a few minutes on. */
+  var now = 860, lang = 'ro';
+  var goods = [
+    { id: 'honey', sku: 'HON-500', shelf: 'A1', price: 115, kg: 0.75, hand: 14, low: 4, fragile: true },
+    { id: 'jam', sku: 'JAM-300', shelf: 'A2', price: 85, kg: 0.5, hand: 9, low: 4, fragile: true },
+    { id: 'plums', sku: 'PLM-250', shelf: 'B1', price: 45, kg: 0.27, hand: 22, low: 6 },
+    { id: 'tea', sku: 'TEA-050', shelf: 'B2', price: 55, kg: 0.07, hand: 18, low: 6 },
+    { id: 'soap', sku: 'SOP-OAT', shelf: 'B3', price: 50, kg: 0.12, hand: 7, low: 4 },
+    { id: 'candle', sku: 'CND-BEE', shelf: 'C1', price: 60, kg: 0.2, hand: 11, low: 4 },
+    { id: 'mug', sku: 'MUG-CLY', shelf: 'C2', price: 120, kg: 0.4, hand: 3, low: 4, fragile: true },
+    { id: 'bowl', sku: 'BWL-CER', shelf: 'C3', price: 95, kg: 0.45, hand: 6, low: 3, fragile: true }
+  ];
+  var boxes = { env: 0.05, small: 0.15, medium: 0.3 };
+  var fees = { courier: 60, locker: 40, pickup: 0 };
+  var stages = ['check', 'pick', 'pack', 'ready', 'way', 'closed'];
+
+  /* Every text of the app, once for each language. The fixed texts of the page are written
+     in Romanian in the markup above (data-t); their English is in en.fixed. */
+  var TX = {
+    ro: {
+      comma: ',',
+      goods: { honey: 'Miere de salcâm, 500 g', jam: 'Dulceață de nuci verzi, 300 g', plums: 'Prune uscate, 250 g', tea: 'Ceai de plante, 50 g', soap: 'Săpun cu ovăz', candle: 'Lumânare din ceară de albine', mug: 'Cană de lut', bowl: 'Castron de ceramică' },
+      boxes: { env: 'Plic cu bule', small: 'Cutie mică', medium: 'Cutie medie' },
+      titles: { check: 'De verificat', pick: 'De adunat', pack: 'De împachetat', ready: 'Gata de predat', way: 'Pe drum', closed: 'Închise' },
+      days: ['Alaltăieri, ', 'Ieri, ', 'Azi, '],
+      placed: function (w) { return 'comandată ' + w.toLowerCase(); },
+      locker: function (n) { return 'Pachetomat ' + n; },
+      shop: 'Ridicare din magazin',
+      order: function (id) { return 'Comanda ' + id; },
+      shelf: function (s) { return 'Raftul ' + s; },
+      onShelf: function (s) { return 'raftul ' + s; },
+      pay: { card: 'Achitat cu cardul', cash: 'Achitat în numerar', cod: 'Plata la livrare', noTransfer: 'Transfer neprimit', transfer: 'Achitat prin transfer' },
+      ship: { courier: 'Curier', locker: 'Pachetomat', pickup: 'Ridicare din magazin' },
+      ends: { delivered: 'Livrată', returned: 'Returnată', cancelled: 'Anulată' },
+      due: { late: 'Întârzie o zi', today: 'Pleacă azi', tomorrow: 'Pleacă mâine' },
+      tOut: 'În livrare',
+      tLocker: function (h) { return 'În pachetomat de la ' + h; },
+      tToLocker: 'În drum spre pachetomat',
+      tCourier: 'La curier',
+      /* the history of an order */
+      lPlaced: 'Comandă plasată pe site',
+      lCard: 'Achitată cu cardul',
+      lHeld: 'Stoc rezervat',
+      lPicked: 'Adunată de pe rafturi',
+      lPacked: function (box, kg) { return 'Împachetată și etichetată: ' + boxName(box).toLowerCase() + ', ' + kilos(kg); },
+      lPackedShop: function (box, kg) { return 'Împachetată: ' + boxName(box).toLowerCase() + ', ' + kilos(kg) + '. Clientul a fost anunțat'; },
+      lHanded: 'Predată curierului',
+      lDelivered: function (sum) { return 'Livrată' + (sum ? '. Curierul a încasat ' + lei(sum) : ''); },
+      lRefused: function (ship) { return (ship === 'locker' ? 'Neridicată din pachetomat' : 'Refuzată la ușă') + '. Coletul s-a întors'; },
+      lTransfer: function (sum) { return 'A sosit transferul bancar: ' + lei(sum); },
+      lCalled: 'Confirmată la telefon',
+      lRestock: function (n, id) { return 'Marfă nouă pe raft: ' + times(n, id); },
+      lCancelled: 'Anulată înainte de împachetare',
+      lUnpick: 'Trimisă înapoi la adunat',
+      lUnpack: 'Etichetă anulată',
+      lTaken: function (sum) { return 'Ridicată din magazin' + (sum ? '. Achitat în numerar: ' + lei(sum) : ''); },
+      /* the line above the numbers */
+      sShort: function (id, n, g, left) { return 'Comanda ' + id + ' așteaptă marfă: cere ' + times(n, g) + ', liber în stoc: ' + left + '.'; },
+      sApproved: function (id) { return 'Comanda ' + id + ' e aprobată. Produsele ei sunt rezervate și așteaptă să fie adunate.'; },
+      sCancelled: function (id) { return 'Comanda ' + id + ' e anulată. Pentru ea nu s-a rezervat nimic.'; },
+      sNotPicked: function (id, left) { return 'Comanda ' + id + ' nu e adunată încă. Au rămas pe raft: ' + left.map(function (item) { return times(item[1], item[0]) + ', raftul ' + good(item[0]).shelf; }).join('; ') + '.'; },
+      sPicked: function (id) { return 'Comanda ' + id + ' e adunată. Urmează cutia și eticheta.'; },
+      sUnpick: function (id) { return 'Comanda ' + id + ' s-a întors la adunat.'; },
+      sShopShelf: function (id, who) { return 'Comanda ' + id + ' e pe raftul de ridicări. ' + who + ' a primit mesaj că e gata.'; },
+      sLabel: function (code, id) { return 'Eticheta ' + code + ' e tipărită. Comanda ' + id + ' e pe lista curierului de la 17:00.'; },
+      sUnpack: function (id) { return 'Eticheta comenzii ' + id + ' e anulată. Coletul s-a întors la împachetat.'; },
+      sHanded: function (id, who) { return 'Comanda ' + id + ' a plecat cu curierul. ' + who + ' a primit prin mesaj numărul AWB.'; },
+      sTaken: function (id, who) { return 'Comanda ' + id + ' e închisă. ' + who + ' a ridicat-o din magazin.'; },
+      sDelivered: function (id, sum) { return 'Comanda ' + id + ' e livrată.' + (sum ? ' Curierul aduce ' + lei(sum) + '.' : ''); },
+      sReturned: function (id) { return 'Comanda ' + id + ' s-a întors. Produsele ei sunt din nou pe raft.'; },
+      sVan: function (n, kg, cash) { return 'Curierul a luat ' + count(n, 'colet', 'colete') + ', ' + kilos(kg) + '. ' + (cash ? 'De încasat la ușă: ' + lei(cash) + '.' : 'Toate sunt achitate.'); },
+      sCame: function (id, who, more) { return who + ' a trimis comanda ' + id + '. ' + tx(more); },
+      sWaitTransfer: function (id) { return 'Comanda ' + id + ' așteaptă transferul bancar.'; },
+      sWaitCall: function (id) { return 'Comanda ' + id + ' așteaptă un telefon: e prima comandă cu plata la livrare.'; },
+      sStart: function (n) { return 'Curierul vine la 17:00. ' + (n === 1 ? 'Un colet de azi nu e gata încă.' : count(n, 'colet', 'colete') + ' de azi nu sunt gata încă.'); },
+      /* what the chosen order asks for */
+      todo: 'Ce e de făcut acum',
+      checkTitle: 'Înainte să ajungă la rafturi',
+      checkTransfer: function (sum) { return 'Clientul a ales transfer bancar. Suma de ' + lei(sum) + ' n-a sosit încă, așa că pentru comandă nu s-a rezervat nimic.'; },
+      bPaid: 'A sosit plata',
+      checkCall: 'E prima comandă a acestui client și se plătește la livrare. Un telefon scurt acum te scapă de un colet întors.',
+      bCalled: 'Confirmată la telefon',
+      checkShort: function (n, g, left) { return 'Comanda cere ' + times(n, g) + ', liber în stoc: ' + left + '. Restul e rezervat pentru alte comenzi.'; },
+      bRestock: function (n, g) { return 'A venit marfă: ' + times(n, g); },
+      bCancel: 'Anulează comanda',
+      pickTitle: 'Adună de pe rafturi',
+      pickHelp: 'Lista merge în ordinea rafturilor, de la A la C. Bifează fiecare produs când e în coș.',
+      bPicked: 'Adunată, treci la împachetat',
+      packTitle: 'Împachetează',
+      box: 'Cutie',
+      fits: 'cea mai potrivită',
+      weight: function (kg) { return 'Greutate cu tot cu ambalaj: ' + kilos(kg) + '.'; },
+      fragile: 'Fragil: înăuntru e sticlă sau lut. Umple golurile cu hârtie.',
+      bShopShelf: 'Împachetată, pune-o pe raftul de ridicări',
+      bLabel: 'Tipărește eticheta',
+      bUnpick: 'Înapoi la adunat',
+      shopTitle: 'Pe raftul de ridicări',
+      shopText: function (who, sum) { return who + ' a primit mesaj că e gata coletul.' + (sum ? ' De plată în magazin: ' + lei(sum) + '.' : ''); },
+      bTaken: 'Clientul a ridicat-o',
+      readyTitle: 'Etichetată, așteaptă curierul',
+      labelName: function (code, who, where, box, kg, sum) { return 'Eticheta de curier ' + code + ': ' + who + ', ' + where + ', ' + boxName(box).toLowerCase() + ', ' + kilos(kg) + ', ' + (sum ? 'de încasat ' + lei(sum) : 'achitat'); },
+      collect: function (sum) { return 'De încasat ' + lei(sum); },
+      paid: 'Achitat',
+      bHand: 'Predă curierului',
+      bUnpack: 'Anulează eticheta',
+      wayText: function (code, sum) { return 'Număr AWB ' + code + '.' + (sum ? ' Curierul încasează ' + lei(sum) + ' la ușă.' : ''); },
+      bDelivered: 'Livrată',
+      bNotTaken: 'Neridicată din pachetomat',
+      bRefused: 'Refuzată la ușă',
+      closedText: { delivered: 'La comanda asta nu mai e nimic de făcut.', returned: 'Coletul s-a întors și produsele sunt din nou pe raft.', cancelled: 'Anulată înainte să se împacheteze ceva.' },
+      noteFrom: 'Mesaj de la client: ',
+      notes: { gift: 'E cadou de nuntă. Vă rog să împachetați bine cănile.', neighbour: 'Dacă nu sunt acasă, lăsați-l, vă rog, la vecina de la ap. 10.' },
+      items: 'Produse',
+      deliveryBy: function (how) { return 'Livrare, ' + how.toLowerCase(); },
+      freeOf: 'Gratuit',
+      totalBy: function (how) { return 'Total, ' + how.toLowerCase(); },
+      history: 'Istoric',
+      none: 'Aici nu așteaptă nimic.',
+      inside: function (n, sum) { return count(n, 'produs', 'produse') + ', ' + lei(sum); },
+      stockLine: function (g, held) { return g.sku + ' · raftul ' + g.shelf + ' · pe raft: ' + g.hand + ', rezervat: ' + held; },
+      freeCount: function (n) { return n + (n === 1 ? ' liberă' : ' libere'); },
+      out: 'Epuizat',
+      lowStock: 'Pe sfârșite',
+      noParcel: 'Niciun colet nu e etichetat încă.',
+      vanSum: function (n, kg, cash) { return count(n, 'colet', 'colete') + ', ' + kilos(kg) + '. De încasat la ușă: ' + lei(cash) + '.'; }
+    },
+    en: {
+      comma: '.',
+      goods: { honey: 'Acacia honey, 500 g', jam: 'Walnut jam, 300 g', plums: 'Dried plums, 250 g', tea: 'Herbal tea, 50 g', soap: 'Oat soap', candle: 'Beeswax candle', mug: 'Clay mug', bowl: 'Ceramic bowl' },
+      boxes: { env: 'Padded envelope', small: 'Small box', medium: 'Medium box' },
+      titles: { check: 'To check', pick: 'To pick', pack: 'To pack', ready: 'Ready to go', way: 'On the way', closed: 'Closed' },
+      days: ['Two days ago ', 'Yesterday ', 'Today '],
+      placed: function (w) { return 'placed ' + w.toLowerCase(); },
+      locker: function (n) { return 'Parcel locker ' + n; },
+      shop: 'Pickup in the shop',
+      order: function (id) { return 'Order ' + id; },
+      shelf: function (s) { return 'Shelf ' + s; },
+      onShelf: function (s) { return 'shelf ' + s; },
+      pay: { card: 'Paid by card', cash: 'Paid in cash', cod: 'Cash on delivery', noTransfer: 'Transfer not received', transfer: 'Paid by transfer' },
+      ship: { courier: 'Courier', locker: 'Parcel locker', pickup: 'Pickup in the shop' },
+      ends: { delivered: 'Delivered', returned: 'Came back', cancelled: 'Cancelled' },
+      due: { late: 'Late by a day', today: 'Ships today', tomorrow: 'Ships tomorrow' },
+      tOut: 'Out for delivery',
+      tLocker: function (h) { return 'In the locker since ' + h; },
+      tToLocker: 'On the way to the locker',
+      tCourier: 'With the courier',
+      lPlaced: 'Order placed on the site',
+      lCard: 'Paid by card',
+      lHeld: 'Stock reserved',
+      lPicked: 'Picked from the shelves',
+      lPacked: function (box, kg) { return 'Packed and labelled: ' + boxName(box).toLowerCase() + ', ' + kilos(kg); },
+      lPackedShop: function (box, kg) { return 'Packed: ' + boxName(box).toLowerCase() + ', ' + kilos(kg) + '. Message sent to the client'; },
+      lHanded: 'Handed to the courier',
+      lDelivered: function (sum) { return 'Delivered' + (sum ? '. The courier collected ' + lei(sum) : ''); },
+      lRefused: function (ship) { return (ship === 'locker' ? 'Not taken from the locker' : 'Refused at the door') + '. The parcel came back'; },
+      lTransfer: function (sum) { return 'Bank transfer arrived: ' + lei(sum); },
+      lCalled: 'Confirmed by phone',
+      lRestock: function (n, id) { return 'New stock on the shelf: ' + times(n, id); },
+      lCancelled: 'Cancelled before packing',
+      lUnpick: 'Sent back to picking',
+      lUnpack: 'Label cancelled',
+      lTaken: function (sum) { return 'Taken from the shop' + (sum ? '. Paid in cash: ' + lei(sum) : ''); },
+      sShort: function (id, n, g, left) { return 'Order ' + id + ' waits for stock: it needs ' + times(n, g) + ' and ' + left + ' is free.'; },
+      sApproved: function (id) { return 'Order ' + id + ' is approved. Its items are reserved and it waits to be picked.'; },
+      sCancelled: function (id) { return 'Order ' + id + ' is cancelled. Nothing was reserved for it.'; },
+      sNotPicked: function (id, left) { return 'Order ' + id + ' is not picked yet. Still on the shelf: ' + left.map(function (item) { return times(item[1], item[0]) + ', shelf ' + good(item[0]).shelf; }).join('; ') + '.'; },
+      sPicked: function (id) { return 'Order ' + id + ' is picked. Next: choose the box and print the label.'; },
+      sUnpick: function (id) { return 'Order ' + id + ' is back in picking.'; },
+      sShopShelf: function (id, who) { return 'Order ' + id + ' is on the pickup shelf. ' + who + ' got a message that it is ready.'; },
+      sLabel: function (code, id) { return 'Label ' + code + ' is printed. Order ' + id + ' is on the courier\'s list for 17:00.'; },
+      sUnpack: function (id) { return 'The label of order ' + id + ' is cancelled. The parcel is back in packing.'; },
+      sHanded: function (id, who) { return 'Order ' + id + ' left with the courier. ' + who + ' got the tracking number by message.'; },
+      sTaken: function (id, who) { return 'Order ' + id + ' is closed. ' + who + ' took it from the shop.'; },
+      sDelivered: function (id, sum) { return 'Order ' + id + ' is delivered.' + (sum ? ' The courier brings ' + lei(sum) + '.' : ''); },
+      sReturned: function (id) { return 'Order ' + id + ' came back. Its items are on the shelf again.'; },
+      sVan: function (n, kg, cash) { return 'The courier took ' + n + (n === 1 ? ' parcel, ' : ' parcels, ') + kilos(kg) + '. ' + (cash ? lei(cash) + ' to collect at the door.' : 'All of them are paid.'); },
+      sCame: function (id, who, more) { return 'Order ' + id + ' from ' + who + ' came in. ' + tx(more); },
+      sWaitTransfer: function (id) { return 'Order ' + id + ' waits for the bank transfer.'; },
+      sWaitCall: function (id) { return 'Order ' + id + ' waits for a call: a first order with cash on delivery.'; },
+      sStart: function (n) { return 'The courier comes at 17:00. ' + n + (n === 1 ? ' parcel for today is not ready yet.' : ' parcels for today are not ready yet.'); },
+      todo: 'What to do now',
+      checkTitle: 'Before it goes to the shelves',
+      checkTransfer: function (sum) { return 'The client chose a bank transfer. ' + lei(sum) + ' has not arrived yet, so nothing is reserved for this order.'; },
+      bPaid: 'The payment arrived',
+      checkCall: 'A first order from this client, with cash on delivery. A short call now saves a parcel that comes back.',
+      bCalled: 'Confirmed by phone',
+      checkShort: function (n, g, left) { return 'The order needs ' + times(n, g) + ' and ' + left + ' is free. The rest is held by other orders.'; },
+      bRestock: function (n, g) { return 'New stock arrived: ' + times(n, g); },
+      bCancel: 'Cancel the order',
+      pickTitle: 'Pick from the shelves',
+      pickHelp: 'The list follows the shelves, from A to C. Tick each item when it is in the basket.',
+      bPicked: 'Picked, go to packing',
+      packTitle: 'Pack',
+      box: 'Box',
+      fits: 'fits best',
+      weight: function (kg) { return 'Weight with the packaging: ' + kilos(kg) + '.'; },
+      fragile: 'Fragile: glass or clay inside. Fill the empty space with paper.',
+      bShopShelf: 'Packed, put it on the pickup shelf',
+      bLabel: 'Print the label',
+      bUnpick: 'Back to picking',
+      shopTitle: 'On the pickup shelf',
+      shopText: function (who, sum) { return who + ' got a message that the parcel is ready.' + (sum ? ' To pay at the shop: ' + lei(sum) + '.' : ''); },
+      bTaken: 'The client took it',
+      readyTitle: 'Labelled, waits for the courier',
+      labelName: function (code, who, where, box, kg, sum) { return 'Courier label ' + code + ': ' + who + ', ' + where + ', ' + boxName(box).toLowerCase() + ', ' + kilos(kg) + ', ' + (sum ? 'collect ' + lei(sum) : 'paid'); },
+      collect: function (sum) { return 'Collect ' + lei(sum); },
+      paid: 'Paid',
+      bHand: 'Hand it to the courier',
+      bUnpack: 'Cancel the label',
+      wayText: function (code, sum) { return 'Tracking number ' + code + '.' + (sum ? ' The courier collects ' + lei(sum) + ' at the door.' : ''); },
+      bDelivered: 'Delivered',
+      bNotTaken: 'Not taken from the locker',
+      bRefused: 'Refused at the door',
+      closedText: { delivered: 'Nothing left to do for this order.', returned: 'The parcel came back and its items are on the shelf again.', cancelled: 'Cancelled before anything was packed.' },
+      noteFrom: 'Note from the client: ',
+      notes: { gift: 'A gift for a wedding. Please pack the mugs well.', neighbour: 'If I am not home, please leave it with the neighbour at ap. 10.' },
+      items: 'Items',
+      deliveryBy: function (how) { return 'Delivery, ' + how.toLowerCase(); },
+      freeOf: 'Free',
+      totalBy: function (how) { return 'Total, ' + how.toLowerCase(); },
+      history: 'History',
+      none: 'Nothing waits here.',
+      inside: function (n, sum) { return n + (n === 1 ? ' item, ' : ' items, ') + lei(sum); },
+      stockLine: function (g, held) { return g.sku + ' · shelf ' + g.shelf + ' · ' + g.hand + ' on the shelf, ' + held + ' held'; },
+      freeCount: function (n) { return n + ' free'; },
+      out: 'Out',
+      lowStock: 'Low',
+      noParcel: 'No parcel is labelled yet.',
+      vanSum: function (n, kg, cash) { return n + (n === 1 ? ' parcel, ' : ' parcels, ') + kilos(kg) + '. To collect at the door: ' + lei(cash) + '.'; },
+      fixed: {
+        langLegend: 'Language of the app',
+        add: 'A new order comes in',
+        nShip: 'To ship today', nLate: 'Late', nWait: 'Waiting for a check', nCash: 'Cash with the courier',
+        stepsLegend: 'The steps of an order',
+        stockTitle: 'Stock', stockSub: 'Free is what is on the shelf minus what open orders hold',
+        vanTitle: 'Courier today', vanSub: 'Comes at 17:00',
+        vanGo: 'The courier took the parcels'
+      }
+    }
+  };
+
+  /* at: when the order came in, in minutes of today (below zero is yesterday).
+     past: the minutes of the steps it has already been through.
+     where: a street, a parcel locker by its number, or the shop itself. */
+  var orders = [
+    { id: 1052, who: 'Ion V.', pay: 'transfer', ship: 'courier', due: 'tomorrow', stage: 'check', hold: 'transfer', at: 708, where: 'Str. Viilor 8', items: [['honey', 2], ['tea', 1]] },
+    { id: 1053, who: 'Aliona G.', pay: 'cod', ship: 'courier', due: 'today', stage: 'check', hold: 'short', at: 655, where: 'Str. Teilor 31, ap. 4', items: [['mug', 4], ['candle', 2]], note: 'gift' },
+    { id: 1054, who: 'Tudor P.', pay: 'cod', ship: 'locker', due: 'tomorrow', stage: 'check', hold: 'call', at: 790, where: 27, items: [['soap', 2], ['bowl', 1]] },
+    { id: 1045, who: 'Vasile M.', pay: 'card', ship: 'courier', due: 'late', stage: 'pick', at: -335, where: 'Str. Morilor 5', items: [['honey', 3]] },
+    { id: 1049, who: 'Natalia R.', pay: 'card', ship: 'courier', due: 'today', stage: 'pick', at: 552, where: 'Str. Livezilor 14, ap. 9', items: [['plums', 3], ['jam', 1]], note: 'neighbour' },
+    { id: 1050, who: 'Sergiu B.', pay: 'card', ship: 'locker', due: 'today', stage: 'pick', at: 581, where: 12, items: [['mug', 1], ['jam', 1]] },
+    { id: 1051, who: 'Ludmila S.', pay: 'cod', ship: 'courier', due: 'tomorrow', stage: 'pick', at: 644, where: 'Str. Salcâmilor 2', items: [['honey', 1], ['candle', 2], ['tea', 2]] },
+    { id: 1047, who: 'Doina C.', pay: 'card', ship: 'courier', due: 'today', stage: 'pack', at: 498, past: [760], where: 'Str. Izvorului 19', items: [['honey', 2], ['soap', 1]] },
+    { id: 1048, who: 'Andrei L.', pay: 'cod', ship: 'pickup', due: 'today', stage: 'pack', at: 525, past: [772], where: null, items: [['mug', 1]] },
+    { id: 1044, who: 'Olesea T.', pay: 'cod', ship: 'courier', due: 'today', stage: 'ready', at: -280, past: [575, 602], box: 'small', where: 'Str. Cireșilor 40', items: [['plums', 2], ['tea', 1]] },
+    { id: 1046, who: 'Mihai D.', pay: 'card', ship: 'locker', due: 'today', stage: 'ready', at: 471, past: [690, 714], box: 'small', where: 27, items: [['candle', 3]] },
+    { id: 1041, who: 'Elena P.', pay: 'cod', ship: 'courier', stage: 'way', track: ['tOut'], at: -520, past: [-380, -352, -265], box: 'small', where: 'Str. Nucilor 7', items: [['jam', 2]] },
+    { id: 1042, who: 'Victor N.', pay: 'card', ship: 'locker', stage: 'way', track: ['tLocker', '10:30'], at: -470, past: [-371, -340, -265], box: 'small', where: 12, items: [['honey', 1], ['bowl', 2]] },
+    { id: 1043, who: 'Doina C.', pay: 'cod', ship: 'courier', stage: 'way', track: ['tOut'], at: -415, past: [-330, -310, -265], box: 'env', where: 'Str. Izvorului 19', items: [['tea', 3]] },
+    { id: 1040, who: 'Olesea T.', pay: 'cod', ship: 'courier', stage: 'closed', end: 'delivered', at: -1250, past: [-930, -905, -865, 640], box: 'small', where: 'Str. Cireșilor 40', items: [['mug', 2]] },
+    { id: 1039, who: 'Ion V.', pay: 'cod', ship: 'courier', stage: 'closed', end: 'returned', at: -1310, past: [-960, -940, -865, 615], box: 'small', where: 'Str. Viilor 8', items: [['bowl', 1], ['plums', 2]] }
+  ];
+  var samples = [
+    { who: 'Aliona G.', pay: 'card', ship: 'courier', where: 'Str. Teilor 31, ap. 4', items: [['plums', 2], ['tea', 1]] },
+    { who: 'Mihai D.', pay: 'cod', ship: 'locker', where: 27, items: [['honey', 1], ['soap', 2]] },
+    { who: 'Natalia R.', pay: 'transfer', ship: 'courier', where: 'Str. Livezilor 14, ap. 9', items: [['bowl', 2]] },
+    { who: 'Sergiu B.', pay: 'card', ship: 'pickup', where: null, items: [['candle', 1], ['jam', 1]] }
+  ];
+  var nextId = 1055, nextSample = 0, view = 'pick', chosen = 1045, status = null, fixedRo = {};
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function put(parent) {
+    for (var i = 1; i < arguments.length; i += 1) if (arguments[i]) parent.appendChild(arguments[i]);
+    return parent;
+  }
+
+  function good(id) { return goods.filter(function (g) { return g.id === id; })[0]; }
+  function find(id) { return orders.filter(function (o) { return o.id === id; })[0]; }
+  function inStage(stage) { return orders.filter(function (o) { return o.stage === stage; }); }
+
+  /* A text is kept as its name and what it speaks about, never as a finished sentence,
+     so the whole screen can be said again in the other language. */
+  function T() { return TX[lang]; }
+  function tx(spec) {
+    var value;
+    if (spec == null || typeof spec === 'string') return spec;
+    value = T()[spec[0]];
+    return typeof value === 'function' ? value.apply(null, spec.slice(1)) : value;
+  }
+  /* Romanian puts "de" after a number that ends in 00 or in 20 to 99: 3 colete, 20 de colete */
+  function count(n, one, many) { return n + (n > 0 && (n % 100 === 0 || n % 100 > 19) ? ' de ' : ' ') + (n === 1 ? one : many); }
+  function name(id) { return T().goods[id]; }
+  function boxName(key) { return T().boxes[key]; }
+  function place(o) { return o.where == null ? T().shop : typeof o.where === 'number' ? T().locker(o.where) : o.where; }
+
+  function lei(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + ' lei'; }
+  function kilos(n) { return n.toFixed(1).replace('.', T().comma) + ' kg'; }
+  function clock(m) { var d = ((m % 1440) + 1440) % 1440; return ('0' + Math.floor(d / 60)).slice(-2) + ':' + ('0' + d % 60).slice(-2); }
+  function when(m) { return T().days[m < -1440 ? 0 : m < 0 ? 1 : 2] + clock(m); }
+  function times(n, id) { return n + ' × ' + name(id); }
+
+  function pieces(o) { return o.items.reduce(function (sum, item) { return sum + item[1]; }, 0); }
+  function worth(o) { return o.items.reduce(function (sum, item) { return sum + good(item[0]).price * item[1]; }, 0); }
+  function total(o) { return worth(o) + fees[o.ship]; }
+  function cash(o) { return o.pay === 'cod' ? total(o) : 0; }
+  function bare(o) { return o.items.reduce(function (sum, item) { return sum + good(item[0]).kg * item[1]; }, 0); }
+  function weight(o) { return bare(o) + boxes[o.box]; }
+  function fragile(o) { return o.items.some(function (item) { return good(item[0]).fragile; }); }
+  function fits(o) { return bare(o) <= 0.4 && !fragile(o) ? 'env' : bare(o) <= 2.2 ? 'small' : 'medium'; }
+  function label(o) { var n = ('000000' + (o.id * 7919) % 1000000).slice(-6); return '7340 ' + n.slice(0, 4) + ' ' + n.slice(4); }
+
+  /* What open orders hold: from the moment an order is approved until the parcel leaves */
+  function held(id) {
+    return orders.reduce(function (sum, o) {
+      if (o.stage !== 'pick' && o.stage !== 'pack' && o.stage !== 'ready') return sum;
+      return sum + o.items.reduce(function (s, item) { return s + (item[0] === id ? item[1] : 0); }, 0);
+    }, 0);
+  }
+  function free(id) { return good(id).hand - held(id); }
+  function missing(o) { return o.items.filter(function (item) { return free(item[0]) < item[1]; })[0]; }
+
+  function payment(o) {
+    var pay = T().pay;
+    if (o.pay === 'card') return pay.card;
+    if (o.pay === 'cod') return o.end === 'delivered' ? pay.cash : pay.cod;
+    return o.hold === 'transfer' ? pay.noTransfer : pay.transfer;
+  }
+  function delivery(o) { return T().ship[o.ship]; }
+  function state(o) {
+    if (o.stage === 'closed') return T().ends[o.end];
+    if (o.stage === 'way') return tx(o.track);
+    return T().due[o.due];
+  }
+
+  /* The steps an order has been through before the sample day begins */
+  orders.forEach(function (o) {
+    var past = o.past || [], at = stages.indexOf(o.stage);
+    o.picked = {};
+    o.log = [[o.at, ['lPlaced']]];
+    if (o.pay === 'card') o.log.push([o.at + 1, ['lCard']]);
+    if (at >= 1) o.log.push([o.at + 2, ['lHeld']]);
+    if (at >= 2) { o.log.push([past[0], ['lPicked']]); o.items.forEach(function (item) { o.picked[item[0]] = true; }); }
+    if (!o.box) o.box = fits(o);
+    if (at >= 3) { o.code = label(o); o.log.push([past[1], ['lPacked', o.box, weight(o)]]); }
+    if (at >= 4) o.log.push([past[2], ['lHanded']]);
+    if (o.end === 'delivered') o.log.push([past[3], ['lDelivered', total(o)]]);
+    if (o.end === 'returned') o.log.push([past[3], ['lRefused', 'courier']]);
+  });
+
+  function thumb(g, size) {
+    var img = el('img', 'thumb');
+    img.src = '/img/app-' + g.id + '.webp';
+    img.width = size;
+    img.height = size;
+    img.alt = '';
+    img.decoding = 'async';
+    return img;
+  }
+
+  /* Inside a button the tags are plain spans; on the sheet they are a list */
+  function tags(o, inline) {
+    var list = el(inline ? 'span' : 'ul', 'tags'), tag = inline ? 'span' : 'li';
+    put(list, el(tag, o.due === 'late' && stages.indexOf(o.stage) < 4 ? 'late' : '', state(o)), el(tag, '', payment(o)), el(tag, '', delivery(o)));
+    return list;
+  }
+
+  function button(text, quiet, run) {
+    var b = el('button', quiet ? 'btn quiet' : 'btn', text);
+    b.type = 'button';
+    b.addEventListener('click', run);
+    return b;
+  }
+
+  function say(spec) { status = spec; $('status').textContent = tx(spec); }
+
+  function stamp(o, spec) { o.log.push([now, spec]); }
+
+  /* ---------- What each step asks for ---------- */
+
+  function approve(o, why) {
+    var short = missing(o);
+    now += 3;
+    if (why) stamp(o, why);
+    if (short) {
+      o.hold = 'short';
+      return ['sShort', o.id, short[1], short[0], Math.max(0, free(short[0]))];
+    }
+    o.hold = null;
+    o.stage = 'pick';
+    stamp(o, ['lHeld']);
+    return ['sApproved', o.id];
+  }
+
+  function leave(o) {
+    o.items.forEach(function (item) { good(item[0]).hand -= item[1]; });
+  }
+
+  var steps = {
+    paid: function (o) { return approve(o, ['lTransfer', total(o)]); },
+    called: function (o) { return approve(o, ['lCalled']); },
+    restock: function (o) {
+      var short = missing(o), g = good(short[0]);
+      g.hand += 6;
+      return approve(o, ['lRestock', 6, g.id]);
+    },
+    cancel: function (o) {
+      now += 2; o.stage = 'closed'; o.end = 'cancelled'; o.hold = null;
+      stamp(o, ['lCancelled']);
+      return ['sCancelled', o.id];
+    },
+    picked: function (o) {
+      var left = o.items.filter(function (item) { return !o.picked[item[0]]; });
+      if (left.length) return { stay: true, text: ['sNotPicked', o.id, left] };
+      now += 6; o.stage = 'pack'; o.box = fits(o);
+      stamp(o, ['lPicked']);
+      return ['sPicked', o.id];
+    },
+    unpick: function (o) {
+      o.stage = 'pick';
+      stamp(o, ['lUnpick']);
+      return ['sUnpick', o.id];
+    },
+    packed: function (o) {
+      now += 5; o.stage = 'ready';
+      if (o.ship === 'pickup') {
+        stamp(o, ['lPackedShop', o.box, weight(o)]);
+        return ['sShopShelf', o.id, o.who];
+      }
+      o.code = label(o);
+      stamp(o, ['lPacked', o.box, weight(o)]);
+      return ['sLabel', o.code, o.id];
+    },
+    unpack: function (o) {
+      o.stage = 'pack'; o.code = null;
+      stamp(o, ['lUnpack']);
+      return ['sUnpack', o.id];
+    },
+    handed: function (o) {
+      now += 2; o.stage = 'way'; o.track = o.ship === 'locker' ? ['tToLocker'] : ['tCourier'];
+      leave(o);
+      stamp(o, ['lHanded']);
+      return ['sHanded', o.id, o.who];
+    },
+    taken: function (o) {
+      now += 2; o.stage = 'closed'; o.end = 'delivered';
+      leave(o);
+      stamp(o, ['lTaken', cash(o)]);
+      return ['sTaken', o.id, o.who];
+    },
+    delivered: function (o) {
+      now += 2; o.stage = 'closed'; o.end = 'delivered';
+      stamp(o, ['lDelivered', cash(o)]);
+      return ['sDelivered', o.id, cash(o)];
+    },
+    refused: function (o) {
+      now += 2; o.stage = 'closed'; o.end = 'returned';
+      o.items.forEach(function (item) { good(item[0]).hand += item[1]; });
+      stamp(o, ['lRefused', o.ship]);
+      return ['sReturned', o.id];
+    }
+  };
+
+  function act(o, step) {
+    var out = steps[step](o), text = out.text || out, next;
+    if (!out.stay) view = o.stage;
+    draw();
+    say(text);
+    next = out.stay ? $('sheet').querySelector('.ticks input:not(:checked)') : $('sheet').querySelector('.todo .btn');
+    (next || $('sheet-title')).focus();
+  }
+
+  function run(o, step) { return function () { act(o, step); }; }
+
+  /* ---------- The sheet of the chosen order ---------- */
+
+  function work(o) {
+    var box = el('section', 'todo'), row = el('div', 'btn-row'), t = T(), short, list, group, note;
+    box.setAttribute('aria-label', t.todo);
+
+    if (o.stage === 'check') {
+      put(box, el('h3', '', t.checkTitle));
+      if (o.hold === 'transfer') {
+        put(box, el('p', '', t.checkTransfer(total(o))));
+        put(row, button(t.bPaid, false, run(o, 'paid')));
+      } else if (o.hold === 'call') {
+        put(box, el('p', '', t.checkCall));
+        put(row, button(t.bCalled, false, run(o, 'called')));
+      } else {
+        short = missing(o);
+        put(box, el('p', '', t.checkShort(short[1], short[0], Math.max(0, free(short[0])))));
+        put(row, button(t.bRestock(6, short[0]), false, run(o, 'restock')));
+      }
+      put(row, button(t.bCancel, true, run(o, 'cancel')));
+    }
+
+    if (o.stage === 'pick') {
+      put(box, el('h3', '', t.pickTitle), el('p', 'dim', t.pickHelp));
+      list = el('ul', 'ticks');
+      o.items.slice().sort(function (a, b) { return good(a[0]).shelf < good(b[0]).shelf ? -1 : 1; }).forEach(function (item) {
+        var g = good(item[0]), li = el('li'), lab = el('label'), tick = el('input');
+        tick.type = 'checkbox';
+        tick.checked = !!o.picked[g.id];
+        tick.addEventListener('change', function () { o.picked[g.id] = tick.checked; });
+        put(lab, tick, thumb(g, 48), put(el('span'), el('b', '', times(item[1], g.id)), el('small', '', g.sku)), el('span', 'shelf', t.shelf(g.shelf)));
+        list.appendChild(put(li, lab));
+      });
+      put(box, list);
+      put(row, button(t.bPicked, false, run(o, 'picked')));
+    }
+
+    if (o.stage === 'pack') {
+      put(box, el('h3', '', t.packTitle));
+      group = el('fieldset');
+      put(group, el('legend', 'legend', t.box));
+      list = el('div', 'chips');
+      note = el('p', '', '');
+      Object.keys(boxes).forEach(function (key) {
+        var lab = el('label'), radio = el('input'), text = el('span', '', boxName(key));
+        radio.type = 'radio';
+        radio.name = 'box';
+        radio.value = key;
+        radio.checked = o.box === key;
+        radio.addEventListener('change', function () { o.box = key; note.textContent = T().weight(weight(o)); });
+        if (key === fits(o)) text.appendChild(el('small', '', t.fits));
+        list.appendChild(put(lab, radio, text));
+      });
+      note.textContent = t.weight(weight(o));
+      put(box, put(group, list), note);
+      if (fragile(o)) put(box, el('p', 'care', t.fragile));
+      put(row, button(o.ship === 'pickup' ? t.bShopShelf : t.bLabel, false, run(o, 'packed')), button(t.bUnpick, true, run(o, 'unpick')));
+    }
+
+    if (o.stage === 'ready') {
+      if (o.ship === 'pickup') {
+        put(box, el('h3', '', t.shopTitle), el('p', '', t.shopText(o.who, cash(o))));
+        put(row, button(t.bTaken, false, run(o, 'taken')));
+      } else {
+        put(box, el('h3', '', t.readyTitle));
+        note = el('div', 'label');
+        note.setAttribute('role', 'img');
+        note.setAttribute('aria-label', t.labelName(o.code, o.who, place(o), o.box, weight(o), cash(o)));
+        put(note, el('div', 'bars'), el('b', '', o.code), el('p', '', o.who + ', ' + place(o)), el('p', 'dim', boxName(o.box) + ', ' + kilos(weight(o))), el('p', 'cod', cash(o) ? t.collect(cash(o)) : t.paid));
+        put(box, note);
+        put(row, button(t.bHand, false, run(o, 'handed')), button(t.bUnpack, true, run(o, 'unpack')));
+      }
+    }
+
+    if (o.stage === 'way') {
+      put(box, el('h3', '', tx(o.track)), el('p', '', t.wayText(o.code, cash(o))));
+      put(row, button(t.bDelivered, false, run(o, 'delivered')), button(o.ship === 'locker' ? t.bNotTaken : t.bRefused, true, run(o, 'refused')));
+    }
+
+    if (o.stage === 'closed') {
+      put(box, el('h3', '', state(o)), el('p', '', t.closedText[o.end]));
+    }
+
+    if (row.firstChild) box.appendChild(row);
+    return box;
+  }
+
+  function sheet(o) {
+    var box = $('sheet'), head = el('header'), title = el('h2', '', T().order(o.id)), lines = el('ul', 'goods'), money = el('dl', 'money'), trail = el('section', 'past'), log = el('ol'), t = T();
+    box.textContent = '';
+    title.id = 'sheet-title';
+    title.tabIndex = -1;
+    put(head, title, el('p', 'who', o.who + ' · ' + place(o) + ' · ' + t.placed(when(o.at))), tags(o));
+    put(box, head);
+    if (o.note) put(box, el('p', 'note', t.noteFrom + t.notes[o.note]));
+    put(box, work(o));
+
+    o.items.forEach(function (item) {
+      var g = good(item[0]);
+      lines.appendChild(put(el('li'), thumb(g, 48), put(el('span'), document.createTextNode(name(g.id)), el('small', '', g.sku + ' · ' + t.onShelf(g.shelf))), el('span', 'qty', '× ' + item[1]), el('span', 'price', lei(g.price * item[1]))));
+    });
+    put(money, el('dt', '', t.items), el('dd', '', lei(worth(o))), el('dt', '', t.deliveryBy(delivery(o))), el('dd', '', fees[o.ship] ? lei(fees[o.ship]) : t.freeOf), el('dt', 'all', t.totalBy(payment(o))), el('dd', 'all', lei(total(o))));
+    put(box, lines, money);
+
+    trail.appendChild(el('h3', '', t.history));
+    o.log.slice().reverse().forEach(function (line) {
+      log.appendChild(put(el('li'), el('span', 'dim', when(line[0])), el('span', '', tx(line[1]))));
+    });
+    put(box, put(trail, log));
+  }
+
+  /* ---------- The whole screen ---------- */
+
+  /* The fixed texts of the page: Romanian is what the markup holds, English comes from the list */
+  function drawFixed() {
+    Array.prototype.forEach.call(document.querySelectorAll('#app [data-t]'), function (node) {
+      var key = node.getAttribute('data-t');
+      if (!(key in fixedRo)) fixedRo[key] = node.textContent;
+      node.textContent = lang === 'ro' ? fixedRo[key] : TX.en.fixed[key];
+    });
+  }
+
+  function draw() {
+    var t = T();
+    var open = orders.filter(function (o) { return stages.indexOf(o.stage) < 4; });
+    var here = inStage(view).sort(function (a, b) {
+      var rank = { late: 0, today: 1, tomorrow: 2 };
+      return (rank[a.due] - rank[b.due]) || (view === 'closed' ? b.id - a.id : a.id - b.id);
+    });
+    var ready = inStage('ready').filter(function (o) { return o.ship !== 'pickup'; });
+
+    $('n-ship').textContent = open.filter(function (o) { return o.due !== 'tomorrow'; }).length;
+    $('n-late').textContent = open.filter(function (o) { return o.due === 'late'; }).length;
+    $('n-wait').textContent = inStage('check').length;
+    $('n-cash').textContent = lei(inStage('way').reduce(function (sum, o) { return sum + cash(o); }, 0));
+
+    /* the name of a step is the text right after its number */
+    stages.forEach(function (stage) { $('c-' + stage).textContent = inStage(stage).length; $('c-' + stage).nextSibling.textContent = t.titles[stage]; });
+    document.querySelector('#steps input[value="' + view + '"]').checked = true;
+
+    if (!here.some(function (o) { return o.id === chosen; })) chosen = here.length ? here[0].id : null;
+    $('queue-title').textContent = t.titles[view];
+    $('queue').textContent = '';
+    if (!here.length) $('queue').appendChild(el('li', 'none', t.none));
+    here.forEach(function (o) {
+      var card = el('button', 'pick'), top = el('span', 'head'), inside = el('span', 'inside');
+      card.type = 'button';
+      if (o.id === chosen) card.setAttribute('aria-current', 'true');
+      put(top, el('b', '', t.order(o.id)), el('span', '', o.who));
+      o.items.slice(0, 3).forEach(function (item) { inside.appendChild(thumb(good(item[0]), 36)); });
+      inside.appendChild(el('span', '', t.inside(pieces(o), total(o))));
+      put(card, top, tags(o, true), inside);
+      card.addEventListener('click', function () {
+        chosen = o.id;
+        draw();
+        $('sheet-title').focus();
+      });
+      $('queue').appendChild(put(el('li'), card));
+    });
+
+    if (chosen) { $('sheet').hidden = false; sheet(find(chosen)); } else { $('sheet').hidden = true; $('sheet').textContent = ''; }
+
+    $('stock').textContent = '';
+    goods.forEach(function (g) {
+      var left = free(g.id), li = el('li'), line = el('span', 'name'), tally = el('span', 'count');
+      put(line, thumb(g, 44), put(el('span'), document.createTextNode(name(g.id)), el('small', '', t.stockLine(g, held(g.id)))));
+      put(tally, el('b', '', t.freeCount(Math.max(0, left))), left <= g.low ? el('span', 'low', left <= 0 ? t.out : t.lowStock) : null);
+      $('stock').appendChild(put(li, line, tally));
+    });
+
+    $('van').textContent = '';
+    if (!ready.length) $('van').appendChild(el('li', 'none', t.noParcel));
+    ready.forEach(function (o) {
+      var li = el('li'), line = el('span', 'name');
+      put(line, put(el('span'), document.createTextNode(t.order(o.id) + ', ' + o.who), el('small', '', boxName(o.box) + ' · ' + kilos(weight(o)) + ' · ' + o.code)));
+      $('van').appendChild(put(li, line, el('b', '', cash(o) ? t.collect(cash(o)) : t.paid)));
+    });
+    $('van-sum').textContent = ready.length ? t.vanSum(ready.length, ready.reduce(function (sum, o) { return sum + weight(o); }, 0), ready.reduce(function (sum, o) { return sum + cash(o); }, 0)) : '';
+    $('van-go').hidden = !ready.length;
+    if (status) $('status').textContent = tx(status);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#steps input'), function (radio) {
+    radio.addEventListener('change', function () { view = radio.value; chosen = null; draw(); });
+  });
+
+  $('van-go').addEventListener('click', function () {
+    var ready = inStage('ready').filter(function (o) { return o.ship !== 'pickup'; }), sum = 0, kg = 0;
+    now += 2;
+    ready.forEach(function (o) {
+      kg += weight(o);
+      sum += cash(o);
+      o.stage = 'way';
+      o.track = o.ship === 'locker' ? ['tToLocker'] : ['tCourier'];
+      leave(o);
+      stamp(o, ['lHanded']);
+    });
+    view = 'way';
+    chosen = ready[0].id;
+    draw();
+    say(['sVan', ready.length, kg, sum]);
+    $('sheet-title').focus();
+  });
+
+  $('add').addEventListener('click', function () {
+    var sample = samples[nextSample % samples.length], first = !orders.some(function (o) { return o.who === sample.who && o.end === 'delivered'; }), text;
+    var o = { id: nextId, who: sample.who, pay: sample.pay, ship: sample.ship, where: sample.where, items: sample.items, due: 'tomorrow', stage: 'check', at: now, picked: {}, log: [[now, ['lPlaced']]] };
+    nextSample += 1;
+    nextId += 1;
+    o.box = fits(o);
+    orders.push(o);
+    if (o.pay === 'card') { o.log.push([now, ['lCard']]); text = approve(o); }
+    else if (o.pay === 'transfer') { o.hold = 'transfer'; text = ['sWaitTransfer', o.id]; }
+    else if (first) { o.hold = 'call'; text = ['sWaitCall', o.id]; }
+    else text = approve(o);
+    view = o.stage;
+    chosen = o.id;
+    draw();
+    say(['sCame', o.id, o.who, text]);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.app-lang input'), function (radio) {
+    radio.addEventListener('change', function () {
+      lang = radio.value;
+      $('app').lang = lang;
+      drawFixed();
+      draw();
+    });
+  });
+
+  /* After a reload the browser may keep the other language ticked */
+  lang = document.querySelector('.app-lang input:checked').value;
+  $('app').lang = lang;
+  drawFixed();
+  draw();
+  say(['sStart', orders.filter(function (o) { return stages.indexOf(o.stage) < 3 && o.due !== 'tomorrow'; }).length]);
+  $('app').hidden = false;
+})();
+</script>
+</body>
+</html>

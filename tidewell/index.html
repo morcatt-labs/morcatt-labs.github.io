@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell, a system for a therapy practice | Morcatt</title>
+<meta name="description" content="For a therapy practice: the public website, the patient's own account and the practice's dashboard, working as one system.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14161a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morcatt">
+<meta property="og:title" content="Tidewell, a system for a therapy practice | Morcatt">
+<meta property="og:description" content="For a therapy practice: the public website, the patient's own account and the practice's dashboard, working as one system.">
+<meta property="og:image" content="https://morcatt.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Morcatt: software that keeps your business running quietly.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/apps.css">
+</head>
+<body class="app-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/"><svg width="22" height="18" viewBox="16 22 68 56" aria-hidden="true"><path d="M16 22h19l28 27H44z"/><path class="fold" d="M44 51h19L35 78H16z"/><rect class="cur" x="57" y="67" width="27" height="11"/></svg><span>Morcatt</span></a>
+<nav aria-label="Main">
+<a href="/work/therapy/">The project</a>
+<a href="/work/">Work</a>
+</nav>
+</div>
+</header>
+
+<main id="main" class="app-wrap">
+<div class="app-intro">
+<p class="app-kind">Website, patient account and dashboard for a therapy practice</p>
+<h1>Tidewell</h1>
+<p class="app-lead">Three screens of one system: the public website, the patient's own account and the dashboard of the practice. Ask for a time on the website, then watch it arrive at the practice. The people and the data are a sample. Nothing you do here is saved or sent.</p>
+<noscript><p class="app-lead">This page needs JavaScript to respond. <a href="/work/therapy/">Read about the project</a>.</p></noscript>
+</div>
+
+<div class="app tide" id="app" hidden>
+<div class="tide-bar">
+<fieldset>
+<legend class="dim">One system, seen from three sides</legend>
+<div class="tide-views">
+<label><input type="radio" name="view" value="site" checked><span><b>Website</b><small>What everyone sees</small></span></label>
+<label><input type="radio" name="view" value="acct"><span><b>Patient account</b><small>What one patient sees</small></span></label>
+<label><input type="radio" name="view" value="desk"><span><b>Practice</b><small>What the team sees</small></span></label>
+</div>
+</fieldset>
+<p class="status" id="status" role="status">You are on the public website of the practice.</p>
+</div>
+
+<!-- The public website -->
+<div class="tide-view" id="view-site">
+<section class="tide-hero" aria-labelledby="hero-title">
+<div>
+<h2 id="hero-title">A quiet room, and someone who listens.</h2>
+<p>Sessions with psychologists and psychotherapists, in the room or by video. It starts with one short conversation, at a time you choose.</p>
+<a class="btn" href="#ask">Ask for a first conversation</a>
+</div>
+<img src="/img/app-quiet-room.webp" width="720" height="900" alt="A quiet room with an armchair, a large plant and a skylight." decoding="async">
+</section>
+
+<section aria-labelledby="steps-title">
+<h2 id="steps-title">How it starts</h2>
+<ol class="tide-steps">
+<li><b>You pick a time</b><p>No phone call needed. You see the free hours and choose one.</p></li>
+<li><b>A first conversation</b><p>Twenty minutes, to see if this therapist is the right person for you.</p></li>
+<li><b>Your own account</b><p>Your sessions, your notes and your papers stay in one private place.</p></li>
+</ol>
+</section>
+
+<section aria-labelledby="people-title">
+<h2 id="people-title">The therapists</h2>
+<ul class="tide-people" id="people"></ul>
+</section>
+
+<section class="tide-ask" id="ask" aria-labelledby="ask-title" tabindex="-1">
+<h2 id="ask-title">Ask for a first conversation</h2>
+<form id="ask-form" novalidate>
+<fieldset>
+<legend class="legend">With whom</legend>
+<div class="chips" id="ask-who"></div>
+</fieldset>
+<fieldset>
+<legend class="legend">When</legend>
+<div class="chips" id="ask-times"></div>
+<p class="error" id="time-error"></p>
+</fieldset>
+<fieldset>
+<legend class="legend">Where</legend>
+<div class="chips">
+<label><input type="radio" name="place" value="room" checked><span>In the room</span></label>
+<label><input type="radio" name="place" value="video"><span>By video</span></label>
+</div>
+</fieldset>
+<div class="field">
+<label for="ask-name">First name</label>
+<small id="name-hint">Only so the therapist knows what to call you.</small>
+<input id="ask-name" name="name" type="text" autocomplete="given-name" aria-describedby="name-hint name-error" maxlength="40">
+<p class="error" id="name-error"></p>
+</div>
+<div><button class="btn go" type="submit">Ask for this time</button></div>
+</form>
+<div id="asked" hidden>
+<p class="tide-big" id="asked-text" tabindex="-1"></p>
+<p class="dim">The practice confirms it. Then a reminder goes out the day before, without anyone writing it.</p>
+<div class="btn-row">
+<button class="btn" type="button" id="go-desk">See it arrive at the practice</button>
+<button class="btn quiet" type="button" id="ask-again">Ask for another time</button>
+</div>
+</div>
+</section>
+</div>
+
+<!-- The patient's account -->
+<div class="tide-view" id="view-acct" hidden>
+<div class="tide-acct">
+<div>
+<h2>Hello, Ana</h2>
+<p class="dim">Ana R. is a sample patient. A real account opens only after sign-in.</p>
+
+<section class="tide-next" aria-labelledby="next-label">
+<p class="label" id="next-label">Your next session</p>
+<p class="when" id="next-when"></p>
+<p class="who" id="next-who"></p>
+<p class="note" id="next-note"></p>
+<div class="btn-row">
+<button class="btn" type="button" id="move" aria-expanded="false" aria-controls="move-box">Move this session</button>
+<button class="btn quiet" type="button" id="place"></button>
+</div>
+</section>
+
+<form class="tide-move" id="move-box" hidden>
+<fieldset>
+<legend class="legend">Free hours with Elena V.</legend>
+<div class="chips" id="move-times"></div>
+</fieldset>
+<div class="btn-row">
+<button class="btn go" type="submit">Move the session</button>
+<button class="btn quiet" type="button" id="move-keep">Keep it as it is</button>
+</div>
+</form>
+
+<section class="tide-block" aria-labelledby="plan-title">
+<h2 id="plan-title">Your plan</h2>
+<p>Session 4 of 8. Three are done, the fourth is next.</p>
+<ol class="tide-plan" aria-hidden="true"><li class="is-past"></li><li class="is-past"></li><li class="is-past"></li><li class="is-next"></li><li></li><li></li><li></li><li></li></ol>
+</section>
+
+<section class="tide-block" aria-labelledby="papers-title">
+<h2 id="papers-title">Your papers</h2>
+<ul class="tide-lines">
+<li><span>Invoice for the last session</span><b>Paid</b></li>
+<li><span>Consent form</span><b>Signed</b></li>
+<li><span>Privacy notice</span><b>Read</b></li>
+</ul>
+</section>
+</div>
+
+<div>
+<section aria-labelledby="week-title">
+<h2 id="week-title">Between sessions</h2>
+<form id="week-form" novalidate>
+<fieldset>
+<legend class="legend">How has this week been</legend>
+<div class="chips" id="week-words">
+<label><input type="radio" name="week" value="Heavy"><span>Heavy</span></label>
+<label><input type="radio" name="week" value="Uneven"><span>Uneven</span></label>
+<label><input type="radio" name="week" value="Steady"><span>Steady</span></label>
+<label><input type="radio" name="week" value="Lighter"><span>Lighter</span></label>
+<label><input type="radio" name="week" value="Good"><span>Good</span></label>
+</div>
+<p class="error" id="week-error"></p>
+</fieldset>
+<div class="field">
+<label for="week-note">A few words, if you want</label>
+<small id="note-hint">Only you and Elena V. can read this. The front desk cannot.</small>
+<textarea id="week-note" rows="3" aria-describedby="note-hint" maxlength="400"></textarea>
+</div>
+<div><button class="btn go" type="submit">Save for the next session</button></div>
+</form>
+<ul class="tide-lines" id="checks" aria-label="Earlier weeks"></ul>
+</section>
+
+<section class="tide-block" aria-labelledby="try-title">
+<h2 id="try-title">To try before the next session</h2>
+<p class="dim">Agreed with Elena V. at the last session.</p>
+<ul class="tide-todo">
+<li><label><input type="checkbox" checked><span>A ten-minute walk after work, three times</span></label></li>
+<li><label><input type="checkbox"><span>Write down one thing that went well each evening</span></label></li>
+<li><label><input type="checkbox"><span>Phone off the table during dinner</span></label></li>
+</ul>
+</section>
+</div>
+</div>
+</div>
+
+<!-- The practice -->
+<div class="tide-view" id="view-desk" hidden>
+<ul class="tide-nums">
+<li><b id="n-today"></b><span>sessions today</span></li>
+<li><b id="n-free"></b><span>free hours until Friday</span></li>
+<li><b id="n-wait"></b><span id="n-wait-label">requests waiting</span></li>
+<li><b id="n-checks"></b><span>check-ins for the therapists to read</span></li>
+</ul>
+
+<div class="tide-two">
+<section aria-labelledby="req-title">
+<h2 id="req-title">Asked from the website</h2>
+<ul class="tide-req" id="requests"></ul>
+</section>
+<section aria-labelledby="log-title">
+<h2 id="log-title">Done without anyone</h2>
+<ul class="tide-log" id="log"></ul>
+</section>
+</div>
+
+<div class="tide-two">
+<section aria-labelledby="open-title">
+<h2 id="open-title" tabindex="-1">Papers still open</h2>
+<ul class="tide-req" id="open"></ul>
+</section>
+<section aria-labelledby="sooner-title">
+<h2 id="sooner-title">Waiting for an earlier hour</h2>
+<ul class="tide-req" id="sooner"></ul>
+<p class="dim tide-key">When a patient moves or cancels, the freed hour is offered to this list first, in the order they asked.</p>
+</section>
+</div>
+
+<section aria-labelledby="plan-day-title">
+<h2 id="plan-day-title">The rooms and the calls</h2>
+<fieldset>
+<legend class="legend">Day</legend>
+<div class="chips" id="day-chips">
+<label><input type="radio" name="day" value="0" checked><span>Today</span></label>
+<label><input type="radio" name="day" value="1"><span>Thursday</span></label>
+<label><input type="radio" name="day" value="2"><span>Friday</span></label>
+</div>
+</fieldset>
+<p class="dim tide-swipe">Swipe sideways for the other therapists.</p>
+<div class="tide-scroll" role="region" aria-labelledby="plan-day-title" tabindex="0">
+<table class="plan">
+<thead><tr><th scope="col"><span class="vh">Hour</span></th><th scope="col">Elena V.</th><th scope="col">Mihai T.</th><th scope="col">Irina S.</th></tr></thead>
+<tbody id="plan"></tbody>
+</table>
+</div>
+<p class="dim tide-key">A first conversation is marked in words and in apricot. A dashed frame means asked, not confirmed yet.</p>
+<p class="dim">The front desk sees names, hours and rooms. What is said in a session, and the weekly check-ins, open only for the patient's own therapist.</p>
+</section>
+</div>
+</div>
+
+<p class="app-foot">Need a system like this for your practice? Write to <a href="mailto:contact@morcatt.com">contact@morcatt.com</a>.</p>
+</main>
+
+<script>
+(function () {
+  var days = ['Today', 'Thursday', 'Friday'];
+  var hours = ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00'];
+  var team = [
+    { id: 'elena', name: 'Elena V.', first: 'Elena', role: 'Psychotherapist', sees: 'Adults and couples' },
+    { id: 'mihai', name: 'Mihai T.', first: 'Mihai', role: 'Psychologist', sees: 'Adults and teenagers' },
+    { id: 'irina', name: 'Irina S.', first: 'Irina', role: 'Psychotherapist', sees: 'Adults and families' }
+  ];
+
+  function b(day, hour, who, patient, place, first) {
+    return { day: day, hour: hour, who: who, patient: patient, place: place || 'room', first: !!first, asked: false };
+  }
+  var mine = b(1, '16:00', 'elena', 'Ana R.');
+  var booked = [
+    b(0, '09:00', 'elena', 'Victor P.'), b(0, '10:00', 'elena', 'Maria D.', 'video'), b(0, '14:00', 'elena', 'Ion C.'),
+    b(0, '09:00', 'mihai', 'Daria M.'), b(0, '11:00', 'mihai', 'Andrei L.'), b(0, '15:00', 'mihai', 'Sofia B.', 'video'),
+    b(0, '10:00', 'irina', 'Tudor G.', 'video'), b(0, '14:00', 'irina', 'Nina F.', 'video', true), b(0, '16:00', 'irina', 'Pavel S.'),
+    b(1, '09:00', 'elena', 'Sofia B.'), mine, b(1, '10:00', 'mihai', 'Victor P.'), b(1, '14:00', 'mihai', 'Maria D.', 'video'),
+    b(1, '11:00', 'irina', 'Ion C.', 'video'), b(1, '15:00', 'irina', 'Andrei L.'),
+    b(2, '10:00', 'elena', 'Nina F.'), b(2, '11:00', 'elena', 'Tudor G.', 'video'), b(2, '09:00', 'mihai', 'Pavel S.'),
+    b(2, '14:00', 'irina', 'Daria M.', 'video')
+  ];
+  var waiting = [b(1, '11:00', 'mihai', 'Lidia N.', 'room', true), b(2, '10:00', 'irina', 'Sandu R.', 'video', true)];
+  waiting.forEach(function (w) { w.asked = true; });
+  var log = [
+    ['08:00', 'Reminders sent for tomorrow: ' + booked.filter(function (x) { return x.day === 1; }).length + ' patients.'],
+    ['08:05', 'Invoices sent for yesterday\'s sessions.'],
+    ['12:30', 'Midweek check-in sent to everyone with a session this week.']
+  ];
+  // What the front desk still has to chase, and who would take an earlier hour
+  var papers = [
+    { who: 'Nina F.', what: 'Consent form not signed', why: 'First conversation today at 14:00' },
+    { who: 'Pavel S.', what: 'Invoice open for 16 days', why: 'Two reminders went out by themselves' },
+    { who: 'Daria M.', what: 'Referral letter missing', why: 'Needed before the next session, Friday' }
+  ];
+  var sooner = [
+    { who: 'Sofia B.', with: 'elena', has: 'Thursday, 09:00', note: 'Any later hour' },
+    { who: 'Tudor G.', with: 'elena', has: 'Friday, 11:00', note: 'Any earlier hour' },
+    { who: 'Andrei L.', with: 'irina', has: 'Thursday, 15:00', note: 'Mornings only' }
+  ];
+  var checks = [['Last week', 'Uneven'], ['Two weeks ago', 'Heavy']];
+  var unread = 2, fresh = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function person(id) { return team.filter(function (t) { return t.id === id; })[0]; }
+  function at(day, hour, who) {
+    return booked.concat(waiting).filter(function (x) { return x.day === day && x.hour === hour && x.who === who; })[0];
+  }
+  /* Free hours start tomorrow: nobody books a first conversation for the same day */
+  function freeFor(who) {
+    var out = [];
+    [1, 2].forEach(function (day) {
+      hours.forEach(function (hour) { if (!at(day, hour, who)) out.push({ day: day, hour: hour }); });
+    });
+    return out;
+  }
+  function when(x) { return days[x.day] + ', ' + x.hour; }
+  function where(x) { return x.place === 'video' ? 'by video' : 'in the room'; }
+  function say(text) { $('status').textContent = text; }
+  function chip(name, value, text, checked) {
+    var label = el('label'), input = el('input');
+    input.type = 'radio';
+    input.name = name;
+    input.value = value;
+    input.checked = !!checked;
+    label.appendChild(input);
+    label.appendChild(el('span', '', text));
+    return label;
+  }
+  function picked(name) {
+    var input = document.querySelector('input[name="' + name + '"]:checked');
+    return input ? input.value : '';
+  }
+
+  /* Website */
+  function drawPeople() {
+    $('people').textContent = '';
+    team.forEach(function (t) {
+      var li = el('li'), text = el('div'), free = freeFor(t.id)[0], btn = el('button', 'btn quiet', 'Ask ' + t.first);
+      li.appendChild(el('span', 'tide-face', t.first.charAt(0)));
+      li.firstChild.setAttribute('aria-hidden', 'true');
+      text.appendChild(el('h3', '', t.name));
+      text.appendChild(el('p', '', t.role + ' · ' + t.sees));
+      text.appendChild(el('p', 'dim', free ? 'Next free hour: ' + when(free) : 'No free hour this week'));
+      li.appendChild(text);
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Ask ' + t.name + ' for a first conversation');
+      btn.addEventListener('click', function () {
+        document.querySelector('input[name="who"][value="' + t.id + '"]').checked = true;
+        drawTimes();
+        $('ask').scrollIntoView({ block: 'start' });
+        document.querySelector('input[name="who"]:checked').focus({ preventScroll: true });
+      });
+      li.appendChild(btn);
+      $('people').appendChild(li);
+    });
+  }
+  function drawTimes() {
+    var who = picked('who'), free = freeFor(who).slice(0, 6), box = $('ask-times');
+    box.textContent = '';
+    $('time-error').textContent = '';
+    if (!free.length) box.appendChild(el('p', 'dim', person(who).name + ' has no free hour this week. Pick another therapist.'));
+    free.forEach(function (f) { box.appendChild(chip('time', f.day + '|' + f.hour, days[f.day] + ' ' + f.hour)); });
+  }
+  function nameError() {
+    var empty = !$('ask-name').value.trim();
+    $('ask-name').setAttribute('aria-invalid', empty ? 'true' : 'false');
+    $('name-error').textContent = empty ? 'Add a first name. A nickname is fine.' : '';
+    return empty;
+  }
+  $('ask-who').addEventListener('change', drawTimes);
+  $('ask-times').addEventListener('change', function () { $('time-error').textContent = ''; });
+  $('ask-name').addEventListener('blur', nameError);
+  $('ask-name').addEventListener('input', function () { if ($('ask-name').getAttribute('aria-invalid') === 'true') nameError(); });
+  $('ask-form').addEventListener('submit', function (event) {
+    var time = picked('time'), badName = nameError(), first;
+    event.preventDefault();
+    if (!time) {
+      $('time-error').textContent = 'Pick one of the free hours.';
+      first = document.querySelector('input[name="time"]');
+      if (first) first.focus();
+      return;
+    }
+    if (badName) { $('ask-name').focus(); return; }
+    fresh = b(+time.split('|')[0], time.split('|')[1], picked('who'), $('ask-name').value.trim().slice(0, 40), picked('place'), true);
+    fresh.asked = true;
+    waiting.unshift(fresh);
+    $('asked-text').textContent = when(fresh) + ', with ' + person(fresh.who).name + ', ' + where(fresh) + '.';
+    $('ask-form').hidden = true;
+    $('asked').hidden = false;
+    drawAll();
+    say('Asked ' + person(fresh.who).name + ' for ' + when(fresh) + '. The practice has it now.');
+    $('asked-text').focus();
+  });
+  $('ask-again').addEventListener('click', function () {
+    $('asked').hidden = true;
+    $('ask-form').hidden = false;
+    drawTimes();
+    document.querySelector('input[name="who"]:checked').focus();
+  });
+  $('go-desk').addEventListener('click', function () { show('desk'); });
+
+  /* Patient account */
+  function drawNext() {
+    $('next-when').textContent = when(mine);
+    $('next-who').textContent = 'With Elena V., ' + where(mine) + '.';
+    $('next-note').textContent = mine.place === 'video' ? 'The link to the call opens here ten minutes before.' : 'Room 2, second floor. The door is open ten minutes before.';
+    $('place').textContent = mine.place === 'video' ? 'Change to the room' : 'Change to video';
+  }
+  function drawMove() {
+    var free = freeFor('elena').slice(0, 6), box = $('move-times');
+    box.textContent = '';
+    free.forEach(function (f) { box.appendChild(chip('move', f.day + '|' + f.hour, days[f.day] + ' ' + f.hour)); });
+  }
+  function openMove(open) {
+    $('move-box').hidden = !open;
+    $('move').setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) drawMove();
+  }
+  $('move').addEventListener('click', function () {
+    openMove($('move-box').hidden);
+    if (!$('move-box').hidden) document.querySelector('input[name="move"]').focus();
+  });
+  $('move-keep').addEventListener('click', function () { openMove(false); $('move').focus(); });
+  $('move-box').addEventListener('submit', function (event) {
+    var time = picked('move'), old, next;
+    event.preventDefault();
+    if (!time) { say('Pick one of the free hours first.'); document.querySelector('input[name="move"]').focus(); return; }
+    old = when(mine); next = sooner.filter(function (w) { return w.with === 'elena' && !w.offer; })[0];
+    mine.day = +time.split('|')[0];
+    mine.hour = time.split('|')[1];
+    fresh = mine;
+    log.unshift(['Now', 'Ana R. moved her session to ' + when(mine) + '. Elena V.\'s calendar changed with it.']);
+    if (next) {
+      next.offer = old;
+      log.unshift(['Now', 'The freed hour, ' + old + ', was offered to ' + next.who + ' from the waiting list.']);
+    }
+    openMove(false);
+    drawAll();
+    say('Moved to ' + when(mine) + '. Elena V.\'s calendar changed with it.');
+    $('move').focus();
+  });
+  $('place').addEventListener('click', function () {
+    mine.place = mine.place === 'video' ? 'room' : 'video';
+    fresh = mine;
+    drawAll();
+    say('Your session is now ' + where(mine) + '. The practice sees the change.');
+  });
+  function drawChecks() {
+    $('checks').textContent = '';
+    checks.forEach(function (c, i) {
+      var li = el('li', c[2] && i === 0 ? 'new' : '');
+      li.appendChild(el('span', '', c[0]));
+      li.appendChild(el('b', '', c[1]));
+      $('checks').appendChild(li);
+    });
+  }
+  $('week-words').addEventListener('change', function () { $('week-error').textContent = ''; });
+  $('week-form').addEventListener('submit', function (event) {
+    var word = picked('week');
+    event.preventDefault();
+    if (!word) {
+      $('week-error').textContent = 'Pick the word that is closest.';
+      document.querySelector('input[name="week"]').focus();
+      return;
+    }
+    if (checks[0][2]) checks[0][1] = word; else { checks.unshift(['This week', word, true]); unread += 1; }
+    drawAll();
+    say('Saved. Elena V. reads it before your session.');
+  });
+
+  /* Practice */
+  function drawDesk() {
+    var day = +picked('day'), free = 0;
+    team.forEach(function (t) { free += freeFor(t.id).length; });
+    $('n-today').textContent = booked.filter(function (x) { return x.day === 0; }).length;
+    $('n-free').textContent = free;
+    $('n-wait').textContent = waiting.length;
+    $('n-wait-label').textContent = waiting.length === 1 ? 'request waiting' : 'requests waiting';
+    $('n-checks').textContent = unread;
+
+    $('requests').textContent = '';
+    if (!waiting.length) $('requests').appendChild(el('li', 'dim', 'Nobody is waiting for an answer.'));
+    waiting.forEach(function (w) {
+      var li = el('li', w === fresh ? 'new' : ''), text = el('div'), btn = el('button', 'btn', 'Confirm');
+      text.appendChild(el('b', '', w.patient));
+      text.appendChild(el('p', 'dim', 'First conversation, ' + when(w) + ', with ' + person(w.who).name + ', ' + where(w)));
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Confirm ' + w.patient + ', ' + when(w));
+      btn.addEventListener('click', function () {
+        waiting.splice(waiting.indexOf(w), 1);
+        w.asked = false;
+        booked.push(w);
+        fresh = w;
+        log.unshift(['Now', w.patient + ' got a confirmation. A reminder is set for the day before.']);
+        document.querySelector('input[name="day"][value="' + w.day + '"]').checked = true;
+        drawAll();
+        say(w.patient + ' is confirmed with ' + person(w.who).name + ' for ' + when(w) + '. The confirmation and the reminder go out by themselves.');
+        (document.querySelector('#requests button') || document.querySelector('input[name="day"]:checked')).focus();
+      });
+      li.appendChild(text);
+      li.appendChild(btn);
+      $('requests').appendChild(li);
+    });
+
+    $('open').textContent = '';
+    if (!papers.length) $('open').appendChild(el('li', 'dim', 'Every paper is in.'));
+    papers.forEach(function (p) {
+      var li = el('li'), text = el('div'), btn;
+      text.appendChild(el('b', '', p.who));
+      text.appendChild(el('p', '', p.what));
+      text.appendChild(el('p', 'dim', p.sent ? 'Reminder sent just now, with a link to the account.' : p.why));
+      li.appendChild(text);
+      if (!p.sent) {
+        btn = el('button', 'btn quiet', 'Remind');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Remind ' + p.who + ': ' + p.what.toLowerCase());
+        btn.addEventListener('click', function () {
+          p.sent = true;
+          log.unshift(['Now', 'Reminder sent to ' + p.who + ': ' + p.what.toLowerCase() + '.']);
+          drawAll();
+          say(p.who + ' got a reminder with a link to the account. Nobody has to call.');
+          ($('open').querySelector('button') || $('open-title')).focus();
+        });
+        li.appendChild(btn);
+      }
+      $('open').appendChild(li);
+    });
+    $('sooner').textContent = '';
+    sooner.forEach(function (w) {
+      var li = el('li', w.offer ? 'new' : ''), text = el('div');
+      text.appendChild(el('b', '', w.who));
+      text.appendChild(el('p', 'dim', 'With ' + person(w.with).name + ' Has ' + w.has + '. ' + w.note + '.'));
+      li.appendChild(text);
+      li.appendChild(el('span', w.offer ? 'tide-tag' : 'dim', w.offer ? 'Offered ' + w.offer : 'Waiting'));
+      $('sooner').appendChild(li);
+    });
+
+    $('log').textContent = '';
+    log.slice(0, 6).forEach(function (line, i) {
+      var li = el('li', i === 0 && line[0] === 'Now' ? 'new' : '');
+      li.appendChild(el('span', 'dim', line[0]));
+      li.appendChild(el('span', '', line[1]));
+      $('log').appendChild(li);
+    });
+
+    $('plan').textContent = '';
+    hours.forEach(function (hour) {
+      var tr = el('tr'), th = el('th', '', hour);
+      th.scope = 'row';
+      tr.appendChild(th);
+      team.forEach(function (t) {
+        var x = at(day, hour, t.id), td = el('td');
+        if (!x) { td.className = 'free'; td.textContent = 'Free'; }
+        else {
+          td.className = (x.asked ? 'asked' : x.first ? 'first' : '') + (x === fresh ? ' new' : '');
+          td.appendChild(el('b', '', x.patient));
+          td.appendChild(el('small', '', (x.asked ? 'Asked, first conversation' : x.first ? 'First conversation' : 'Session') + ', ' + (x.place === 'video' ? 'video' : 'room')));
+        }
+        tr.appendChild(td);
+      });
+      $('plan').appendChild(tr);
+    });
+  }
+  $('day-chips').addEventListener('change', drawDesk);
+
+  function drawAll() { drawPeople(); drawNext(); drawChecks(); drawDesk(); }
+
+  var names = { site: 'the public website of the practice', acct: 'the account of Ana R., a sample patient', desk: 'the dashboard of the practice' };
+  function show(view) {
+    ['site', 'acct', 'desk'].forEach(function (v) { $('view-' + v).hidden = v !== view; });
+    var radio = document.querySelector('input[name="view"][value="' + view + '"]');
+    if (!radio.checked) { radio.checked = true; radio.focus(); }
+    say('You are on ' + names[view] + '.');
+  }
+  document.querySelector('.tide-views').addEventListener('change', function () { show(picked('view')); });
+
+  team.forEach(function (t, i) { $('ask-who').appendChild(chip('who', t.id, t.name, i === 0)); });
+  drawTimes();
+  drawAll();
+  $('app').hidden = false;
+})();
+</script>
+</body>
+</html>

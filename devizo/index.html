@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devizo, a quote builder | Morcatt</title>
+<meta name="description" content="For a trades business: measure the rooms, tick the work, and the quote, the materials list and the crew's calendar follow.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14161a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morcatt">
+<meta property="og:title" content="Devizo, a quote builder | Morcatt">
+<meta property="og:description" content="For a trades business: measure the rooms, tick the work, and the quote, the materials list and the crew's calendar follow.">
+<meta property="og:image" content="https://morcatt.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Morcatt: software that keeps your business running quietly.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/apps.css">
+</head>
+<body class="app-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/"><svg width="22" height="18" viewBox="16 22 68 56" aria-hidden="true"><path d="M16 22h19l28 27H44z"/><path class="fold" d="M44 51h19L35 78H16z"/><rect class="cur" x="57" y="67" width="27" height="11"/></svg><span>Morcatt</span></a>
+<nav aria-label="Main">
+<a href="/work/quotes/">The project</a>
+<a href="/work/">Work</a>
+</nav>
+</div>
+</header>
+
+<main id="main" class="app-wrap">
+<div class="app-intro">
+<p class="app-kind">Quote builder for a trades business</p>
+<h1>Devizo</h1>
+<p class="app-lead">Take a renovation quote the whole way, as a small crew does: book the site visit, type the sizes of each room, tick the work and send it. Then accept it as the client and watch the crew's calendar fill. The prices are a sample. Nothing you do here is saved or sent.</p>
+<noscript><p class="app-lead">This page needs JavaScript to respond. <a href="/work/quotes/">Read about the project</a>.</p></noscript>
+</div>
+
+<div class="app trade" id="app" hidden>
+<div class="app-stack">
+<div class="panel-head">
+<p class="status" id="status" role="status"></p>
+<button class="btn quiet" id="add" type="button">A new request comes in</button>
+</div>
+
+<dl class="nums">
+<div><dt>Sent, waiting for the client</dt><dd id="n-wait"></dd></div>
+<div><dt>Accepted, first payment not in</dt><dd id="n-dep"></dd></div>
+<div><dt>In work now</dt><dd id="n-work"></dd></div>
+<div><dt>Won, of those answered</dt><dd id="n-won"></dd></div>
+</dl>
+
+<section aria-labelledby="pipe-title">
+<div class="panel-head"><h2 id="pipe-title">Quotes</h2><small>Newest first. Pick one to open it</small></div>
+<ul class="pipe" id="pipe"></ul>
+</section>
+
+<div class="bench">
+<article class="quote" id="sheet" aria-labelledby="sheet-title"></article>
+<section class="client" aria-labelledby="page-title">
+<div class="panel-head"><h2 id="page-title">What the client gets</h2><small>A page opened from a link</small></div>
+<div class="paper" id="paper"></div>
+</section>
+</div>
+
+<section aria-labelledby="cal-title">
+<div class="panel-head"><h2 id="cal-title">The crew's calendar</h2><small>One crew of two, working days</small></div>
+<div class="scroll"><table class="cal" id="cal"></table></div>
+<p class="dim">A dashed day is held for an accepted quote until the first payment comes in.</p>
+</section>
+</div>
+</div>
+
+<p class="app-foot">Need an app like this for your business? Write to <a href="mailto:contact@morcatt.com">contact@morcatt.com</a>.</p>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function put(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+  function lei(n) { return Math.round(n).toLocaleString('en-US') + ' lei'; }
+  function one(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+
+  /* Sample prices, per unit: the crew's work and the materials. norm is how much a crew of two does in a day. */
+  var works = {
+    strip: { name: 'Strip the old wallpaper', unit: 'm²', base: 'walls', labour: 25, mat: 0, norm: 50 },
+    walls: { name: 'Prime and paint the walls, two coats', unit: 'm²', base: 'walls', labour: 70, mat: 38, norm: 35, buy: 'Wall paint and primer', per: .3, sold: 'l' },
+    ceiling: { name: 'Paint the ceiling', unit: 'm²', base: 'ceiling', labour: 85, mat: 30, norm: 30, buy: 'Ceiling paint', per: .2, sold: 'l' },
+    floor: { name: 'Lay laminate flooring', unit: 'm²', base: 'floor', labour: 120, mat: 260, norm: 25, spare: 8, buy: 'Laminate with underlay', per: 1, sold: 'm²' },
+    skirt: { name: 'Fit skirting boards', unit: 'm', base: 'edge', labour: 35, mat: 45, norm: 40, spare: 5, buy: 'Skirting board', per: 1, sold: 'm' },
+    tiles: { name: 'Tile the walls', unit: 'm²', base: 'walls', labour: 300, mat: 320, norm: 8, spare: 10, buy: 'Wall tiles, with adhesive and grout', per: 1, sold: 'm²' },
+    door: { name: 'Fit an interior door', unit: 'door', base: 'doors', labour: 900, mat: 2600, norm: 3, buy: 'Interior door with frame', per: 1, sold: '' }
+  };
+  var order = ['strip', 'walls', 'ceiling', 'floor', 'skirt', 'tiles', 'door'];
+  var extras = { cover: ['Cover the floors and the furniture', 350], rubble: ['Take the rubble away', 800] };
+  var fields = [['l', 'Length, m', .5, 30], ['w', 'Width, m', .5, 30], ['h', 'Height, m', 2, 5], ['doors', 'Doors', 0, 9], ['wins', 'Windows', 0, 9]];
+  var wrong = {
+    l: 'Type the length in metres, from 0.5 to 30. For example 3.6.',
+    w: 'Type the width in metres, from 0.5 to 30. For example 3.2.',
+    h: 'Type the height in metres, from 2 to 5. For example 2.6.',
+    doors: 'Type how many doors the room has, from 0 to 9.',
+    wins: 'Type how many windows the room has, from 0 to 9.'
+  };
+  var stageName = { request: 'New request', visit: 'Visit booked', draft: 'Draft', sent: 'Sent', accepted: 'Accepted', booked: 'Booked', work: 'In work', done: 'Done', lost: 'Declined' };
+  var today = 2, days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], minute = 14 * 60 + 5;
+
+  function room(name, l, w, h, doors, wins, list) {
+    var on = {};
+    (list ? list.split(' ') : []).forEach(function (k) { on[k] = true; });
+    return { name: name, l: l, w: w, h: h, doors: doors, wins: wins, on: on };
+  }
+
+  var quotes = [
+    { id: 215, who: 'Tudor P.', place: 'A bathroom', stage: 'request', said: 'New tiles on the bathroom walls and a new door. The ceiling needs paint too.',
+      rooms: [room('Bathroom', 2.4, 1.8, 2.5, 1, 0, 'tiles ceiling door')], extra: { rubble: true }, mats: 'us',
+      log: [['Today 09:40', 'Request from the form on the site']] },
+    { id: 214, who: 'Natalia R.', place: 'Two rooms in a flat', stage: 'draft',
+      rooms: [room('Living room', 4.6, 3.8, 2.6, 1, 2, 'walls ceiling floor skirt'), room('Bedroom', 3.6, 3.2, 2.6, 1, 1, 'walls floor skirt')], extra: { cover: true }, mats: 'us',
+      log: [['Yesterday 17:30', 'Site visit done, both rooms measured'], ['Monday 11:05', 'Site visit booked, message sent to the client'], ['Monday 10:48', 'Request from the form on the site']] },
+    { id: 213, who: 'Ludmila S.', place: 'A kitchen and a hall', stage: 'visit', visit: 'Thursday 10:00', said: 'Fresh paint in the kitchen and the hall. Old wallpaper in the kitchen.',
+      rooms: [room('Kitchen', 3.4, 2.8, 2.6, 1, 1, 'strip walls ceiling'), room('Hall', 4.2, 1.4, 2.6, 3, 0, 'walls ceiling')], extra: { cover: true }, mats: 'us',
+      log: [['Yesterday 12:20', 'Site visit booked for Thursday 10:00'], ['Yesterday 12:02', 'Request by phone, typed in by the owner']] },
+    { id: 212, who: 'Vasile M.', place: 'A home office', stage: 'sent', ver: 2, seen: 'yesterday at 19:12', ago: 5,
+      rooms: [room('Office', 4, 3, 2.7, 1, 1, 'walls floor skirt door')], extra: { cover: true }, mats: 'us',
+      log: [['5 days ago', 'Version 2 sent: the ceiling taken out, as the client asked'], ['6 days ago', 'The client asked for a change'], ['Last week', 'Version 1 sent']] },
+    { id: 211, who: 'Olesea T.', place: 'A bedroom', stage: 'sent', seen: '', ago: 4,
+      rooms: [room('Bedroom', 3.8, 3.4, 2.6, 1, 1, 'strip walls ceiling')], extra: {}, mats: 'client',
+      log: [['4 days ago', 'Quote sent by link'], ['Last week', 'Site visit done']] },
+    { id: 210, who: 'Andrei L.', place: 'A living room', stage: 'accepted',
+      rooms: [room('Living room', 5.2, 4, 2.7, 2, 2, 'walls ceiling floor skirt')], extra: { cover: true, rubble: true }, mats: 'us',
+      log: [['Today 08:15', 'Accepted by the client on the page'], ['3 days ago', 'Quote sent by link']] },
+    { id: 209, who: 'Aliona G.', place: 'A hall', stage: 'lost', why: 'The client decided to wait until spring.',
+      rooms: [room('Hall', 5, 1.6, 2.6, 4, 0, 'walls ceiling')], extra: {}, mats: 'us',
+      log: [['Last week', 'Declined by the client'], ['2 weeks ago', 'Quote sent by link']] },
+    { id: 208, who: 'Doina C.', place: 'Two rooms and a hall', stage: 'work', start: 0,
+      rooms: [room('Bedroom', 4, 3.4, 2.6, 1, 1, 'strip walls ceiling floor skirt'), room('Nursery', 3.2, 3, 2.6, 1, 1, 'walls ceiling floor skirt'), room('Hall', 3.6, 1.5, 2.6, 4, 0, 'walls ceiling')], extra: { cover: true, rubble: true }, mats: 'us',
+      log: [['Monday 08:00', 'The crew started'], ['Last week', 'First payment received'], ['2 weeks ago', 'Accepted by the client on the page']] },
+    { id: 207, who: 'Sergiu B.', place: 'A kitchen', stage: 'done',
+      rooms: [room('Kitchen', 3.6, 3, 2.6, 1, 1, 'walls ceiling tiles')], extra: { rubble: true }, mats: 'us',
+      log: [['Last week', 'Handed over, last payment received'], ['3 weeks ago', 'The crew started']] }
+  ];
+  var incoming = [
+    { who: 'Ion V.', place: 'A nursery', said: 'Laminate and fresh paint in a small room, before the baby comes.', rooms: [room('Nursery', 3.4, 2.9, 2.6, 1, 1, 'walls ceiling floor skirt')], extra: { cover: true }, mats: 'us' },
+    { who: 'Cristina D.', place: 'A hall and a pantry', said: 'Paint the hall and tile the pantry walls.', rooms: [room('Hall', 4.8, 1.5, 2.6, 3, 0, 'walls ceiling'), room('Pantry', 1.8, 1.2, 2.5, 1, 0, 'tiles')], extra: { rubble: true }, mats: 'us' }
+  ];
+  var nextId = 216, chosen = quotes[1];
+
+  function size(r) {
+    var around = 2 * (r.l + r.w);
+    return { floor: r.l * r.w, ceiling: r.l * r.w, walls: Math.max(0, around * r.h - r.doors * 1.6 - r.wins * 1.8), edge: Math.max(0, around - r.doors * .8), doors: r.doors };
+  }
+  function amount(q, r, key) {
+    var w = works[key], n = size(r)[w.base];
+    return { n: n, labour: n * w.labour, mat: q.mats === 'us' ? n * (1 + (w.spare || 0) / 100) * w.mat : 0, days: n / w.norm };
+  }
+  function count(n, key) {
+    var w = works[key];
+    return w.unit === 'door' ? n + (n === 1 ? ' door' : ' doors') : one(n) + ' ' + w.unit;
+  }
+  function sums(q) {
+    var t = { labour: 0, mat: 0, other: 0, days: 0, any: false };
+    q.rooms.forEach(function (r) {
+      order.forEach(function (key) {
+        if (!r.on[key]) return;
+        var a = amount(q, r, key);
+        if (!a.n) return;
+        t.labour += a.labour; t.mat += a.mat; t.days += a.days; t.any = true;
+      });
+    });
+    Object.keys(extras).forEach(function (k) { if (q.extra[k]) t.other += extras[k][1]; });
+    t.labour = Math.round(t.labour); t.mat = Math.round(t.mat);
+    t.total = t.labour + t.mat + t.other;
+    t.days = t.any ? Math.max(1, Math.ceil(t.days)) : 0;
+    t.first = Math.round(t.total * .3);
+    t.mid = Math.round(t.total * .4);
+    t.last = t.total - t.first - t.mid;
+    return t;
+  }
+  function shopping(q) {
+    var need = {}, list = [];
+    q.rooms.forEach(function (r) {
+      order.forEach(function (key) {
+        var w = works[key];
+        if (!r.on[key] || !w.buy) return;
+        need[key] = (need[key] || 0) + size(r)[w.base] * (1 + (w.spare || 0) / 100) * w.per;
+      });
+    });
+    order.forEach(function (key) {
+      var w = works[key], n = need[key];
+      if (!n) return;
+      var much = w.sold === 'l' ? Math.ceil(n) + ' l' : w.sold ? one(n) + ' ' + w.sold : Math.round(n) + (Math.round(n) === 1 ? ' piece' : ' pieces');
+      list.push(w.buy + ', ' + much + (w.spare ? ' (' + w.spare + '% spare)' : ''));
+    });
+    return list;
+  }
+
+  /* The calendar counts working days from Monday of this week. */
+  function dayName(i) {
+    var week = Math.floor(i / 5);
+    return days[i % 5] + (week === 0 ? ' this week' : week === 1 ? ' next week' : ', in ' + week + ' weeks');
+  }
+  function busy(except) {
+    var map = {};
+    quotes.forEach(function (q) {
+      if (q === except || q.start == null || !/accepted|booked|work/.test(q.stage)) return;
+      for (var d = q.start; d < q.start + q.span; d++) map[d] = q;
+    });
+    return map;
+  }
+  function firstFree(span, except) {
+    var map = busy(except);
+    for (var s = today + 1; s < 200; s++) {
+      var ok = true;
+      for (var d = s; d < s + span; d++) if (map[d]) { ok = false; break; }
+      if (ok) return s;
+    }
+    return today + 1;
+  }
+  function left(q) { return 14 - (q.ago || 0); }
+  function needs(q) { return q.stage === 'request' || q.stage === 'draft' || (q.stage === 'sent' && (q.ask || (!q.seen && q.ago >= 3 && !q.nudged))); }
+  function stamp() {
+    minute += 3;
+    return 'Today ' + ('0' + Math.floor(minute / 60)).slice(-2) + ':' + ('0' + minute % 60).slice(-2);
+  }
+  function note(q, text) { q.log.unshift([stamp(), text]); }
+  function say(text) { $('status').textContent = text; }
+  function next(q) {
+    var t = sums(q);
+    if (q.stage === 'request') return 'Book a site visit';
+    if (q.stage === 'visit') return 'Site visit ' + q.visit;
+    if (q.stage === 'draft') return 'Finish it and send it';
+    if (q.stage === 'sent') return q.ask ? 'The client asked for a change' : (q.seen ? 'Opened ' + q.seen : 'Not opened yet') + ', valid ' + left(q) + ' more days';
+    if (q.stage === 'accepted') return 'Waits for the first payment, ' + lei(t.first);
+    if (q.stage === 'booked') return 'Starts ' + dayName(q.start);
+    if (q.stage === 'work') return 'Day ' + Math.min(q.span, Math.max(1, today - q.start + 1)) + ' of ' + q.span;
+    if (q.stage === 'done') return 'Handed over, paid in full';
+    return q.why;
+  }
+  function tag(q) {
+    var t = el('span', 'stage' + (needs(q) ? ' yours' : ''), stageName[q.stage]);
+    return t;
+  }
+
+  quotes.forEach(function (q) {
+    q.ver = q.ver || 1;
+    if (q.stage === 'work') q.span = sums(q).days;
+  });
+  quotes.forEach(function (q) {
+    if (q.stage === 'accepted') { q.span = sums(q).days; q.start = firstFree(q.span, q); }
+  });
+
+  function field(id, label, value, mode) {
+    var box = el('div', 'field'), lab = el('label', '', label), inp = el('input'), err = el('p', 'error');
+    lab.htmlFor = id; inp.id = id; inp.value = value; inp.autocomplete = 'off';
+    if (mode) inp.inputMode = mode;
+    err.id = id + '-err'; inp.setAttribute('aria-describedby', err.id);
+    return put(box, lab, inp, err);
+  }
+  function money(q, box) {
+    var t = sums(q), list = el('dl', 'money');
+    function line(a, b, cls) { var d = el('div', cls || ''); put(d, el('dt', '', a), el('dd', '', b)); put(list, d); }
+    line('Work', lei(t.labour));
+    line('Materials', q.mats === 'us' ? lei(t.mat) : 'bought by the client');
+    if (t.other) line('Other', lei(t.other));
+    line('Total', lei(t.total), 'all');
+    line('First payment, 30%', lei(t.first));
+    line('Time', t.days + (t.days === 1 ? ' working day' : ' working days'));
+    return put(box, list);
+  }
+  function buyList(q, title) {
+    var items = shopping(q);
+    if (!items.length) return null;
+    var box = el('section', 'buy'), list = el('ul');
+    items.forEach(function (i) { put(list, el('li', '', i)); });
+    return put(box, el('h3', '', title), list);
+  }
+  function history(q) {
+    var box = el('section', 'said'), list = el('ol');
+    q.log.forEach(function (l) { var li = el('li'); put(li, el('span', 'dim', l[0]), el('span', '', l[1])); put(list, li); });
+    return put(box, el('h3', '', 'History'), list);
+  }
+  function button(text, cls, fn) { var b = el('button', 'btn ' + (cls || ''), text); b.type = 'button'; b.addEventListener('click', fn); return b; }
+
+  /* After a step: draw everything again and put the keyboard on the title of the quote. */
+  function step(q, text) { say(text); chosen = q; draw(); $('sheet-title').focus(); }
+
+  function measureText(r) {
+    var s = size(r);
+    return 'Floor ' + one(s.floor) + ' m² · walls ' + one(s.walls) + ' m² · ceiling ' + one(s.ceiling) + ' m² · skirting ' + one(s.edge) + ' m';
+  }
+  function rate(q, key) {
+    var w = works[key];
+    return lei(w.labour) + ' work' + (q.mats === 'us' && w.mat ? ' + ' + lei(w.mat) + ' materials' : '') + ' per ' + w.unit;
+  }
+
+  function editor(q, box) {
+    var form = el('div', 'edit');
+    q.rooms.forEach(function (r, i) {
+      var card = el('section', 'room'), head = el('div', 'room-head'), h = el('h3', '', r.name || 'Room ' + (i + 1));
+      h.id = 'r' + i + '-t'; card.setAttribute('aria-labelledby', h.id);
+      put(head, h);
+      if (q.rooms.length > 1) put(head, button('Remove this room', 'quiet small', function () {
+        q.rooms.splice(i, 1);
+        step(q, r.name + ' is out of the quote.');
+      }));
+      var dims = el('div', 'dims'), nameBox = field('r' + i + '-name', 'Name of the room', r.name);
+      nameBox.className = 'field wide';
+      nameBox.querySelector('input').maxLength = 24;
+      nameBox.querySelector('input').addEventListener('input', function () { r.name = this.value.trim(); h.textContent = r.name || 'Room ' + (i + 1); light(q); });
+      put(dims, nameBox);
+      fields.forEach(function (f) {
+        var key = f[0], whole = key === 'doors' || key === 'wins', b = field('r' + i + '-' + key, f[1], r[key], whole ? 'numeric' : 'decimal'), inp = b.querySelector('input'), err = b.querySelector('.error');
+        function read() {
+          var v = inp.value.trim().replace(',', '.'), n = parseFloat(v);
+          return (whole ? /^\d$/ : /^\d+(\.\d+)?$/).test(v) && n >= f[2] && n <= f[3] ? n : null;
+        }
+        inp.addEventListener('input', function () {
+          var n = read();
+          if (n == null) return;
+          r[key] = n; inp.removeAttribute('aria-invalid'); err.textContent = '';
+          light(q);
+        });
+        inp.addEventListener('blur', function () {
+          if (read() == null) { inp.setAttribute('aria-invalid', 'true'); err.textContent = wrong[key]; }
+        });
+        put(dims, b);
+      });
+      var m = el('p', 'measure', measureText(r)); m.id = 'r' + i + '-m';
+      var list = el('ul', 'works');
+      order.forEach(function (key) {
+        var li = el('li'), lab = el('label', 'check'), box2 = el('input'), txt = el('span'), sm = el('small', '', rate(q, key));
+        box2.type = 'checkbox'; box2.checked = !!r.on[key]; box2.id = 'r' + i + '-' + key;
+        sm.id = box2.id + '-r';
+        put(txt, el('b', '', works[key].name), sm);
+        put(lab, box2, txt);
+        var n = el('span', 'much'), a = el('span', 'cost');
+        n.id = box2.id + '-n'; a.id = box2.id + '-a';
+        box2.addEventListener('change', function () { r.on[key] = box2.checked; $('send-err').textContent = ''; light(q); });
+        put(li, lab, n, a); put(list, li);
+      });
+      put(card, head, dims, m, list); put(form, card);
+    });
+    put(form, button('Add a room', 'quiet', function () {
+      q.rooms.push(room('Room ' + (q.rooms.length + 1), 3, 3, 2.6, 1, 1, ''));
+      say('A new room is in the quote. Type its sizes and tick the work.');
+      draw();
+      $('r' + (q.rooms.length - 1) + '-name').focus();
+    }));
+
+    var terms = el('div', 'terms'), who = el('fieldset'), chips = el('div', 'chips');
+    put(who, el('legend', 'legend', 'Who buys the materials'));
+    [['us', 'We buy them'], ['client', 'The client buys them']].forEach(function (o) {
+      var lab = el('label'), inp = el('input');
+      inp.type = 'radio'; inp.name = 'mats'; inp.value = o[0]; inp.checked = q.mats === o[0];
+      inp.addEventListener('change', function () { q.mats = o[0]; light(q); });
+      put(lab, inp, el('span', '', o[1])); put(chips, lab);
+    });
+    put(who, chips);
+    var more = el('fieldset'), ticks = el('div', 'also');
+    put(more, el('legend', 'legend', 'Also in the price'));
+    Object.keys(extras).forEach(function (k) {
+      var lab = el('label', 'check'), inp = el('input'), txt = el('span');
+      inp.type = 'checkbox'; inp.checked = !!q.extra[k];
+      inp.addEventListener('change', function () { q.extra[k] = inp.checked; light(q); });
+      put(txt, el('b', '', extras[k][0]), el('small', '', lei(extras[k][1])));
+      put(lab, inp, txt); put(ticks, lab);
+    });
+    put(more, ticks);
+    put(terms, who, more); put(form, terms);
+
+    var tot = el('div'); tot.id = 'totals'; put(form, tot);
+    var err = el('p', 'error'); err.id = 'send-err';
+    put(form, err, button('Send the quote to ' + q.who, 'go wide', function () {
+      var bad = form.querySelector('[aria-invalid="true"]');
+      if (bad) { err.textContent = 'One of the sizes is not a number yet. Correct it, then send.'; bad.focus(); return; }
+      if (!sums(q).any) { err.textContent = 'Tick at least one job in a room, then send.'; form.querySelector('.works input').focus(); return; }
+      q.stage = 'sent'; q.ago = 0; q.seen = ''; q.ask = ''; q.nudged = false;
+      note(q, 'Version ' + q.ver + ' sent by link');
+      step(q, 'Quote ' + q.id + ' went to ' + q.who + ' by link. It is valid for 14 days. On the right, try it as the client.');
+    }));
+    put(box, form);
+  }
+
+  /* The light redraw, while typing: the numbers change, the fields stay where they are. */
+  function light(q) {
+    q.rooms.forEach(function (r, i) {
+      if (!$('r' + i + '-m')) return;
+      $('r' + i + '-m').textContent = measureText(r);
+      order.forEach(function (key) {
+        var a = amount(q, r, key), id = 'r' + i + '-' + key;
+        $(id + '-r').textContent = rate(q, key);
+        $(id + '-n').textContent = count(a.n, key);
+        $(id + '-a').textContent = r.on[key] && a.n ? lei(a.labour + a.mat) : '';
+      });
+    });
+    var tot = $('totals');
+    if (tot) {
+      tot.textContent = '';
+      money(q, tot);
+      put(tot, el('p', 'dim', 'The earliest free start for the crew: ' + dayName(firstFree(Math.max(1, sums(q).days), q)) + '.'));
+      put(tot, buyList(q, q.mats === 'us' ? 'Materials to buy' : 'Materials the client buys'));
+    }
+    nums(); pipe(); paper();
+  }
+
+  function sheet() {
+    var q = chosen, box = $('sheet'), t = sums(q);
+    box.textContent = '';
+    var head = el('header'), h = el('h2', '', 'Quote ' + q.id + ', ' + q.who);
+    h.id = 'sheet-title'; h.tabIndex = -1;
+    put(head, h, el('p', 'dim', q.place + ' · version ' + q.ver), tag(q));
+    put(box, head);
+    if (q.note) put(box, el('p', 'asked', q.note));
+    var now = el('section', 'now');
+
+    if (q.stage === 'request') {
+      put(now, el('h3', '', 'The request'), el('p', '', 'From the client: "' + q.said + '"'));
+      var set = el('fieldset'), chips = el('div', 'chips');
+      put(set, el('legend', 'legend', 'A time for the site visit'));
+      ['Thursday 14:00', 'Friday 09:00', 'Monday 10:00'].forEach(function (s, i) {
+        var lab = el('label'), inp = el('input');
+        inp.type = 'radio'; inp.name = 'slot'; inp.value = s; inp.checked = !i;
+        put(lab, inp, el('span', '', s)); put(chips, lab);
+      });
+      put(set, chips);
+      put(now, set, button('Book the visit', 'go', function () {
+        q.visit = now.querySelector('input:checked').value; q.stage = 'visit';
+        note(q, 'Site visit booked for ' + q.visit);
+        step(q, 'The visit is booked for ' + q.visit + '. ' + q.who + ' got a message with the time.');
+      }));
+    } else if (q.stage === 'visit') {
+      put(now, el('h3', '', 'Site visit, ' + q.visit));
+      if (q.said) put(now, el('p', '', 'From the client: "' + q.said + '"'));
+      put(now, el('p', '', 'On site: measure every room, count the doors and the windows, look at the state of the walls.'));
+      put(now, button('Visit done, write the quote', 'go', function () {
+        q.stage = 'draft';
+        note(q, 'Site visit done, rooms measured');
+        step(q, 'The sizes from the visit are in. Tick the work for each room, then send the quote.');
+      }));
+    } else if (q.stage === 'draft') {
+      put(now, el('h3', '', 'Rooms and work'), el('p', 'dim', 'Type the sizes from the visit. The areas, the prices and the materials follow.'));
+    } else if (q.stage === 'sent') {
+      put(now, el('h3', '', 'Sent, waits for the client'));
+      put(now, el('p', '', (q.seen ? 'Opened ' + q.seen + '.' : 'Not opened yet.') + ' Sent ' + (q.ago ? q.ago + ' days ago' : 'today') + ', valid ' + left(q) + ' more days.'));
+      if (q.ask) put(now, el('p', 'asked', 'The client asks: "' + q.ask + '"'));
+      var row = el('div', 'btn-row');
+      put(row, button('Make a new version', q.ask ? 'go' : 'quiet', function () {
+        q.stage = 'draft'; q.ver++;
+        q.note = q.ask ? 'Asked by the client: "' + q.ask + '"' : '';
+        q.ask = '';
+        note(q, 'Version ' + q.ver + ' opened');
+        step(q, 'Version ' + q.ver + ' is open. Change it and send it again. The old link will show the new version.');
+      }));
+      if (q.nudged) put(now, el('p', 'dim', 'A reminder went out today.'));
+      else put(row, button('Remind the client', 'quiet', function () {
+        q.nudged = true;
+        note(q, 'Reminder sent, with the link to the quote');
+        step(q, 'A short reminder went to ' + q.who + ', with the link to the quote.');
+      }));
+      put(now, row);
+    } else if (q.stage === 'accepted') {
+      put(now, el('h3', '', 'Accepted'));
+      put(now, el('p', '', 'The first payment of ' + lei(t.first) + ' is asked. The crew is held from ' + dayName(q.start) + ', for ' + q.span + ' working days.'));
+      put(now, button('The first payment came in', 'go', function () {
+        q.stage = 'booked';
+        note(q, 'First payment received, ' + lei(t.first));
+        step(q, 'The dates are firm: the crew starts ' + dayName(q.start) + '. ' + q.who + ' got the confirmation.');
+      }));
+    } else if (q.stage === 'booked') {
+      put(now, el('h3', '', 'Booked'));
+      put(now, el('p', '', 'Starts ' + dayName(q.start) + ', ' + q.span + ' working days. Paid so far: ' + lei(t.first) + '.'));
+      put(now, buyList(q, q.mats === 'us' ? 'Materials to buy before the start' : 'Materials the client buys'));
+      put(now, button('The crew started', 'go', function () {
+        q.stage = 'work';
+        note(q, 'The crew started');
+        step(q, 'Quote ' + q.id + ' is in work. The second payment of ' + lei(t.mid) + ' is asked midway.');
+      }));
+    } else if (q.stage === 'work') {
+      put(now, el('h3', '', 'In work'));
+      put(now, el('p', '', next(q) + '. Paid so far: ' + lei(t.first) + '. Midway: ' + lei(t.mid) + '. At handover: ' + lei(t.last) + '.'));
+      put(now, button('Hand over the work', 'go', function () {
+        q.stage = 'done';
+        note(q, 'Handed over, last payment of ' + lei(t.last) + ' received');
+        step(q, 'The work for ' + q.who + ' is handed over and paid. The crew is free again on those days.');
+      }));
+    } else if (q.stage === 'done') {
+      put(now, el('h3', '', 'Done'), el('p', '', 'Handed over and paid in full, ' + lei(t.total) + '.'));
+    } else {
+      put(now, el('h3', '', 'Declined'), el('p', '', q.why));
+    }
+    put(box, now);
+    if (q.stage === 'draft') editor(q, box);
+    else if (q.stage !== 'request' && q.stage !== 'visit') {
+      var sum = el('section', 'now plain');
+      put(sum, el('h3', '', 'What is in the quote'));
+      var list = el('ul', 'rooms');
+      q.rooms.forEach(function (r) {
+        var names = order.filter(function (k) { return r.on[k]; }).map(function (k) { return works[k].name.toLowerCase(); }), li = el('li');
+        put(li, el('b', '', r.name + ', ' + one(r.l) + ' × ' + one(r.w) + ' m'), el('small', '', names.join(', ')));
+        put(list, li);
+      });
+      put(sum, list); money(q, sum);
+      put(box, sum);
+    }
+    put(box, history(q));
+    if (q.stage === 'draft') light(q);
+  }
+
+  function paper() {
+    var q = chosen, box = $('paper'), t = sums(q);
+    box.textContent = '';
+    var pic = el('img', 'paper-pic');
+    pic.src = '/img/app-room.webp'; pic.width = 800; pic.height = 300; pic.alt = 'A room being painted: a stepladder, dust sheets and a paint bucket.'; pic.decoding = 'async';
+    put(box, pic);
+    var h = el('h3', '', q.stage === 'request' || q.stage === 'visit' ? 'No quote yet' : 'Quote for ' + q.who);
+    h.id = 'paper-title'; h.tabIndex = -1;
+    put(box, h);
+    if (q.stage === 'request') { put(box, el('p', '', 'So far the client got one message: the request arrived and someone will call to set a visit.')); return; }
+    if (q.stage === 'visit') { put(box, el('p', '', 'So far the client got the time of the visit, ' + q.visit + ', and a reminder goes out the day before. The quote comes here after the rooms are measured.')); return; }
+    var state = q.stage === 'draft' ? 'draft, not sent yet' : q.stage === 'sent' ? 'valid ' + left(q) + ' more days' : q.stage === 'lost' ? 'declined' : 'accepted';
+    put(box, el('p', 'dim', 'No. ' + q.id + ', version ' + q.ver + ' · ' + state));
+    q.rooms.forEach(function (r) {
+      var keys = order.filter(function (k) { return r.on[k] && size(r)[works[k].base]; });
+      if (!keys.length) return;
+      var sec = el('section', 'part'), list = el('ul');
+      put(sec, el('h4', '', r.name), el('p', 'dim', one(r.l) + ' × ' + one(r.w) + ' m, ' + one(r.h) + ' m high'));
+      keys.forEach(function (k) {
+        var a = amount(q, r, k), li = el('li');
+        put(li, el('span', '', works[k].name + ', ' + count(a.n, k)), el('span', 'cost', lei(a.labour + a.mat)));
+        put(list, li);
+      });
+      put(sec, list); put(box, sec);
+    });
+    if (!t.any) put(box, el('p', 'dim', 'Tick a job in a room to fill this page.'));
+    if (t.other) {
+      var sec = el('section', 'part'), list = el('ul');
+      put(sec, el('h4', '', 'Also'));
+      Object.keys(extras).forEach(function (k) {
+        if (!q.extra[k]) return;
+        var li = el('li'); put(li, el('span', '', extras[k][0]), el('span', 'cost', lei(extras[k][1]))); put(list, li);
+      });
+      put(sec, list); put(box, sec);
+    }
+    var total = el('p', 'sum'); put(total, el('span', '', 'Total'), el('b', '', lei(t.total))); put(box, total);
+    if (!t.any) return;
+    var when = q.start != null && /accepted|booked|work/.test(q.stage) ? 'Start: ' + dayName(q.start) + '.' : q.stage === 'done' || q.stage === 'lost' ? '' : 'Earliest start: ' + dayName(firstFree(t.days, q)) + '.';
+    put(box, el('p', '', 'About ' + t.days + (t.days === 1 ? ' working day' : ' working days') + ' for a crew of two. ' + when));
+    var pay = el('section', 'part'), steps = el('ol');
+    put(pay, el('h4', '', 'Payment in three parts'));
+    [[t.first, 'to hold the dates'], [t.mid, 'midway through the work'], [t.last, 'at handover']].forEach(function (p) {
+      var li = el('li'); put(li, el('span', '', p[1].charAt(0).toUpperCase() + p[1].slice(1)), el('span', 'cost', lei(p[0]))); put(steps, li);
+    });
+    put(pay, steps); put(box, pay);
+    if (q.mats === 'client') put(box, buyList(q, 'You buy the materials. The list'));
+    put(box, el('p', 'dim', (q.mats === 'us' ? 'Materials are in the price. ' : '') + 'Not in the price: moving the furniture and electrical work.'));
+    if (q.stage !== 'sent') return;
+
+    var act = el('section', 'reply');
+    put(act, el('h4', '', 'Try it as the client'));
+    if (q.ask) { put(act, el('p', '', 'Your request is with the crew: "' + q.ask + '"')); put(box, act); return; }
+    var row = el('div', 'btn-row'), form = el('div', 'field');
+    form.hidden = true;
+    var lab = el('label', '', 'What should change'), area = el('textarea'), err = el('p', 'error');
+    lab.htmlFor = 'ask-text'; area.id = 'ask-text'; area.rows = 3; area.maxLength = 160; err.id = 'ask-err'; area.setAttribute('aria-describedby', 'ask-err');
+    put(form, lab, area, err, button('Send the request', '', function () {
+      var text = area.value.trim();
+      if (text.length < 3) { err.textContent = 'Write in a few words what should change.'; area.setAttribute('aria-invalid', 'true'); area.focus(); return; }
+      q.ask = text; q.seen = 'today';
+      note(q, 'The client asked for a change');
+      say(q.who + ' asked for a change. Open a new version to answer.');
+      draw(); $('paper-title').focus();
+    }));
+    put(row, button('Accept the quote', 'go', function () {
+      q.stage = 'accepted'; q.span = t.days; q.start = firstFree(q.span, q);
+      note(q, 'Accepted by the client on the page');
+      say(q.who + ' accepted. The first payment of ' + lei(t.first) + ' is asked and the crew is held from ' + dayName(q.start) + '.');
+      draw(); $('paper-title').focus();
+    }), button('Ask for a change', 'quiet', function () { row.hidden = true; form.hidden = false; area.focus(); }));
+    put(act, row, form); put(box, act);
+  }
+
+  function pipe() {
+    var list = $('pipe');
+    list.textContent = '';
+    quotes.forEach(function (q) {
+      var li = el('li'), b = el('button', 'row'), who = el('span', 'who');
+      b.type = 'button';
+      if (q === chosen) b.setAttribute('aria-current', 'true');
+      put(who, el('b', '', q.who), el('small', '', 'No. ' + q.id + ' · ' + q.place));
+      put(b, who, tag(q), el('span', 'cost', sums(q).any && q.stage !== 'request' && q.stage !== 'visit' ? lei(sums(q).total) : 'not priced yet'), el('span', 'step', next(q)));
+      b.addEventListener('click', function () { chosen = q; draw(); $('sheet-title').focus(); });
+      put(li, b); put(list, li);
+    });
+  }
+
+  function nums() {
+    function set(id, big, small) { var d = $(id); d.textContent = ''; put(d, el('b', '', big), el('span', '', small)); }
+    var sent = quotes.filter(function (q) { return q.stage === 'sent'; }), acc = quotes.filter(function (q) { return q.stage === 'accepted'; }),
+      work = quotes.filter(function (q) { return q.stage === 'work'; }),
+      won = quotes.filter(function (q) { return /accepted|booked|work|done/.test(q.stage); }).length, lost = quotes.filter(function (q) { return q.stage === 'lost'; }).length;
+    function add(list, key) { return list.reduce(function (s, q) { return s + sums(q)[key]; }, 0); }
+    set('n-wait', lei(add(sent, 'total')), sent.length + (sent.length === 1 ? ' quote' : ' quotes'));
+    set('n-dep', lei(add(acc, 'first')), acc.length + (acc.length === 1 ? ' quote' : ' quotes'));
+    set('n-work', work.length + (work.length === 1 ? ' job' : ' jobs'), work.length ? next(work[0]).toLowerCase() + ', ' + work[0].who : 'the crew is free');
+    set('n-won', won + ' of ' + (won + lost), 'quotes');
+  }
+
+  function cal() {
+    var t = $('cal'), map = busy(), last = today;
+    Object.keys(map).forEach(function (d) { last = Math.max(last, +d); });
+    var weeks = Math.max(4, Math.floor(last / 5) + 1), head = el('thead'), tr = el('tr'), body = el('tbody');
+    t.textContent = '';
+    put(tr, el('td'));
+    days.forEach(function (d) { var th = el('th', '', d.slice(0, 3)); th.scope = 'col'; put(tr, th); });
+    put(head, tr);
+    for (var w = 0; w < weeks; w++) {
+      var r = el('tr'), th = el('th', '', w === 0 ? 'This week' : w === 1 ? 'Next week' : 'In ' + w + ' weeks');
+      th.scope = 'row'; put(r, th);
+      for (var d = 0; d < 5; d++) {
+        var i = w * 5 + d, q = map[i], td = el('td', q ? (q.stage === 'accepted' ? 'held' : 'firm') : 'spare');
+        if (i < today) td.className += ' gone';
+        if (q) put(td, el('b', '', q.who), el('small', '', q.stage === 'accepted' ? 'held' : 'No. ' + q.id));
+        else td.textContent = i < today ? '' : 'Free';
+        if (i === today) put(td, el('span', 'today', 'Today'));
+        put(r, td);
+      }
+      put(body, r);
+    }
+    put(t, head, body);
+  }
+
+  function draw() { nums(); pipe(); sheet(); paper(); cal(); }
+
+  $('add').addEventListener('click', function () {
+    var n = incoming.shift();
+    if (!n) return;
+    n.id = nextId++; n.stage = 'request'; n.ver = 1; n.log = [];
+    quotes.unshift(n);
+    note(n, 'Request from the form on the site');
+    if (!incoming.length) this.hidden = true;
+    step(n, 'A request from ' + n.who + ' came in from the site. Book a site visit.');
+  });
+
+  var mine = quotes.filter(needs).length;
+  say(mine + ' quotes wait for a step from you today. The rest wait for the client or for the crew.');
+  draw();
+  $('app').hidden = false;
+})();
+</script>
+</body>
+</html>

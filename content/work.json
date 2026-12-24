@@ -1,104 +1,587 @@
 {
-  "note": "Everything on morcatt.com/work/ and the selected work on the home page comes from this file. Client work stays without names. Run .github/site/build.py after a change (the Site action does it on push).",
+  "note": "Every piece of work on morcatt.com comes from this file: the cards on the home page, the list on /work/ and the page of each piece. To add one, add an entry and run .github/site/build.py. The groups say what kind of thing a piece is (web app, website, phone app, bot), not whose it is. Work for a client is marked with client: true and stays without the name, unless the client agreed to be shown (so far: ProKinetic).",
+  "groups": [
+    {"id": "web", "title": "Web apps"},
+    {"id": "site", "title": "Websites"},
+    {"id": "phone", "title": "Phone and TV apps"},
+    {"id": "bot", "title": "Bots"},
+    {"id": "home", "title": "Smart home and NAS"}
+  ],
+  "languages": [
+    {"id": "en", "name": "English", "locale": "en_US"},
+    {"id": "ro", "name": "Română", "locale": "ro_RO"},
+    {"id": "ru", "name": "Русский", "locale": "ru_RU"}
+  ],
+  "same": ["Morcatt", "Morcatt Labs", "contact@morcatt.com", "ProKinetic", "CattSEO", "Cattdeck", "Cattport", "Perestroika", "MedScopeX", "Smart TV"],
+  "text": {
+    "Language": {"ro": "Limbă", "ru": "Язык"},
+    "Skip to content": {"ro": "Sari la conținut", "ru": "Перейти к содержимому"},
+    "Main": {"ro": "Meniu principal", "ru": "Главное меню"},
+    "Footer": {"ro": "Subsol", "ru": "Нижнее меню"},
+    "Home": {"ro": "Acasă", "ru": "Главная"},
+    "Morcatt, home": {"ro": "Morcatt, acasă", "ru": "Morcatt, главная"},
+    "Work": {"ro": "Lucrări", "ru": "Работы"},
+    "How I work": {"ro": "Cum lucrez", "ru": "Как я работаю"},
+    "About": {"ro": "Despre mine", "ru": "Обо мне"},
+
+    "Morcatt: software for small businesses": {"ro": "Morcatt: software pentru firme mici", "ru": "Morcatt: программы для малого бизнеса"},
+    "I build web apps, websites, phone apps and bots for small businesses, and the quiet scripts that move data between systems. Write to contact@morcatt.com.": {"ro": "Fac aplicații web, site-uri, aplicații de telefon și boți pentru firme mici, plus scripturile care mută datele dintr-un sistem în altul. Scrie-mi la contact@morcatt.com.", "ru": "Делаю веб-приложения, сайты, мобильные приложения и ботов для малого бизнеса, а ещё скрипты, которые переносят данные из одной системы в другую. Пишите на contact@morcatt.com."},
+    "I build web apps, websites, phone apps and bots for small businesses, and the quiet scripts that move data between systems.": {"ro": "Fac aplicații web, site-uri, aplicații de telefon și boți pentru firme mici, plus scripturile care mută datele dintr-un sistem în altul.", "ru": "Делаю веб-приложения, сайты, мобильные приложения и ботов для малого бизнеса, а ещё скрипты, которые переносят данные из одной системы в другую."},
+    "Software that keeps <br>your business <br>running quietly.": {"ro": "Software care ține <br>afacerea ta în mers, <br>fără zgomot.", "ru": "Программы, <br>на которых тихо <br>держится бизнес."},
+    "I build web apps, websites, phone apps and bots for small businesses. And the quiet scripts that move data between systems, so nobody copies it by hand.": {"ro": "Fac aplicații web, site-uri, aplicații de telefon și boți pentru firme mici. Și scripturile care mută singure datele dintr-un sistem în altul, ca nimeni să nu le mai copieze de mână.", "ru": "Делаю веб-приложения, сайты, мобильные приложения и ботов для малого бизнеса. И скрипты, которые сами переносят данные из одной системы в другую, чтобы никто не переписывал их вручную."},
+    "Good morning": {"ro": "Bună dimineața", "ru": "Доброе утро"},
+    "Here is what needs you today": {"ro": "Ce te așteaptă azi", "ru": "Что ждёт вас сегодня"},
+    "Orders": {"ro": "Comenzi", "ru": "Заказы"},
+    "Clients": {"ro": "Clienți", "ru": "Клиенты"},
+    "Invoices": {"ro": "Facturi", "ru": "Счета"},
+    "Paid": {"ro": "Plătită", "ru": "Оплачен"},
+    "Sent": {"ro": "Trimisă", "ru": "Отправлен"},
+    "New": {"ro": "Nouă", "ru": "Новый"},
+    "This month": {"ro": "Luna aceasta", "ru": "Этот месяц"},
+    "Sales": {"ro": "Vânzări", "ru": "Продажи"},
+    "Invoice paid": {"ro": "Factură plătită", "ru": "Счёт оплачен"},
+    "New order": {"ro": "Comandă nouă", "ru": "Новый заказ"},
+    "from the website": {"ro": "de pe site", "ru": "с сайта"},
+
+    "Selected work": {"ro": "Lucrări alese", "ru": "Избранные работы"},
+    "Some built for clients, some for myself.": {"ro": "Unele făcute pentru clienți, altele pentru mine.", "ru": "Часть сделана для клиентов, часть для себя."},
+    "All work": {"ro": "Toate lucrările", "ru": "Все работы"},
+    "Client work": {"ro": "Lucrare pentru client", "ru": "Работа для клиента"},
+    "See the project": {"ro": "Vezi proiectul", "ru": "Смотреть проект"},
+
+    "What you are probably wondering, answered up front.": {"ro": "Răspunsuri la ce te întrebi, probabil, chiar acum.", "ru": "Сразу отвечаю на то, о чём вы, скорее всего, думаете."},
+    "\"How much will it cost in the end?\"": {"ro": "„Cât mă costă până la urmă?”", "ru": "«Сколько это будет стоить в итоге?»"},
+    "You get a fixed price before work starts, with a list of what it covers. It changes only if you ask for more.": {"ro": "Primești un preț fix înainte să încep lucrul, cu lista a ceea ce intră în el. Se schimbă doar dacă ceri ceva în plus.", "ru": "Вы получаете фиксированную цену до начала работы и список того, что в неё входит. Она меняется, только если вы просите что-то сверх этого."},
+    "\"What if it's not what I needed?\"": {"ro": "„Și dacă nu e ce îmi trebuia?”", "ru": "«А если получится не то, что мне нужно?»"},
+    "I ask a lot before I build anything, and you see it working early, while changes are still cheap.": {"ro": "Întreb mult înainte să construiesc ceva, iar tu îl vezi lucrând devreme, cât schimbările încă sunt ieftine.", "ru": "Я много спрашиваю, прежде чем что-то делать, и вы рано видите рабочую версию, пока изменения ещё стоят недорого."},
+    "\"Will I know what's going on?\"": {"ro": "„O să știu ce se întâmplă?”", "ru": "«Буду ли я знать, что происходит?»"},
+    "You hear from me every week, in plain words, with something you can open and try.": {"ro": "Îți scriu în fiecare săptămână, pe înțeles, și îți dau ceva ce poți deschide și încerca.", "ru": "Я пишу вам каждую неделю, простыми словами, и показываю то, что можно открыть и попробовать."},
+    "\"Will my people actually use it?\"": {"ro": "„Oamenii mei chiar o să-l folosească?”", "ru": "«Будут ли мои сотрудники этим пользоваться?»"},
+    "I build it for the person who uses it all day, and test it on the devices they have: an old phone, a tablet, the office computer.": {"ro": "Îl fac pentru omul care îl folosește toată ziua și îl încerc pe aparatele pe care le are: un telefon vechi, o tabletă, calculatorul de la birou.", "ru": "Я делаю его для человека, который работает с ним весь день, и проверяю на тех устройствах, что у него есть: старый телефон, планшет, офисный компьютер."},
+    "\"Will it work with what we already use?\"": {"ro": "„O să meargă cu ce folosim deja?”", "ru": "«Будет ли это работать с тем, чем мы уже пользуемся?»"},
+    "I connect it to the tools you already have, so nobody types the same thing twice.": {"ro": "Îl leg de programele pe care le folosești deja, ca nimeni să nu scrie același lucru de două ori.", "ru": "Я подключаю его к программам, которые у вас уже есть, чтобы никто не вводил одно и то же дважды."},
+    "\"What happens after it's done?\"": {"ro": "„Ce se întâmplă după ce e gata?”", "ru": "«Что будет, когда всё готово?»"},
+    "I keep it running and fix what breaks. You are not left alone with it.": {"ro": "Am grijă să meargă și repar ce se strică. Nu rămâi singur cu el.", "ru": "Я слежу, чтобы всё работало, и чиню то, что ломается. Вы не остаётесь с этим один на один."},
+
+    "One person to talk to, from the first email to the last fix": {"ro": "Un singur om cu care vorbești, de la primul email până la ultima reparație", "ru": "Один человек на связи, от первого письма до последней правки"},
+    "You always talk to the person who builds it.": {"ro": "Vorbești mereu cu omul care construiește.", "ru": "Вы всегда говорите с тем, кто делает работу."},
+    "Clients so far": {"ro": "Clienți până acum", "ru": "Клиенты на сегодня"},
+    "A telecom company, medical clinics, hair removal salons, online shops, a gardening business, a renovation company.": {"ro": "O companie de telecomunicații, clinici medicale, saloane de epilare, magazine online, o firmă de grădinărit, o firmă de renovări.", "ru": "Телеком-компания, медицинские клиники, салоны эпиляции, интернет-магазины, садовая фирма, ремонтная компания."},
+    "By day": {"ro": "Ziua", "ru": "Днём"},
+    "Data engineer.": {"ro": "Inginer de date.", "ru": "Инженер данных."},
+    "Evenings": {"ro": "Seara", "ru": "По вечерам"},
+    "My own products, under <a href=\"https://labs.morcatt.com/\">Morcatt Labs</a>.": {"ro": "Produsele mele, sub numele <a href=\"https://labs.morcatt.com/\">Morcatt Labs</a>.", "ru": "Свои продукты, под именем <a href=\"https://labs.morcatt.com/\">Morcatt Labs</a>."},
+    "Team": {"ro": "Echipă", "ru": "Команда"},
+    "Mostly just me. When a project needs more hands, I bring in people I trust.": {"ro": "De cele mai multe ori, doar eu. Când un proiect cere mai multe mâini, aduc oameni în care am încredere.", "ru": "Чаще всего только я. Когда проекту нужны ещё руки, я зову людей, которым доверяю."},
+    "Where": {"ro": "Unde", "ru": "Где"},
+    "Based in Europe.": {"ro": "Lucrez din Europa.", "ru": "Работаю из Европы."},
+    "Languages": {"ro": "Limbi", "ru": "Языки"},
+    "Romanian, Russian and English.": {"ro": "Română, rusă și engleză.", "ru": "Румынский, русский и английский."},
+
+    "Tell me something in IT can't be done, then watch.": {"ro": "Spune-mi că ceva în IT nu se poate face, apoi privește.", "ru": "Скажите, что в IT чего-то нельзя сделать, а потом смотрите."},
+    "Copy address": {"ro": "Copiază adresa", "ru": "Скопировать адрес"},
+    "Copied": {"ro": "Copiat", "ru": "Скопировано"},
+    "Address copied.": {"ro": "Adresa a fost copiată.", "ru": "Адрес скопирован."},
+    "A few lines are enough: what's wrong now, what you'd like instead, and a deadline or budget if you have one. I answer quickly.": {"ro": "Câteva rânduri sunt de ajuns: ce nu merge acum, ce ți-ai dori în loc și un termen sau un buget, dacă există. Răspund repede.", "ru": "Достаточно нескольких строк: что не так сейчас, что вы хотели бы вместо этого, и срок или бюджет, если они есть. Отвечаю быстро."},
+    "Cattdeck privacy": {"ro": "Cattdeck: confidențialitate", "ru": "Cattdeck: конфиденциальность"},
+    "Cattdeck support": {"ro": "Cattdeck: asistență", "ru": "Cattdeck: поддержка"},
+
+    "Work: web apps, websites and tools | Morcatt": {"ro": "Lucrări: aplicații web, site-uri și unelte | Morcatt", "ru": "Работы: веб-приложения, сайты и инструменты | Morcatt"},
+    "Web apps, websites, phone apps and bots. Some of it is work for clients, most of it shown without their names.": {"ro": "Aplicații web, site-uri, aplicații de telefon și boți. O parte sunt lucrări pentru clienți, cele mai multe arătate fără numele lor.", "ru": "Веб-приложения, сайты, мобильные приложения и боты. Часть сделана для клиентов, и большинство таких работ показано без их названий."},
+    "Show": {"ro": "Arată", "ru": "Показать"},
+    "Everything": {"ro": "Tot", "ru": "Всё"},
+    "Showing:": {"ro": "Se arată:", "ru": "Показано:"},
+    "Web apps": {"ro": "Aplicații web", "ru": "Веб-приложения"},
+    "Websites": {"ro": "Site-uri", "ru": "Сайты"},
+    "Phone and TV apps": {"ro": "Aplicații de telefon și TV", "ru": "Приложения для телефона и ТВ"},
+    "Bots": {"ro": "Boți", "ru": "Боты"},
+    "Smart home and NAS": {"ro": "Casă inteligentă și NAS", "ru": "Умный дом и NAS"},
+    "Delivered": {"ro": "Ce am predat", "ru": "Что сдано"},
+    "Need something like this?": {"ro": "Îți trebuie ceva asemănător?", "ru": "Нужно что-то похожее?"},
+    "More work": {"ro": "Alte lucrări", "ru": "Другие работы"},
+    "Try {name}": {"ro": "Încearcă {name}", "ru": "Попробовать {name}"},
+    "Visit {name}": {"ro": "Deschide {name}", "ru": "Открыть {name}"},
+    "This page is not here": {"ro": "Pagina aceasta nu există", "ru": "Такой страницы нет"},
+    "The address may be old, or there is a typo in it.": {"ro": "Poate adresa e veche sau are o greșeală de scriere.", "ru": "Возможно, адрес устарел или в нём опечатка."},
+    "Go to the <a href=\"/\">home page</a> or see <a href=\"/work/\">all work</a>.": {"ro": "Mergi la <a href=\"/\">prima pagină</a> sau vezi <a href=\"/work/\">toate lucrările</a>.", "ru": "Перейдите на <a href=\"/\">главную</a> или посмотрите <a href=\"/work/\">все работы</a>."},
+    "Page not found | Morcatt": {"ro": "Pagina nu a fost găsită | Morcatt", "ru": "Страница не найдена | Morcatt"},
+    "This page is not on morcatt.com.": {"ro": "Pagina aceasta nu este pe morcatt.com.", "ru": "Этой страницы нет на morcatt.com."},
+
+    "What they needed": {"ro": "Ce le trebuia", "ru": "Что им было нужно"},
+    "What I built": {"ro": "Ce am făcut", "ru": "Что я сделал"},
+    "The problem": {"ro": "Problema", "ru": "Проблема"},
+    "What the app does": {"ro": "Ce face aplicația", "ru": "Что делает приложение"},
+    "How it turned out": {"ro": "Cum a ieșit", "ru": "Что получилось"},
+    "Who sees what": {"ro": "Cine ce vede", "ru": "Кто что видит"},
+    "Website": {"ro": "Site", "ru": "Сайт"},
+    "Web app": {"ro": "Aplicație web", "ru": "Веб-приложение"},
+    "Telegram bot": {"ro": "Bot de Telegram", "ru": "Telegram-бот"},
+    "DSM package": {"ro": "Pachet DSM", "ru": "Пакет DSM"},
+    "It works in Romanian and in English. One button at the top changes the language of the whole screen.": {"ro": "Merge în română și în engleză. Un buton de sus schimbă limba întregului ecran.", "ru": "Работает на румынском и английском. Одна кнопка вверху меняет язык всего экрана."},
+
+    "A website and a phone line that answers by itself": {"ro": "Un site și o linie de telefon care răspunde singură", "ru": "Сайт и телефонная линия, которая отвечает сама"},
+    "Website and phone line": {"ro": "Site și linie de telefon", "ru": "Сайт и телефонная линия"},
+    "The website of ProKinetic, a physiotherapy clinic: a page for each kind of pain, in Romanian and Russian, with one tap to call or write. And an automated phone system for its calls.": {"ro": "Site-ul ProKinetic, o clinică de kinetoterapie: o pagină pentru fiecare fel de durere, în română și rusă, cu o singură atingere ca să suni sau să scrii. Și un sistem automat de telefonie pentru apelurile clinicii.", "ru": "Сайт ProKinetic, клиники кинетотерапии: отдельная страница для каждого вида боли, на румынском и русском, позвонить или написать можно одним касанием. И автоматическая телефония для звонков клиники."},
+    "The home page of the ProKinetic website: the headline, a button to call and buttons for WhatsApp and Viber, next to a photo of a therapist at work.": {"ro": "Prima pagină a site-ului ProKinetic: titlul, un buton de apel și butoane pentru WhatsApp și Viber, lângă fotografia unui terapeut la lucru.", "ru": "Главная страница сайта ProKinetic: заголовок, кнопка звонка и кнопки WhatsApp и Viber, рядом фотография терапевта за работой."},
+    "ProKinetic, a physiotherapy clinic, needed a website, and a phone line that could answer on its own.": {"ro": "ProKinetic, o clinică de kinetoterapie, avea nevoie de un site și de o linie de telefon care să răspundă singură.", "ru": "Клинике кинетотерапии ProKinetic нужен был сайт и телефонная линия, которая отвечает сама."},
+    "A WordPress site in Romanian and Russian.": {"ro": "Un site WordPress în română și rusă.", "ru": "Сайт на WordPress на румынском и русском."},
+    "The home page starts from the patient's question, \"What hurts?\". Each kind of pain has a card with a drawing of where it hurts, and a page of its own.": {"ro": "Prima pagină pornește de la întrebarea pacientului: „Ce te doare?”. Fiecare fel de durere are un card cu un desen al locului care doare și o pagină a lui.", "ru": "Главная страница начинается с вопроса пациента: «Что болит?». У каждого вида боли есть карточка с рисунком больного места и своя страница."},
+    "Pages for the prices, the team and the ways of treatment, with short clips from the clinic's Instagram and its reviews from Google.": {"ro": "Pagini pentru prețuri, echipă și metodele de tratament, cu clipuri scurte de pe Instagramul clinicii și cu recenziile ei de pe Google.", "ru": "Страницы с ценами, командой и методами лечения, с короткими роликами из Instagram клиники и её отзывами из Google."},
+    "On every page, one tap to call. To book, a patient calls or writes on WhatsApp or Viber.": {"ro": "Pe fiecare pagină, o singură atingere ca să suni. Pentru programare, pacientul sună sau scrie pe WhatsApp sau Viber.", "ru": "На каждой странице можно позвонить одним касанием. Чтобы записаться, пациент звонит или пишет в WhatsApp или Viber."},
+    "An automated phone system that takes the clinic's calls.": {"ro": "Un sistem automat de telefonie care preia apelurile clinicii.", "ru": "Автоматическая телефония, которая принимает звонки клиники."},
+    "Romanian and Russian": {"ro": "Română și rusă", "ru": "Румынский и русский"},
+    "Automated phone line": {"ro": "Linie de telefon automată", "ru": "Автоматическая телефонная линия"},
+
+    "A company website, all in German": {"ro": "Un site de firmă, tot în germană", "ru": "Сайт компании, целиком на немецком"},
+    "A company in Germany": {"ro": "O firmă din Germania", "ru": "Компания в Германии"},
+    "A WordPress site for a company in Germany, with every page in German.": {"ro": "Un site WordPress pentru o firmă din Germania, cu toate paginile în germană.", "ru": "Сайт на WordPress для компании в Германии, все страницы на немецком."},
+    "A company home page in German with a large headline and two buttons. Beside it, an editing panel with a switch for an English version and a list of checks. The name of the company is blurred.": {"ro": "Prima pagină a unei firme, în germană, cu un titlu mare și două butoane. Alături, un panou de editare cu un comutator pentru varianta în engleză și o listă de verificări. Numele firmei este estompat.", "ru": "Главная страница компании на немецком с крупным заголовком и двумя кнопками. Рядом панель редактирования с переключателем английской версии и списком проверок. Название компании размыто."},
+    "A company in Germany needed a website in German.": {"ro": "O firmă din Germania avea nevoie de un site în germană.", "ru": "Компании в Германии нужен был сайт на немецком."},
+    "A WordPress site with every page in German, from the first to the last.": {"ro": "Un site WordPress cu toate paginile în germană, de la prima până la ultima.", "ru": "Сайт на WordPress, где все страницы на немецком, от первой до последней."},
+    "In German": {"ro": "În germană", "ru": "На немецком"},
+
+    "A website and the business cards to match": {"ro": "Un site și cărțile de vizită pe măsura lui", "ru": "Сайт и визитки в том же стиле"},
+    "A construction company in Poland": {"ro": "O firmă de construcții din Polonia", "ru": "Строительная компания в Польше"},
+    "Website and print": {"ro": "Site și tipar", "ru": "Сайт и полиграфия"},
+    "A website for a construction company, with business cards designed alongside it.": {"ro": "Un site pentru o firmă de construcții, cu cărți de vizită desenate odată cu el.", "ru": "Сайт для строительной компании и визитки, нарисованные вместе с ним."},
+    "A construction company website in Polish: a photo of new apartment blocks with a crane, the services and the projects. Beside it, two business cards in dark grey and orange. The name of the company is blurred.": {"ro": "Site-ul unei firme de construcții, în poloneză: fotografia unor blocuri noi cu o macara, serviciile și proiectele. Alături, două cărți de vizită în gri închis și portocaliu. Numele firmei este estompat.", "ru": "Сайт строительной компании на польском: фотография новых жилых домов с краном, услуги и проекты. Рядом две визитки в тёмно-сером и оранжевом. Название компании размыто."},
+    "A construction company in Poland needed a website that shows what it builds, and business cards that look like they belong to it.": {"ro": "O firmă de construcții din Polonia avea nevoie de un site care arată ce construiește și de cărți de vizită care se vede că sunt ale ei.", "ru": "Строительной компании в Польше нужен был сайт, который показывает, что она строит, и визитки в одном стиле с ним."},
+    "The website, in Polish: the services (design, construction and renovation), the finished projects and a way to ask for a quote.": {"ro": "Site-ul, în poloneză: serviciile (proiectare, construcție și renovare), proiectele terminate și o cale de a cere o ofertă.", "ru": "Сайт на польском: услуги (проектирование, строительство и ремонт), готовые проекты и возможность запросить смету."},
+    "The business cards, designed alongside it.": {"ro": "Cărțile de vizită, desenate odată cu el.", "ru": "Визитки, нарисованные вместе с ним."},
+    "Business cards": {"ro": "Cărți de vizită", "ru": "Визитки"},
+
+    "Quote requests, and a site they can update themselves": {"ro": "Cereri de ofertă și un site pe care îl schimbă singuri", "ru": "Заявки на смету и сайт, который они обновляют сами"},
+    "A renovation company": {"ro": "O firmă de renovări", "ru": "Ремонтная компания"},
+    "Not launched yet": {"ro": "Încă nelansat", "ru": "Ещё не запущен"},
+    "Service pages, a project gallery, a form that saves every quote request, and an editor the owners use on their own. Not launched yet.": {"ro": "Pagini de servicii, o galerie de proiecte, un formular care păstrează fiecare cerere de ofertă și un editor pe care proprietarii îl folosesc singuri. Încă nelansat.", "ru": "Страницы услуг, галерея проектов, форма, которая сохраняет каждую заявку на смету, и редактор, с которым владельцы справляются сами. Ещё не запущен."},
+    "A project editor with photos, a title, the works done and a Publish button. Beside it, a list of quote requests, the newest with buttons to reply or call back.": {"ro": "Un editor de proiect cu fotografii, un titlu, lucrările făcute și un buton Publică. Alături, o listă de cereri de ofertă, cea mai nouă cu butoane pentru răspuns sau apel.", "ru": "Редактор проекта с фотографиями, заголовком, выполненными работами и кнопкой «Опубликовать». Рядом список заявок на смету, у самой новой есть кнопки «Ответить» и «Перезвонить»."},
+    "A renovation company needed quote requests coming in from its site, and a site it could update without calling a developer.": {"ro": "O firmă de renovări avea nevoie să primească cereri de ofertă de pe site și de un site pe care să-l poată schimba fără să cheme un programator.", "ru": "Ремонтной компании нужно было получать заявки на смету с сайта и обновлять сайт без помощи программиста."},
+    "A site with a form that saves each quote request and sends it by email.": {"ro": "Un site cu un formular care păstrează fiecare cerere de ofertă și o trimite pe email.", "ru": "Сайт с формой, которая сохраняет каждую заявку и отправляет её на почту."},
+    "A simple editor for photos and projects, and a small admin page.": {"ro": "Un editor simplu pentru fotografii și proiecte și o pagină mică de administrare.", "ru": "Простой редактор фотографий и проектов и небольшая страница управления."},
+    "Built in five days. On a phone it scores 100 out of 100 in Lighthouse, the page quality test from Google. The site is not launched yet.": {"ro": "Făcut în cinci zile. Pe telefon ia 100 din 100 în Lighthouse, testul Google pentru calitatea paginilor. Site-ul încă nu e lansat.", "ru": "Сделан за пять дней. На телефоне набирает 100 из 100 в Lighthouse, тесте качества страниц от Google. Сайт ещё не запущен."},
+    "Quote request form": {"ro": "Formular de cerere de ofertă", "ru": "Форма заявки на смету"},
+    "Photo and project editor": {"ro": "Editor de fotografii și proiecte", "ru": "Редактор фотографий и проектов"},
+
+    "A whole house run from one place": {"ro": "O casă întreagă condusă dintr-un singur loc", "ru": "Весь дом управляется из одного места"},
+    "A family house": {"ro": "Casa unei familii", "ru": "Семейный дом"},
+    "Smart home": {"ro": "Casă inteligentă", "ru": "Умный дом"},
+    "Lights, TVs, plugs, cameras and voice commands from different brands, set up room by room in one system.": {"ro": "Lumini, televizoare, prize, camere și comenzi vocale de la mărci diferite, puse cameră cu cameră într-un singur sistem.", "ru": "Свет, телевизоры, розетки, камеры и голосовые команды разных марок, собранные комната за комнатой в одну систему."},
+    "A house plan with the lit rooms in amber, a voice command and its answer, a camera view of the gate, a list of plugs and the power used today.": {"ro": "Planul unei case cu încăperile luminate în chihlimbariu, o comandă vocală și răspunsul ei, imaginea porții de la o cameră, o listă de prize și curentul consumat azi.", "ru": "План дома с освещёнными комнатами янтарного цвета, голосовая команда и ответ на неё, вид на ворота с камеры, список розеток и расход электричества за сегодня."},
+    "A family house full of lamps, TVs, plugs and gadgets from different brands, each with its own app.": {"ro": "Casa unei familii, plină de lămpi, televizoare, prize și aparate de la mărci diferite, fiecare cu aplicația ei.", "ru": "Семейный дом, полный ламп, телевизоров, розеток и устройств разных марок, у каждого своё приложение."},
+    "One Home Assistant setup for the whole house, room by room.": {"ro": "Un singur sistem Home Assistant pentru toată casa, cameră cu cameră.", "ru": "Одна система Home Assistant на весь дом, комната за комнатой."},
+    "Lights switch to warm and dim in the evening on their own. The TV, the sound and the plugs turn off together. The cameras arm when nobody is home. Voice control goes through the same system.": {"ro": "Seara, luminile trec singure pe cald și mai slab. Televizorul, sunetul și prizele se sting împreună. Camerele se armează când nu e nimeni acasă. Comenzile vocale trec prin același sistem.", "ru": "Вечером свет сам становится тёплым и приглушённым. Телевизор, звук и розетки выключаются вместе. Камеры встают на охрану, когда дома никого нет. Голосовое управление идёт через ту же систему."},
+    "The family runs the house from one place.": {"ro": "Familia își conduce casa dintr-un singur loc.", "ru": "Семья управляет домом из одного места."},
+    "Lights and plugs": {"ro": "Lumini și prize", "ru": "Свет и розетки"},
+    "Cameras": {"ro": "Camere", "ru": "Камеры"},
+    "Voice control": {"ro": "Comenzi vocale", "ru": "Голосовое управление"},
+
+    "Bookings that fill the week on their own": {"ro": "Programări care umplu singure săptămâna", "ru": "Записи, которые сами заполняют неделю"},
+    "Booking bot for a salon or a clinic": {"ro": "Bot de programări pentru un salon sau o clinică", "ru": "Бот записи для салона или клиники"},
+    "Clients book in a Telegram chat, without a call. The bot reminds them the day before and asks them to confirm. The owner sees the whole week on one screen.": {"ro": "Clienții se programează într-un chat de Telegram, fără telefon. Botul le amintește cu o zi înainte și le cere să confirme. Proprietarul vede toată săptămâna pe un singur ecran.", "ru": "Клиенты записываются в чате Telegram, без звонка. Бот напоминает им накануне и просит подтвердить. Владелец видит всю неделю на одном экране."},
+    "The Freehour screen, in Romanian: a chat where a client books a haircut and confirms a reminder, next to the owner's week with every booking and its state.": {"ro": "Ecranul Freehour, în română: un chat în care un client se programează la tuns și confirmă o reamintire, lângă săptămâna proprietarului, cu fiecare programare și starea ei.", "ru": "Экран Freehour на румынском: чат, где клиент записывается на стрижку и подтверждает напоминание, рядом неделя владельца со всеми записями и их статусами."},
+    "A salon or a clinic takes bookings by phone and by message, and the week lives in a paper notebook.": {"ro": "Un salon sau o clinică primește programări la telefon și prin mesaje, iar săptămâna stă într-un caiet de hârtie.", "ru": "Салон или клиника принимает записи по телефону и в сообщениях, а неделя живёт в бумажной тетради."},
+    "Clients forget, and the hour stays empty.": {"ro": "Clienții uită, iar ora rămâne goală.", "ru": "Клиенты забывают, и час остаётся пустым."},
+    "Clients book in a Telegram chat, by tapping buttons.": {"ro": "Clienții se programează într-un chat de Telegram, apăsând butoane.", "ru": "Клиенты записываются в чате Telegram, нажимая кнопки."},
+    "The bot reminds them the day before and two hours before, and asks them to confirm.": {"ro": "Botul le amintește cu o zi înainte și cu două ore înainte și le cere să confirme.", "ru": "Бот напоминает им накануне и за два часа и просит подтвердить."},
+    "When someone cancels, the freed time is offered to the waiting list.": {"ro": "Când cineva anulează, ora eliberată este oferită celor de pe lista de așteptare.", "ru": "Когда кто-то отменяет запись, освободившееся время предлагается тем, кто в списке ожидания."},
+    "After two missed visits the bot asks for a prepayment. Clients not seen for eight weeks get an invitation with the free times.": {"ro": "După două vizite ratate, botul cere un avans. Clienții care nu au mai venit de opt săptămâni primesc o invitație cu orele libere.", "ru": "После двух пропущенных визитов бот просит предоплату. Клиенты, которых не было восемь недель, получают приглашение со свободным временем."},
+    "The owner sees the week, who confirmed and what the bot did, and switches each automatic message on or off.": {"ro": "Proprietarul vede săptămâna, cine a confirmat și ce a făcut botul, și pornește sau oprește fiecare mesaj automat.", "ru": "Владелец видит неделю, кто подтвердил и что сделал бот, и включает или выключает каждое автоматическое сообщение."},
+
+    "A renovation quote sent the day of the visit": {"ro": "Un deviz de renovare trimis chiar în ziua vizitei", "ru": "Смета на ремонт, отправленная в день визита"},
+    "Quote builder for a trades business": {"ro": "Program de devize pentru o firmă de meseriași", "ru": "Конструктор смет для ремонтной бригады"},
+    "Type the sizes of each room, tick the work, send. The client accepts on a clean page, and the list of materials and the crew's calendar follow.": {"ro": "Scrii dimensiunile fiecărei camere, bifezi lucrările, trimiți. Clientul acceptă pe o pagină curată, iar lista de materiale și calendarul echipei vin de la sine.", "ru": "Вводите размеры каждой комнаты, отмечаете работы, отправляете. Клиент принимает смету на чистой странице, а список материалов и календарь бригады составляются сами."},
+    "The Devizo screen: a quote open with the sizes of a room and the work ticked, next to the page the client gets with every price and the total.": {"ro": "Ecranul Devizo: un deviz deschis, cu dimensiunile unei camere și lucrările bifate, lângă pagina pe care o primește clientul, cu fiecare preț și totalul.", "ru": "Экран Devizo: открытая смета с размерами комнаты и отмеченными работами, рядом страница, которую получает клиент, со всеми ценами и итогом."},
+    "A trades business loses the job when the quote arrives two days after the visit.": {"ro": "O firmă de meseriași pierde lucrarea când devizul ajunge la două zile după vizită.", "ru": "Бригада теряет заказ, когда смета приходит через два дня после визита."},
+    "The sizes sit on a piece of paper, the prices in someone's head, and nobody knows which client still has to answer.": {"ro": "Dimensiunile stau pe o foaie, prețurile în capul cuiva și nimeni nu știe care client mai are de răspuns.", "ru": "Размеры записаны на листке, цены у кого-то в голове, и никто не знает, какой клиент ещё не ответил."},
+    "Every request sits in one list with its step: site visit, draft, sent, accepted, in work.": {"ro": "Fiecare cerere stă într-o singură listă, cu pasul ei: vizită, ciornă, trimis, acceptat, în lucru.", "ru": "Каждая заявка лежит в одном списке со своим этапом: выезд, черновик, отправлена, принята, в работе."},
+    "Type the sizes of each room and tick the work. The areas, the labour, the materials and the working days are worked out for you.": {"ro": "Scrii dimensiunile fiecărei camere și bifezi lucrările. Suprafețele, manopera, materialele și zilele de lucru se calculează singure.", "ru": "Вводите размеры каждой комнаты и отмечаете работы. Площади, стоимость работ, материалы и рабочие дни считаются сами."},
+    "The client opens a clean page and accepts or asks for a change. A change becomes a new version of the quote.": {"ro": "Clientul deschide o pagină curată și acceptă sau cere o schimbare. O schimbare devine o versiune nouă a devizului.", "ru": "Клиент открывает чистую страницу и принимает смету или просит изменение. Изменение становится новой версией сметы."},
+    "An accepted quote gives the payment in three parts, the list of materials to buy and a place in the crew's calendar.": {"ro": "Un deviz acceptat dă plata în trei tranșe, lista materialelor de cumpărat și un loc în calendarul echipei.", "ru": "Принятая смета даёт оплату в три этапа, список материалов для покупки и место в календаре бригады."},
+
+    "Every order, from the click to the courier": {"ro": "Fiecare comandă, de la clic până la curier", "ru": "Каждый заказ, от клика до курьера"},
+    "Back office for a small online shop": {"ro": "Panou de comenzi pentru un magazin online mic", "ru": "Учёт заказов для небольшого интернет-магазина"},
+    "Each order goes through the same steps: checked, picked from the shelves, packed, labelled, handed to the courier. The stock and the courier's list follow by themselves.": {"ro": "Fiecare comandă trece prin aceiași pași: verificată, adunată de pe rafturi, ambalată, etichetată, predată curierului. Stocul și lista curierului se țin singure la zi.", "ru": "Каждый заказ проходит одни и те же шаги: проверен, собран с полок, упакован, промаркирован, передан курьеру. Остатки и список для курьера обновляются сами."},
+    "The Packroom screen, in Romanian: the numbers of the day, the six steps of an order with their counts, the orders waiting to be picked and one order open with its picking list.": {"ro": "Ecranul Packroom, în română: cifrele zilei, cei șase pași ai unei comenzi cu numărul lor, comenzile care așteaptă să fie adunate și o comandă deschisă, cu lista ei de adunat.", "ru": "Экран Packroom на румынском: цифры дня, шесть шагов заказа с количеством на каждом, заказы, ожидающие сборки, и один открытый заказ со списком сборки."},
+    "A small online shop keeps its orders in one place, its stock in another and the courier's papers in a third.": {"ro": "Un magazin online mic își ține comenzile într-un loc, stocul în altul și hârtiile curierului în al treilea.", "ru": "Небольшой интернет-магазин держит заказы в одном месте, остатки в другом, а бумаги для курьера в третьем."},
+    "An order waits for a payment nobody checked, an item is promised twice, and a parcel misses the courier.": {"ro": "O comandă așteaptă o plată pe care n-a verificat-o nimeni, un produs e promis de două ori, iar un colet pierde curierul.", "ru": "Заказ ждёт оплату, которую никто не проверил, товар обещан дважды, а посылка не успевает к курьеру."},
+    "It holds an order until it can go: a bank transfer that has not arrived, a first order with cash on delivery, an item that ran out.": {"ro": "Ține o comandă pe loc până când poate pleca: un transfer bancar care n-a ajuns, o primă comandă cu plata la livrare, un produs care s-a terminat.", "ru": "Оно придерживает заказ, пока его нельзя отправить: не пришёл банковский перевод, первый заказ с оплатой при получении, товар закончился."},
+    "It gives a picking list in the order of the shelves, proposes the box, works out the weight and prints the courier's label.": {"ro": "Dă o listă de adunat în ordinea rafturilor, propune cutia, calculează greutatea și tipărește eticheta curierului.", "ru": "Оно даёт список сборки в порядке полок, предлагает коробку, считает вес и печатает курьерскую этикетку."},
+    "It keeps the courier's list for the day, with the cash to collect at each door, and follows the parcel until it is delivered or comes back.": {"ro": "Ține lista curierului pentru ziua respectivă, cu banii de încasat la fiecare ușă, și urmărește coletul până e livrat sau se întoarce.", "ru": "Оно ведёт список для курьера на день, с суммой к получению у каждой двери, и следит за посылкой, пока её не доставят или она не вернётся."},
+    "The stock follows by itself: held when an order is approved, gone when the parcel leaves, back on the shelf when a parcel returns.": {"ro": "Stocul se ține singur la zi: rezervat când o comandă e aprobată, scăzut când coletul pleacă, înapoi pe raft când un colet se întoarce.", "ru": "Остатки обновляются сами: товар в резерве, когда заказ одобрен, списан, когда посылка уехала, и снова на полке, когда посылка вернулась."},
+
+    "Which trucks earn and which run empty": {"ro": "Care camioane aduc bani și care merg goale", "ru": "Какие грузовики зарабатывают, а какие ездят пустыми"},
+    "Fleet dashboard for a trucking company": {"ro": "Panou de flotă pentru o firmă de transport", "ru": "Панель автопарка для транспортной компании"},
+    "Revenue per mile, empty miles and late deliveries, for the whole fleet and for every truck. With a dispatch board for the loads of the day and a list of the invoices still unpaid.": {"ro": "Venit pe milă, mile fără marfă și livrări întârziate, pentru toată flota și pentru fiecare camion. Cu o tablă de dispecerat pentru încărcăturile zilei și o listă a facturilor încă neplătite.", "ru": "Доход на милю, пустые мили и опоздавшие доставки, по всему автопарку и по каждому грузовику. С доской диспетчера для грузов дня и списком ещё не оплаченных счетов."},
+    "The Hauldesk screen: four numbers for the fleet, revenue by week as bars, and a list of the trucks that need a look.": {"ro": "Ecranul Hauldesk: patru cifre pentru flotă, venitul pe săptămâni în bare și o listă cu camioanele care cer atenție.", "ru": "Экран Hauldesk: четыре показателя автопарка, доход по неделям в виде столбцов и список грузовиков, на которые стоит взглянуть."},
+    "A trucking company keeps its loads in spreadsheets. The owner finds out that a truck ran empty for a week only when the month closes.": {"ro": "O firmă de transport își ține încărcăturile în tabele. Proprietarul află că un camion a mers gol o săptămână abia când se închide luna.", "ru": "Транспортная компания ведёт грузы в таблицах. О том, что грузовик неделю ездил пустым, владелец узнаёт только при закрытии месяца."},
+    "It adds up the loads by week and by truck: revenue, revenue per mile, empty miles and deliveries on time.": {"ro": "Adună încărcăturile pe săptămâni și pe camioane: venit, venit pe milă, mile fără marfă și livrări la timp.", "ru": "Оно суммирует грузы по неделям и по грузовикам: доход, доход на милю, пустые мили и доставки вовремя."},
+    "A short list names what needs a look: late deliveries, empty miles, an inspection or a driver's paper that is due.": {"ro": "O listă scurtă spune ce cere atenție: livrări întârziate, mile fără marfă, o inspecție sau un act al șoferului care expiră.", "ru": "Короткий список называет то, на что стоит взглянуть: опоздавшие доставки, пустые мили, техосмотр или документ водителя, у которого подходит срок."},
+    "A dispatch board holds the loads of the day. When you give a load to a truck, it shows the empty miles that choice costs and whether the driver still has the hours to drive it.": {"ro": "O tablă de dispecerat ține încărcăturile zilei. Când dai o încărcătură unui camion, arată câte mile fără marfă costă alegerea și dacă șoferul mai are ore de condus pentru ea.", "ru": "Доска диспетчера держит грузы дня. Когда вы отдаёте груз грузовику, она показывает, сколько пустых миль стоит этот выбор и хватит ли водителю часов за рулём."},
+    "After delivery, the invoice goes out when the signed paperwork comes in. One list shows what is unpaid and what is overdue.": {"ro": "După livrare, factura pleacă atunci când sosesc actele semnate. O singură listă arată ce e neplătit și ce a trecut de termen.", "ru": "После доставки счёт уходит, когда приходят подписанные документы. Один список показывает, что не оплачено и что просрочено."},
+
+    "A practice where patients book without calling": {"ro": "Un cabinet la care pacienții se programează fără telefon", "ru": "Практика, куда пациенты записываются без звонка"},
+    "Website, patient account and dashboard for a therapy practice": {"ro": "Site, cont de pacient și panou pentru un cabinet de terapie", "ru": "Сайт, личный кабинет пациента и панель для терапевтической практики"},
+    "One system seen from three sides: the public website, the patient's own account and the dashboard of the practice. What happens on one shows on the others.": {"ro": "Un singur sistem văzut din trei părți: site-ul public, contul pacientului și panoul cabinetului. Ce se întâmplă într-una se vede și în celelalte.", "ru": "Одна система с трёх сторон: публичный сайт, личный кабинет пациента и панель практики. То, что происходит на одной, видно на остальных."},
+    "Three Tidewell screens: the website of the practice, a patient's next session and the requests waiting at the practice.": {"ro": "Trei ecrane Tidewell: site-ul cabinetului, următoarea ședință a unui pacient și cererile care așteaptă la cabinet.", "ru": "Три экрана Tidewell: сайт практики, следующий сеанс пациента и заявки, которые ждут в практике."},
+    "A therapy practice lives on the phone. Every new patient, every moved session and every reminder goes through one person at the front desk.": {"ro": "Un cabinet de terapie trăiește la telefon. Fiecare pacient nou, fiecare ședință mutată și fiecare reamintire trec printr-un singur om de la recepție.", "ru": "Терапевтическая практика живёт на телефоне. Каждый новый пациент, каждый перенесённый сеанс и каждое напоминание идут через одного человека на ресепшене."},
+    "For the patient, the first call is often the hardest part.": {"ro": "Pentru pacient, primul telefon e adesea partea cea mai grea.", "ru": "Для пациента первый звонок часто самое трудное."},
+    "The website shows the free hours, so a first conversation is asked for without a phone call.": {"ro": "Site-ul arată orele libere, așa că prima discuție se cere fără telefon.", "ru": "Сайт показывает свободные часы, поэтому первую беседу можно попросить без звонка."},
+    "Each patient has a private account: the next session, a way to move it, a short check-in between sessions and their papers.": {"ro": "Fiecare pacient are un cont privat: următoarea ședință, o cale de a o muta, câteva rânduri despre cum se simte între ședințe și actele lui.", "ru": "У каждого пациента есть личный кабинет: следующий сеанс, возможность его перенести, короткая заметка о самочувствии между сеансами и его документы."},
+    "The practice sees every room and every call on one screen. Confirmations, reminders and invoices go out by themselves.": {"ro": "Cabinetul vede fiecare încăpere și fiecare apel pe un singur ecran. Confirmările, reamintirile și facturile pleacă singure.", "ru": "Практика видит каждый кабинет и каждый звонок на одном экране. Подтверждения, напоминания и счета уходят сами."},
+    "The front desk sees which papers are still open and reminds the patient with one press. When a session is moved, the freed hour is offered to those waiting for an earlier one.": {"ro": "Recepția vede ce acte mai sunt de completat și îi amintește pacientului cu o singură apăsare. Când o ședință e mutată, ora eliberată este oferită celor care așteaptă una mai devreme.", "ru": "Ресепшен видит, какие документы ещё не заполнены, и напоминает пациенту одним нажатием. Когда сеанс переносят, освободившийся час предлагается тем, кто ждёт более раннего времени."},
+    "The front desk sees names, hours and rooms. What a patient writes is read only by their own therapist.": {"ro": "Recepția vede nume, ore și încăperi. Ce scrie un pacient citește doar terapeutul lui.", "ru": "Ресепшен видит имена, часы и кабинеты. То, что пишет пациент, читает только его терапевт."},
+
+    "Many languages, no heavy scripts": {"ro": "Multe limbi, fără scripturi grele", "ru": "Много языков без тяжёлых скриптов"},
+    "WordPress plugin": {"ro": "Plugin WordPress", "ru": "Плагин WordPress"},
+    "Makes a WordPress site work in several languages. It translates on the server, from your own dictionary, and adds no scripts by default. Works with WooCommerce.": {"ro": "Face un site WordPress să meargă în mai multe limbi. Traduce pe server, din dicționarul tău, și nu adaugă niciun script dacă nu-i ceri. Merge cu WooCommerce.", "ru": "Делает сайт на WordPress многоязычным. Переводит на сервере, по вашему собственному словарю, и по умолчанию не добавляет скриптов. Работает с WooCommerce."},
+    "The CattSEO overview screen in the WordPress admin, with one tile per language.": {"ro": "Ecranul de ansamblu CattSEO din panoul WordPress, cu o casetă pentru fiecare limbă.", "ru": "Обзорный экран CattSEO в админке WordPress, по одной плитке на каждый язык."},
+    "Go to the CattSEO page": {"ro": "Mergi la pagina CattSEO", "ru": "Перейти на страницу CattSEO"},
+
+    "A Synology NAS in your pocket": {"ro": "Un NAS Synology în buzunar", "ru": "Synology NAS у вас в кармане"},
+    "Android and iPhone app": {"ro": "Aplicație de Android și iPhone", "ru": "Приложение для Android и iPhone"},
+    "A Synology NAS manager for the phone: files, Docker, packages, settings, alerts and a security check, in four languages. Free on Google Play; iPhone comes next.": {"ro": "Un manager de NAS Synology pentru telefon: fișiere, Docker, pachete, setări, alerte și o verificare de securitate, în patru limbi. Gratuit în Google Play; urmează varianta de iPhone.", "ru": "Менеджер Synology NAS для телефона: файлы, Docker, пакеты, настройки, оповещения и проверка безопасности, на четырёх языках. Бесплатно в Google Play; версия для iPhone будет следующей."},
+    "The Cattdeck home screen on a phone: the health of the NAS, processor, memory and a security check.": {"ro": "Ecranul principal Cattdeck pe telefon: starea NAS-ului, procesorul, memoria și o verificare de securitate.", "ru": "Главный экран Cattdeck на телефоне: состояние NAS, процессор, память и проверка безопасности."},
+    "The Cattdeck Docker screen on a phone: a list of containers with their load.": {"ro": "Ecranul Docker din Cattdeck pe telefon: o listă de containere cu încărcarea lor.", "ru": "Экран Docker в Cattdeck на телефоне: список контейнеров с их нагрузкой."},
+    "Go to the Cattdeck page": {"ro": "Mergi la pagina Cattdeck", "ru": "Перейти на страницу Cattdeck"},
+
+    "Docker services in the Synology main menu": {"ro": "Serviciile Docker în meniul principal Synology", "ru": "Сервисы Docker в главном меню Synology"},
+    "Puts your Docker services and links as tiles in the Synology DSM menu.": {"ro": "Pune serviciile tale Docker și linkurile ca pictograme în meniul Synology DSM.", "ru": "Размещает ваши сервисы Docker и ссылки плитками в меню Synology DSM."},
+    "The Cattport editor: a dialog to edit one tile, with its name, local address, domain address, who sees it and a switch to hide it from the DSM menu.": {"ro": "Editorul Cattport: o fereastră pentru editarea unei pictograme, cu numele, adresa locală, adresa de domeniu, cine o vede și un comutator care o ascunde din meniul DSM.", "ru": "Редактор Cattport: окно редактирования одной плитки с названием, локальным адресом, адресом домена, тем, кто её видит, и переключателем, который скрывает её из меню DSM."},
+
+    "A docker-compose file for every container": {"ro": "Un fișier docker-compose pentru fiecare container", "ru": "Файл docker-compose для каждого контейнера"},
+    "Writes a docker-compose.yml for every container on a Synology NAS, even the ones made by hand. It only reads, never changes.": {"ro": "Scrie un docker-compose.yml pentru fiecare container de pe un NAS Synology, chiar și pentru cele făcute de mână. Doar citește, nu schimbă nimic.", "ru": "Пишет docker-compose.yml для каждого контейнера на Synology NAS, даже для созданных вручную. Только читает, ничего не меняет."},
+    "The Perestroika container list on a Synology NAS: a search field, filters, and one row per container with its image and labels such as running, stopped and has secrets.": {"ro": "Lista de containere Perestroika pe un NAS Synology: un câmp de căutare, filtre și câte un rând pentru fiecare container, cu imaginea lui și etichete ca pornit, oprit și are secrete.", "ru": "Список контейнеров Perestroika на Synology NAS: поле поиска, фильтры и по строке на каждый контейнер с его образом и метками вроде «работает», «остановлен» и «есть секреты»."},
+
+    "Even teams for a weekly football match": {"ro": "Echipe egale pentru meciul de fotbal din fiecare săptămână", "ru": "Равные команды для еженедельного футбола"},
+    "Football team bot": {"ro": "Botul echipei de fotbal", "ru": "Бот футбольной команды"},
+    "Telegram bot and web panel": {"ro": "Bot de Telegram și panou web", "ru": "Telegram-бот и веб-панель"},
+    "A Telegram bot for a weekly football game. It keeps the list of players, makes even teams and runs anonymous votes.": {"ro": "Un bot de Telegram pentru meciul de fotbal din fiecare săptămână. Ține lista de jucători, face echipe egale și organizează voturi anonime.", "ru": "Telegram-бот для еженедельной игры в футбол. Ведёт список игроков, собирает равные команды и проводит анонимные голосования."},
+    "The football bot, in Romanian. In front, a chat where the bot asks a player to rate a teammate from 1 to 5 and helps the organiser tick who paid in cash. Behind it, the organisers' panel with the next game and three even teams.": {"ro": "Botul de fotbal, în română. În față, un chat în care botul îi cere unui jucător să dea unui coleg o notă de la 1 la 5 și îl ajută pe organizator să bifeze cine a plătit în numerar. În spate, panoul organizatorilor, cu următorul meci și trei echipe egale.", "ru": "Футбольный бот на румынском. Впереди чат, где бот просит игрока оценить товарища по команде от 1 до 5 и помогает организатору отметить, кто заплатил наличными. Позади панель организаторов со следующей игрой и тремя равными командами."},
+    "A weekly match where someone always counted the players by hand, and the teams were argued over.": {"ro": "Un meci săptămânal la care cineva număra mereu jucătorii de mână, iar echipele se făceau cu ceartă.", "ru": "Еженедельный матч, где кто-то всегда считал игроков вручную, а из-за составов спорили."},
+    "A Telegram bot that works with buttons only. It keeps the list of players, makes even teams and runs anonymous votes.": {"ro": "Un bot de Telegram care merge doar cu butoane. Ține lista de jucători, face echipe egale și organizează voturi anonime.", "ru": "Telegram-бот, который работает только на кнопках. Ведёт список игроков, собирает равные команды и проводит анонимные голосования."},
+    "The organisers have a web panel. Everything runs in one small container on my NAS.": {"ro": "Organizatorii au un panou web. Totul rulează într-un singur container mic, pe NAS-ul meu.", "ru": "У организаторов есть веб-панель. Всё работает в одном небольшом контейнере на моём NAS."},
+    "It runs on my NAS, and the players' data never leaves it.": {"ro": "Rulează pe NAS-ul meu, iar datele jucătorilor nu pleacă de acolo.", "ru": "Он работает на моём NAS, и данные игроков никуда оттуда не уходят."},
+
+    "Knowing the NAS is in trouble before it breaks": {"ro": "Să știi că NAS-ul are probleme înainte să se strice", "ru": "Знать, что с NAS что-то не так, раньше, чем он сломается"},
+    "NAS watcher": {"ro": "Paznicul de NAS", "ru": "Сторож NAS"},
+    "A Telegram bot for my home NAS: a status panel, alerts and a few safe controls.": {"ro": "Un bot de Telegram pentru NAS-ul meu de acasă: un panou de stare, alerte și câteva comenzi sigure.", "ru": "Telegram-бот для моего домашнего NAS: панель состояния, оповещения и несколько безопасных команд."},
+    "Messages from the NAS bot, in Romanian: a power cut alert, the power coming back, a summary of the day before, and the status panel with its buttons.": {"ro": "Mesaje de la botul de NAS, în română: o alertă de pană de curent, revenirea curentului, un rezumat al zilei de ieri și panoul de stare cu butoanele lui.", "ru": "Сообщения от бота NAS на румынском: оповещение об отключении электричества, возвращение питания, сводка за вчерашний день и панель состояния с кнопками."},
+    "I only found out something was wrong with my NAS after it broke.": {"ro": "Aflam că ceva nu e în regulă cu NAS-ul meu abia după ce se strica.", "ru": "О том, что с моим NAS что-то не так, я узнавал только после поломки."},
+    "A bot that watches the disks, the RAID, the UPS battery, the temperature, the containers, my websites and their certificates. It writes to me only when something changes.": {"ro": "Un bot care urmărește discurile, RAID-ul, bateria UPS-ului, temperatura, containerele, site-urile mele și certificatele lor. Îmi scrie doar când se schimbă ceva.", "ru": "Бот, который следит за дисками, RAID, батареей ИБП, температурой, контейнерами, моими сайтами и их сертификатами. Пишет мне, только когда что-то меняется."},
+    "It also has a small dashboard and a few safe controls.": {"ro": "Are și un panou mic și câteva comenzi sigure.", "ru": "У него есть небольшая панель и несколько безопасных команд."},
+    "It runs on my NAS every day.": {"ro": "Rulează pe NAS-ul meu în fiecare zi.", "ru": "Он работает на моём NAS каждый день."},
+
+    "A Romanian dictionary that shows where the stress falls": {"ro": "Un dicționar românesc care arată unde cade accentul", "ru": "Румынский словарь, который показывает, куда падает ударение"},
+    "Smart dictionary": {"ro": "Dicționar inteligent", "ru": "Умный словарь"},
+    "A Romanian dictionary with meanings, stress marks and pronunciation.": {"ro": "Un dicționar românesc cu sensuri, accente și pronunție.", "ru": "Румынский словарь со значениями, ударениями и произношением."},
+    "A dictionary screen, in Romanian: one spelling, two words. Each is split into syllables, with the stressed one set heavier and raised, and its own meaning next to it.": {"ro": "Un ecran de dicționar, în română: aceeași scriere, două cuvinte. Fiecare e despărțit în silabe, cu silaba accentuată scrisă mai gros și ridicată, și cu sensul lui alături.", "ru": "Экран словаря на румынском: одно написание, два слова. Каждое разбито на слоги, ударный слог набран жирнее и приподнят, рядом его значение."},
+    "In Romanian, two words can be written the same and mean different things. Only the stress tells them apart, and a plain word list does not show it.": {"ro": "În română, două cuvinte se pot scrie la fel și pot însemna lucruri diferite. Doar accentul le deosebește, iar o listă simplă de cuvinte nu îl arată.", "ru": "В румынском два слова могут писаться одинаково и значить разное. Их различает только ударение, а простой список слов его не показывает."},
+    "A dictionary that marks the stressed letter in every word. Each meaning gets its own card, with a definition, an English translation and an example.": {"ro": "Un dicționar care marchează litera accentuată din fiecare cuvânt. Fiecare sens are cardul lui, cu o definiție, o traducere în engleză și un exemplu.", "ru": "Словарь, который отмечает ударную букву в каждом слове. У каждого значения своя карточка с определением, переводом на английский и примером."},
+    "You can search by how a word starts, what it contains or how it ends. You can listen to a word and record your own pronunciation.": {"ro": "Poți căuta după cum începe un cuvânt, ce conține sau cum se termină. Poți asculta un cuvânt și îți poți înregistra pronunția.", "ru": "Искать можно по началу слова, по тому, что в нём есть, или по окончанию. Слово можно послушать и записать своё произношение."},
+    "With an account you can add your own translations and stress marks.": {"ro": "Cu un cont poți adăuga traducerile și accentele tale.", "ru": "С аккаунтом можно добавлять свои переводы и ударения."},
+
+    "Live TV channels on an LG smart TV": {"ro": "Canale TV în direct pe un televizor LG", "ru": "Телеканалы в прямом эфире на телевизоре LG"},
+    "Live TV channels on an LG smart TV.": {"ro": "Canale TV în direct pe un televizor LG.", "ru": "Телеканалы в прямом эфире на телевизоре LG."},
+    "A TV screen with a list of favourite channels on the left, the programme now playing, and the guide for the evening along the bottom.": {"ro": "Un ecran de televizor cu o listă de canale preferate în stânga, emisiunea de acum și programul serii de-a lungul marginii de jos.", "ru": "Экран телевизора со списком любимых каналов слева, текущей передачей и программой на вечер вдоль нижнего края."},
+
+    "Medical images read by a neural network": {"ro": "Imagini medicale citite de o rețea neuronală", "ru": "Медицинские снимки, которые читает нейронная сеть"},
+    "Web app with machine learning": {"ro": "Aplicație web cu învățare automată", "ru": "Веб-приложение с машинным обучением"},
+    "A web app that hospitals and clinics open in the browser. It reads medical images with a convolutional neural network, and an assistant talks through the results.": {"ro": "O aplicație web pe care spitalele și clinicile o deschid în browser. Citește imagini medicale cu o rețea neuronală convoluțională, iar un asistent explică rezultatele.", "ru": "Веб-приложение, которое больницы и клиники открывают в браузере. Оно читает медицинские снимки свёрточной нейронной сетью, а ассистент объясняет результаты."},
+    "A chest image with a heat map over the area the network looked at most. Beside it, the scores for three results and a chat that explains them.": {"ro": "O imagine de torace cu o hartă de căldură peste zona la care rețeaua s-a uitat cel mai mult. Alături, scorurile pentru trei rezultate și un chat care le explică.", "ru": "Снимок грудной клетки с тепловой картой над областью, на которую сеть смотрела больше всего. Рядом оценки трёх результатов и чат, который их объясняет."}
+  },
   "entries": [
     {
-      "id": "cattdeck",
-      "title": "Cattdeck",
-      "year": 2026,
-      "kind": "Android and iPhone app · Morcatt Labs",
-      "icon": "/img/cattdeck.png",
-      "featured": true,
-      "summary": "A Synology NAS manager for the phone: files, Docker, packages, settings, alerts and a security check, in four languages. In a closed test on Android.",
-      "links": [{ "label": "About Cattdeck", "href": "https://labs.morcatt.com/cattdeck/" }]
+      "id": "clinic",
+      "group": "site", "client": true,
+      "title": "A website and a phone line that answers by itself",
+      "who": "ProKinetic",
+      "kind": "Website and phone line",
+      "featured": 1,
+      "summary": "The website of ProKinetic, a physiotherapy clinic: a page for each kind of pain, in Romanian and Russian, with one tap to call or write. And an automated phone system for its calls.",
+      "pic": {"type": "image", "anchor": "center", "src": "/img/prokinetic-1200.webp", "width": 1200, "height": 900, "alt": "The home page of the ProKinetic website: the headline, a button to call and buttons for WhatsApp and Viber, next to a photo of a therapist at work.", "wide": {"base": "/img/prokinetic", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/prokinetic-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "story": [
+        {"title": "What they needed", "text": ["ProKinetic, a physiotherapy clinic, needed a website, and a phone line that could answer on its own."]},
+        {"title": "What I built", "text": ["A WordPress site in Romanian and Russian.", "The home page starts from the patient's question, \"What hurts?\". Each kind of pain has a card with a drawing of where it hurts, and a page of its own.", "Pages for the prices, the team and the ways of treatment, with short clips from the clinic's Instagram and its reviews from Google.", "On every page, one tap to call. To book, a patient calls or writes on WhatsApp or Viber.", "An automated phone system that takes the clinic's calls."]}
+      ],
+      "delivered": ["Website", "Romanian and Russian", "Automated phone line"], "site": {"name": "prokinetic.md", "href": "https://prokinetic.md/"},
+      "thumb": {"base": "/img/prokinetic-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160}
     },
+
     {
-      "id": "cattseo",
-      "title": "CattSEO",
-      "year": 2026,
-      "kind": "WordPress plugin · Morcatt Labs",
-      "icon": "/img/cattseo.png",
-      "featured": true,
-      "summary": "Makes a WordPress site multilingual by translating it on the server from your own dictionary, with hreflang, translated SEO and WooCommerce.",
-      "links": [{ "label": "Features and pricing", "href": "https://morcatt.com/cattseo/" }]
+      "id": "german-site",
+      "group": "site", "client": true,
+      "title": "A company website, all in German",
+      "who": "A company in Germany",
+      "kind": "Website",
+      "featured": 5,
+      "summary": "A WordPress site for a company in Germany, with every page in German.",
+      "pic": {"type": "image", "anchor": "center", "src": "/img/german-site-1200.webp", "width": 1200, "height": 900, "alt": "A company home page in German with a large headline and two buttons. Beside it, an editing panel with a switch for an English version and a list of checks. The name of the company is blurred.", "wide": {"base": "/img/german-site", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/german-site-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "story": [
+        {"title": "What they needed", "text": ["A company in Germany needed a website in German."]},
+        {"title": "What I built", "text": ["A WordPress site with every page in German, from the first to the last."]}
+      ],
+      "delivered": ["Website", "In German"],
+      "thumb": {"base": "/img/german-site-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160}
     },
+
     {
-      "id": "cattport",
-      "title": "Cattport",
-      "year": 2026,
-      "kind": "DSM package · Morcatt Labs",
-      "icon": "/img/cattport.png",
-      "repo": "morcatt-labs/cattport",
-      "summary": "Puts your Docker services and links as tiles in the Synology DSM menu. In Package Center through our own package source.",
-      "links": [{ "label": "Source on GitHub", "href": "https://github.com/morcatt-labs/cattport" }]
+      "id": "site-and-cards",
+      "group": "site", "client": true,
+      "title": "A website and the business cards to match",
+      "who": "A construction company in Poland",
+      "kind": "Website and print",
+      "featured": 3,
+      "summary": "A website for a construction company, with business cards designed alongside it.",
+      "pic": {"type": "image", "anchor": "center", "src": "/img/site-and-cards-1200.webp", "width": 1200, "height": 900, "alt": "A construction company website in Polish: a photo of new apartment blocks with a crane, the services and the projects. Beside it, two business cards in dark grey and orange. The name of the company is blurred.", "wide": {"base": "/img/site-and-cards", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/site-and-cards-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "story": [
+        {"title": "What they needed", "text": ["A construction company in Poland needed a website that shows what it builds, and business cards that look like they belong to it."]},
+        {"title": "What I built", "text": ["The website, in Polish: the services (design, construction and renovation), the finished projects and a way to ask for a quote.", "The business cards, designed alongside it."]}
+      ],
+      "delivered": ["Website", "Business cards"],
+      "thumb": {"base": "/img/site-and-cards-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160}
     },
+
     {
-      "id": "perestroika",
-      "title": "Perestroika",
+      "id": "renovation",
+      "group": "site", "client": true,
+      "title": "Quote requests, and a site they can update themselves",
+      "who": "A renovation company",
+      "kind": "Website",
       "year": 2026,
-      "kind": "DSM package · Morcatt Labs",
-      "icon": "/img/perestroika.png",
-      "icon_shape": "stamp",
-      "repo": "morcatt-labs/perestroika",
-      "summary": "Writes a docker-compose.yml for every container on a Synology NAS, even the ones made by hand. It only reads, never changes.",
-      "links": [{ "label": "Source on GitHub", "href": "https://github.com/morcatt-labs/perestroika" }]
+      "status": "Not launched yet",
+      "summary": "Service pages, a project gallery, a form that saves every quote request, and an editor the owners use on their own. Not launched yet.",
+      "pic": {"type": "image", "anchor": "center", "src": "/img/renovation-1200.webp", "width": 1200, "height": 900, "alt": "A project editor with photos, a title, the works done and a Publish button. Beside it, a list of quote requests, the newest with buttons to reply or call back.", "wide": {"base": "/img/renovation", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/renovation-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "story": [
+        {"title": "What they needed", "text": ["A renovation company needed quote requests coming in from its site, and a site it could update without calling a developer."]},
+        {"title": "What I built", "text": ["A site with a form that saves each quote request and sends it by email.", "A simple editor for photos and projects, and a small admin page."]},
+        {"title": "How it turned out", "text": ["Built in five days. On a phone it scores 100 out of 100 in Lighthouse, the page quality test from Google. The site is not launched yet."]}
+      ],
+      "delivered": ["Website", "Quote request form", "Photo and project editor"],
+      "thumb": {"base": "/img/renovation-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160}
     },
-    {
-      "id": "football-bot",
-      "title": "Football team bot",
-      "year": 2026,
-      "kind": "Telegram bot and web panel",
-      "featured": true,
-      "summary": "Keeps track of a weekly football game, splits the players into balanced teams and runs anonymous votes. One small container on my NAS."
-    },
-    {
-      "id": "nas-bot",
-      "title": "NAS watcher",
-      "year": 2026,
-      "kind": "Telegram bot",
-      "summary": "A Telegram bot for my home NAS: a status panel, alerts and a few safe controls."
-    },
-    {
-      "id": "academic-portfolio",
-      "title": "Portfolio for a researcher",
-      "year": 2026,
-      "kind": "Client website",
-      "summary": "A public academic portfolio with research and publications, a private office to edit it, and QR code tools."
-    },
-    {
-      "id": "renovation-site",
-      "title": "Website for a renovation company",
-      "year": 2026,
-      "kind": "Client website",
-      "summary": "Service pages, a project gallery, a contact form with a small CRM and a content editor. Not launched yet."
-    },
+
     {
       "id": "smart-home",
-      "title": "Smart home for a family house",
+      "group": "home", "client": true,
+      "title": "A whole house run from one place",
+      "who": "A family house",
+      "kind": "Smart home",
       "year": 2026,
-      "kind": "Home Assistant",
-      "summary": "Lights, cameras and voice commands set up room by room, with rules that stay on the home network."
+      "summary": "Lights, TVs, plugs, cameras and voice commands from different brands, set up room by room in one system.",
+      "pic": {"type": "image", "anchor": "center", "src": "/img/smart-home-1200.webp", "width": 1200, "height": 900, "alt": "A house plan with the lit rooms in amber, a voice command and its answer, a camera view of the gate, a list of plugs and the power used today.", "wide": {"base": "/img/smart-home", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/smart-home-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "story": [
+        {"title": "The problem", "text": ["A family house full of lamps, TVs, plugs and gadgets from different brands, each with its own app."]},
+        {"title": "What I built", "text": ["One Home Assistant setup for the whole house, room by room.", "Lights switch to warm and dim in the evening on their own. The TV, the sound and the plugs turn off together. The cameras arm when nobody is home. Voice control goes through the same system."]},
+        {"title": "How it turned out", "text": ["The family runs the house from one place."]}
+      ],
+      "delivered": ["Lights and plugs", "Cameras", "Voice control"],
+      "thumb": {"base": "/img/smart-home-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160}
     },
+
     {
-      "id": "lg-tv",
-      "title": "TV channels on an LG TV",
-      "year": 2026,
-      "kind": "Smart TV",
-      "summary": "Romanian and Moldovan TV channels on an LG smart TV."
+      "id": "booking",
+      "thumb": {"base": "/img/freehour-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160},
+      "group": "bot",
+      "title": "Bookings that fill the week on their own",
+      "kind": "Booking bot for a salon or a clinic",
+      "app": {"name": "Freehour", "href": "/freehour/"},
+      "summary": "Clients book in a Telegram chat, without a call. The bot reminds them the day before and asks them to confirm. The owner sees the whole week on one screen.",
+      "pic": {"type": "image", "anchor": "center", "src": "/img/freehour-1200.webp", "width": 1200, "height": 900, "alt": "The Freehour screen, in Romanian: a chat where a client books a haircut and confirms a reminder, next to the owner's week with every booking and its state.", "wide": {"base": "/img/freehour", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/freehour-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "story": [
+        {"title": "The problem", "text": ["A salon or a clinic takes bookings by phone and by message, and the week lives in a paper notebook.", "Clients forget, and the hour stays empty."]},
+        {"title": "What the app does", "text": ["Clients book in a Telegram chat, by tapping buttons.", "The bot reminds them the day before and two hours before, and asks them to confirm.", "When someone cancels, the freed time is offered to the waiting list.", "After two missed visits the bot asks for a prepayment. Clients not seen for eight weeks get an invitation with the free times.", "The owner sees the week, who confirmed and what the bot did, and switches each automatic message on or off.", "It works in Romanian and in English. One button at the top changes the language of the whole screen."]}
+      ]
     },
+
+    {
+      "id": "quotes",
+      "thumb": {"base": "/img/devizo-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160},
+      "group": "web",
+      "title": "A renovation quote sent the day of the visit",
+      "kind": "Quote builder for a trades business",
+      "app": {"name": "Devizo", "href": "/devizo/"},
+      "summary": "Type the sizes of each room, tick the work, send. The client accepts on a clean page, and the list of materials and the crew's calendar follow.",
+      "pic": {"type": "image", "anchor": "center", "src": "/img/devizo-1200.webp", "width": 1200, "height": 900, "alt": "The Devizo screen: a quote open with the sizes of a room and the work ticked, next to the page the client gets with every price and the total.", "wide": {"base": "/img/devizo", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/devizo-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "story": [
+        {"title": "The problem", "text": ["A trades business loses the job when the quote arrives two days after the visit.", "The sizes sit on a piece of paper, the prices in someone's head, and nobody knows which client still has to answer."]},
+        {"title": "What the app does", "text": ["Every request sits in one list with its step: site visit, draft, sent, accepted, in work.", "Type the sizes of each room and tick the work. The areas, the labour, the materials and the working days are worked out for you.", "The client opens a clean page and accepts or asks for a change. A change becomes a new version of the quote.", "An accepted quote gives the payment in three parts, the list of materials to buy and a place in the crew's calendar."]}
+      ]
+    },
+
+    {
+      "id": "orders",
+      "thumb": {"base": "/img/packroom-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160},
+      "group": "web",
+      "title": "Every order, from the click to the courier",
+      "kind": "Back office for a small online shop",
+      "app": {"name": "Packroom", "href": "/packroom/"},
+      "featured": 4,
+      "summary": "Each order goes through the same steps: checked, picked from the shelves, packed, labelled, handed to the courier. The stock and the courier's list follow by themselves.",
+      "pic": {"type": "image", "anchor": "center", "src": "/img/packroom-1200.webp", "width": 1200, "height": 900, "alt": "The Packroom screen, in Romanian: the numbers of the day, the six steps of an order with their counts, the orders waiting to be picked and one order open with its picking list.", "wide": {"base": "/img/packroom", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/packroom-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "story": [
+        {"title": "The problem", "text": ["A small online shop keeps its orders in one place, its stock in another and the courier's papers in a third.", "An order waits for a payment nobody checked, an item is promised twice, and a parcel misses the courier."]},
+        {"title": "What the app does", "text": ["It holds an order until it can go: a bank transfer that has not arrived, a first order with cash on delivery, an item that ran out.", "It gives a picking list in the order of the shelves, proposes the box, works out the weight and prints the courier's label.", "It keeps the courier's list for the day, with the cash to collect at each door, and follows the parcel until it is delivered or comes back.", "The stock follows by itself: held when an order is approved, gone when the parcel leaves, back on the shelf when a parcel returns.", "It works in Romanian and in English. One button at the top changes the language of the whole screen."]}
+      ]
+    },
+
+    {
+      "id": "fleet",
+      "thumb": {"base": "/img/hauldesk-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160},
+      "group": "web",
+      "title": "Which trucks earn and which run empty",
+      "kind": "Fleet dashboard for a trucking company",
+      "app": {"name": "Hauldesk", "href": "/hauldesk/"},
+      "summary": "Revenue per mile, empty miles and late deliveries, for the whole fleet and for every truck. With a dispatch board for the loads of the day and a list of the invoices still unpaid.",
+      "pic": {"type": "image", "fade": true, "src": "/img/hauldesk-1200.webp", "width": 1200, "height": 900, "alt": "The Hauldesk screen: four numbers for the fleet, revenue by week as bars, and a list of the trucks that need a look.", "wide": {"base": "/img/hauldesk", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/hauldesk-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "story": [
+        {"title": "The problem", "text": ["A trucking company keeps its loads in spreadsheets. The owner finds out that a truck ran empty for a week only when the month closes."]},
+        {"title": "What the app does", "text": ["It adds up the loads by week and by truck: revenue, revenue per mile, empty miles and deliveries on time.", "A short list names what needs a look: late deliveries, empty miles, an inspection or a driver's paper that is due.", "A dispatch board holds the loads of the day. When you give a load to a truck, it shows the empty miles that choice costs and whether the driver still has the hours to drive it.", "After delivery, the invoice goes out when the signed paperwork comes in. One list shows what is unpaid and what is overdue."]}
+      ]
+    },
+
+    {
+      "id": "therapy",
+      "thumb": {"base": "/img/tidewell-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160},
+      "group": "web",
+      "title": "A practice where patients book without calling",
+      "kind": "Website, patient account and dashboard for a therapy practice",
+      "app": {"name": "Tidewell", "href": "/tidewell/"},
+      "summary": "One system seen from three sides: the public website, the patient's own account and the dashboard of the practice. What happens on one shows on the others.",
+      "pic": {"type": "image", "anchor": "center", "src": "/img/tidewell-1200.webp", "width": 1200, "height": 900, "alt": "Three Tidewell screens: the website of the practice, a patient's next session and the requests waiting at the practice.", "wide": {"base": "/img/tidewell", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/tidewell-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "story": [
+        {"title": "The problem", "text": ["A therapy practice lives on the phone. Every new patient, every moved session and every reminder goes through one person at the front desk.", "For the patient, the first call is often the hardest part."]},
+        {"title": "What the app does", "text": ["The website shows the free hours, so a first conversation is asked for without a phone call.", "Each patient has a private account: the next session, a way to move it, a short check-in between sessions and their papers.", "The practice sees every room and every call on one screen. Confirmations, reminders and invoices go out by themselves.", "The front desk sees which papers are still open and reminds the patient with one press. When a session is moved, the freed hour is offered to those waiting for an earlier one."]},
+        {"title": "Who sees what", "text": ["The front desk sees names, hours and rooms. What a patient writes is read only by their own therapist."]}
+      ]
+    },
+
+    {
+      "id": "cattseo",
+      "thumb": {"base": "/img/cattseo-thumb", "widths": [240], "formats": ["webp"], "width": 240, "height": 160},
+      "group": "site",
+      "title": "Many languages, no heavy scripts",
+      "who": "CattSEO",
+      "kind": "WordPress plugin",
+      "year": 2026,
+      "summary": "Makes a WordPress site work in several languages. It translates on the server, from your own dictionary, and adds no scripts by default. Works with WooCommerce.",
+      "pic": {"type": "image", "fade": true, "src": "/cattseo/img/overview.webp", "width": 1200, "height": 800, "alt": "The CattSEO overview screen in the WordPress admin, with one tile per language.", "detail": {"base": "/img/cattseo-detail", "widths": [800], "formats": ["webp"], "width": 800, "height": 533}},
+      "href": "/cattseo/",
+      "go": "Go to the CattSEO page"
+    },
+
+    {
+      "id": "cattdeck",
+      "thumb": {"base": "/img/cattdeck-thumb", "widths": [240], "formats": ["webp"], "width": 240, "height": 160},
+      "group": "phone",
+      "title": "A Synology NAS in your pocket",
+      "who": "Cattdeck",
+      "kind": "Android and iPhone app",
+      "year": 2026,
+      "featured": 2,
+      "summary": "A Synology NAS manager for the phone: files, Docker, packages, settings, alerts and a security check, in four languages. Free on Google Play; iPhone comes next.",
+      "pic": {"type": "phones", "shots": [{"base": "/img/cattdeck-home", "widths": [260, 500], "formats": ["webp"], "width": 500, "height": 1021, "alt": "The Cattdeck home screen on a phone: the health of the NAS, processor, memory and a security check."}, {"base": "/img/cattdeck-docker", "widths": [260, 500], "formats": ["webp"], "width": 500, "height": 1021, "alt": "The Cattdeck Docker screen on a phone: a list of containers with their load."}]},
+      "href": "https://labs.morcatt.com/cattdeck/",
+      "stores": [{"name": "Google Play", "href": "https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck"}],
+      "go": "Go to the Cattdeck page"
+    },
+
+    {
+      "id": "cattport",
+      "thumb": {"base": "/img/cattport-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160},
+      "group": "home",
+      "title": "Docker services in the Synology main menu",
+      "who": "Cattport",
+      "kind": "DSM package",
+      "year": 2026,
+      "summary": "Puts your Docker services and links as tiles in the Synology DSM menu.",
+      "href": "https://labs.morcatt.com/",
+      "pic": {"type": "image", "anchor": "center", "src": "/img/cattport-1200.webp", "width": 1200, "height": 900, "alt": "The Cattport editor: a dialog to edit one tile, with its name, local address, domain address, who sees it and a switch to hide it from the DSM menu.", "wide": {"base": "/img/cattport", "widths": [640, 1200, 1600], "formats": ["avif", "webp"]}, "detail": {"base": "/img/cattport-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}}
+    },
+
+    {
+      "id": "perestroika",
+      "thumb": {"base": "/img/perestroika-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160},
+      "group": "home",
+      "title": "A docker-compose file for every container",
+      "who": "Perestroika",
+      "kind": "DSM package",
+      "year": 2026,
+      "summary": "Writes a docker-compose.yml for every container on a Synology NAS, even the ones made by hand. It only reads, never changes.",
+      "href": "https://labs.morcatt.com/",
+      "pic": {"type": "image", "fade": true, "src": "/img/perestroika-1200.webp", "width": 1200, "height": 900, "alt": "The Perestroika container list on a Synology NAS: a search field, filters, and one row per container with its image and labels such as running, stopped and has secrets.", "wide": {"base": "/img/perestroika", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/perestroika-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}}
+    },
+
+    {
+      "id": "football",
+      "thumb": {"base": "/img/football-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160},
+      "group": "bot",
+      "title": "Even teams for a weekly football match",
+      "who": "Football team bot",
+      "kind": "Telegram bot and web panel",
+      "year": 2026,
+      "summary": "A Telegram bot for a weekly football game. It keeps the list of players, makes even teams and runs anonymous votes.",
+      "pic": {"type": "image", "fade": true, "src": "/img/football-1200.webp", "width": 1200, "height": 900, "alt": "The football bot, in Romanian. In front, a chat where the bot asks a player to rate a teammate from 1 to 5 and helps the organiser tick who paid in cash. Behind it, the organisers' panel with the next game and three even teams.", "wide": {"base": "/img/football", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/football-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "story": [
+        {"title": "The problem", "text": ["A weekly match where someone always counted the players by hand, and the teams were argued over."]},
+        {"title": "What I built", "text": ["A Telegram bot that works with buttons only. It keeps the list of players, makes even teams and runs anonymous votes.", "The organisers have a web panel. Everything runs in one small container on my NAS."]},
+        {"title": "How it turned out", "text": ["It runs on my NAS, and the players' data never leaves it."]}
+      ]
+    },
+
+    {
+      "id": "nas-bot",
+      "thumb": {"base": "/img/nasbot-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160},
+      "pic": {"type": "image", "src": "/img/nasbot-1200.webp", "width": 1200, "height": 900, "alt": "Messages from the NAS bot, in Romanian: a power cut alert, the power coming back, a summary of the day before, and the status panel with its buttons.", "wide": {"base": "/img/nasbot", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/nasbot-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "group": "bot",
+      "title": "Knowing the NAS is in trouble before it breaks",
+      "who": "NAS watcher",
+      "kind": "Telegram bot",
+      "year": 2026,
+      "summary": "A Telegram bot for my home NAS: a status panel, alerts and a few safe controls.",
+      "story": [
+        {"title": "The problem", "text": ["I only found out something was wrong with my NAS after it broke."]},
+        {"title": "What I built", "text": ["A bot that watches the disks, the RAID, the UPS battery, the temperature, the containers, my websites and their certificates. It writes to me only when something changes.", "It also has a small dashboard and a few safe controls."]},
+        {"title": "How it turned out", "text": ["It runs on my NAS every day."]}
+      ]
+    },
+
+    {
+      "id": "dictionary",
+      "thumb": {"base": "/img/dictionary-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160},
+      "group": "web",
+      "title": "A Romanian dictionary that shows where the stress falls",
+      "who": "Smart dictionary",
+      "kind": "Web app",
+      "year": 2025,
+      "summary": "A Romanian dictionary with meanings, stress marks and pronunciation.",
+      "pic": {"type": "image", "src": "/img/dictionary-1200.webp", "width": 1200, "height": 900, "alt": "A dictionary screen, in Romanian: one spelling, two words. Each is split into syllables, with the stressed one set heavier and raised, and its own meaning next to it.", "wide": {"base": "/img/dictionary", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/dictionary-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "story": [
+        {"title": "The problem", "text": ["In Romanian, two words can be written the same and mean different things. Only the stress tells them apart, and a plain word list does not show it."]},
+        {"title": "What I built", "text": ["A dictionary that marks the stressed letter in every word. Each meaning gets its own card, with a definition, an English translation and an example.", "You can search by how a word starts, what it contains or how it ends. You can listen to a word and record your own pronunciation.", "With an account you can add your own translations and stress marks."]}
+      ]
+    },
+
+    {
+      "id": "tv",
+      "group": "phone",
+      "title": "Live TV channels on an LG smart TV",
+      "kind": "Smart TV",
+      "year": 2026,
+      "summary": "Live TV channels on an LG smart TV.",
+      "pic": {"type": "image", "anchor": "center", "src": "/img/tv-1200.webp", "width": 1200, "height": 900, "alt": "A TV screen with a list of favourite channels on the left, the programme now playing, and the guide for the evening along the bottom.", "wide": {"base": "/img/tv", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/tv-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "thumb": {"base": "/img/tv-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160}
+    },
+
     {
       "id": "medscopex",
-      "title": "MedScopeX",
+      "group": "web",
+      "title": "Medical images read by a neural network",
+      "who": "MedScopeX",
+      "kind": "Web app with machine learning",
       "year": 2025,
-      "kind": "Machine learning · Flask",
-      "featured": true,
-      "summary": "Medical image analysis with a convolutional neural network, and an AI assistant to talk through the results."
-    },
-    {
-      "id": "smart-dictionary",
-      "title": "Smart dictionary",
-      "year": 2025,
-      "kind": "Web app · Flask",
-      "summary": "A Romanian dictionary with meanings, stress marks and pronunciation."
+      "summary": "A web app that hospitals and clinics open in the browser. It reads medical images with a convolutional neural network, and an assistant talks through the results.",
+      "pic": {"type": "image", "anchor": "center", "src": "/img/medscopex-1200.webp", "width": 1200, "height": 900, "alt": "A chest image with a heat map over the area the network looked at most. Beside it, the scores for three results and a chat that explains them.", "wide": {"base": "/img/medscopex", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/medscopex-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
+      "thumb": {"base": "/img/medscopex-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160}
     }
   ]
 }

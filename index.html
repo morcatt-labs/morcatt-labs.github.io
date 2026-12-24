@@ -3,127 +3,384 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morcatt: Cătălin's software and companies</title>
-<meta name="description" content="Morcatt is the home of Cătălin's work: Morcatt Labs, the apps and sites he has built, and how to reach him. Based in Moldova.">
+<title>Morcatt: software for small businesses</title>
+<meta name="description" content="I build web apps, websites, phone apps and bots for small businesses, and the quiet scripts that move data between systems. Write to contact@morcatt.com.">
 <link rel="canonical" href="https://morcatt.com/">
+<link rel="alternate" hreflang="en" href="https://morcatt.com/">
+<link rel="alternate" hreflang="ro" href="https://morcatt.com/ro/">
+<link rel="alternate" hreflang="ru" href="https://morcatt.com/ru/">
+<link rel="alternate" hreflang="x-default" href="https://morcatt.com/">
+<script>
+/* Language: a first visit goes to the visitor's own language, when the site has it. English is
+   the default. A language picked by hand in the top corner is remembered and wins. */
+(function () {
+  var have = ['ro', 'ru'], lost = document.documentElement.hasAttribute('data-lost'), want = '', list, i, code;
+  if (lost) want = (location.pathname.match(/^\/([a-z]{2})\//) || [])[1] || '';
+  if (have.indexOf(want) < 0) {
+    want = '';
+    try { want = localStorage.getItem('lang') || ''; } catch (e) {}
+  }
+  if (!want) {
+    list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (i = 0; i < list.length && !want; i++) {
+      code = String(list[i]).slice(0, 2).toLowerCase();
+      if (code === 'mo') code = 'ro';
+      if (code === 'en' || have.indexOf(code) > -1) want = code;
+    }
+  }
+  if (have.indexOf(want) > -1) location.replace('/' + want + (lost ? '/404/' : location.pathname + location.search + location.hash));
+})();
+</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#14161a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Morcatt">
-<meta property="og:title" content="Morcatt: Cătălin's software and companies">
-<meta property="og:description" content="Morcatt Labs, the apps and sites I've built, and how to reach me.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Morcatt: software for small businesses">
+<meta property="og:description" content="I build web apps, websites, phone apps and bots for small businesses, and the quiet scripts that move data between systems.">
 <meta property="og:url" content="https://morcatt.com/">
-<link rel="icon" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.css">
+<meta property="og:image" content="https://morcatt.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Morcatt: software that keeps your business running quietly.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://morcatt.com/#site","url":"https://morcatt.com/","name":"Morcatt","inLanguage":"en","publisher":{"@id":"https://morcatt.com/#morcatt"}},{"@type":"Organization","@id":"https://morcatt.com/#morcatt","name":"Morcatt","url":"https://morcatt.com/","email":"contact@morcatt.com","description":"Software for small businesses.","sameAs":["https://labs.morcatt.com/"]}]}</script>
 </head>
 <body>
-<div class="backdrop" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top">
-<a class="brand" href="/"><img src="/favicon.png" alt="" width="30" height="30">Morcatt</a>
+<nav class="langs" aria-label="Language"><div class="wrap"><a href="/" lang="en" hreflang="en" aria-current="page">EN<span> English</span></a><a href="/ro/" lang="ro" hreflang="ro">RO<span> Română</span></a><a href="/ru/" lang="ru" hreflang="ru">RU<span> Русский</span></a></div></nav>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/" data-home="Home" data-label="Morcatt, home"><svg width="22" height="18" viewBox="16 22 68 56" aria-hidden="true"><path d="M16 22h19l28 27H44z"/><path class="fold" d="M44 51h19L35 78H16z"/><rect class="cur" x="57" y="67" width="27" height="11"/></svg><span>Morcatt</span></a>
 <nav aria-label="Main">
-<ul>
-<li><a href="#companies">Companies</a></li>
-<li><a href="/work/">Work</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
+<a class="dial-only" href="#main">Home</a>
+<a href="#work">Work</a>
+<a class="home-only" href="#how">How I work</a>
+<a href="#about">About</a>
 </nav>
+</div>
 </header>
 
 <main id="main">
-<section class="wrap hero" aria-labelledby="hero-title">
-<h1 id="hero-title" class="wide">Hi, I'm Cătălin.<br> I build software.</h1>
-<p>Morcatt is the home of my work: the company I run, what I've made, and how to reach me. I live and work in Moldova.</p>
-<div class="actions">
-<a class="btn btn-primary" href="/work/">See my work</a>
-<a class="btn btn-quiet" href="#contact">Get in touch</a>
-</div>
-</section>
-
-<section class="wrap section" id="companies" aria-labelledby="companies-title">
-<h2 id="companies-title">Companies</h2>
-<div class="company">
-<img src="/apple-touch-icon.png" alt="" width="64" height="64">
-<div>
-<h3><a href="https://labs.morcatt.com/">Morcatt Labs</a></h3>
-<span class="domain">labs.morcatt.com</span>
-<p>Apps for people who run their own NAS, home servers and websites: Cattdeck, Cattport, Perestroika and CattSEO. Also custom work in apps, websites, smart home and data.</p>
-<div class="icons" aria-hidden="true"><img src="/img/cattdeck.png" alt="" width="32" height="32"><img src="/img/cattport.png" alt="" width="32" height="32"><img class="stamp" src="/img/perestroika.png" alt="" width="32" height="32"><img src="/img/cattseo.png" alt="" width="32" height="32"></div>
-</div>
-</div>
-</section>
-
-<section class="work section" aria-labelledby="selected-title">
+<div class="hero">
 <div class="wrap">
-<h2 id="selected-title">Selected work</h2>
-<p class="intro">A few things I've built, from a phone app to a medical imaging model.</p>
-<!-- featured:start -->
+<div>
+<h1>Software that keeps <br>your business <br>running quietly.</h1>
+<p class="lead">I build web apps, websites, phone apps and bots for small businesses. And the quiet scripts that move data between systems, so nobody copies it by hand.</p>
+<a class="mailbar" href="mailto:contact@morcatt.com">contact@morcatt.com <span aria-hidden="true">→</span></a>
+</div>
+<div class="scene" aria-hidden="true">
+<div class="obj">
+<div class="obj-glow"></div>
+<div class="win">
+<div class="win-side"><span class="logo"></span><span class="on"></span><span></span><span></span><span></span><span class="last"></span></div>
+<div class="win-main">
+<div class="win-top"><div><span class="hi">Good morning</span><span class="sub">Here is what needs you today</span></div><span class="avatar"></span></div>
+<div class="tiles">
+<div class="tile"><span class="tile-name">Orders</span><svg viewBox="0 0 66 30"><rect class="ui-mute" y="16" width="9" height="14" rx="3"/><rect class="ui-mute" x="14" y="9" width="9" height="21" rx="3"/><rect class="ui-mute" x="28" y="19" width="9" height="11" rx="3"/><rect class="ui-mute" x="42" y="5" width="9" height="25" rx="3"/><rect class="ui-pick" x="56" width="9" height="30" rx="3"/></svg></div>
+<div class="tile"><span class="tile-name">Clients</span><svg viewBox="0 0 66 30"><circle class="ui-ring" cx="15" cy="15" r="11"/><circle class="ui-arc" cx="15" cy="15" r="11" stroke-dasharray="46 70" transform="rotate(-90 15 15)"/><rect class="ui-mute" x="36" y="6" width="30" height="5" rx="2.5"/><rect class="ui-mute" x="36" y="18" width="20" height="5" rx="2.5"/></svg></div>
+<div class="tile"><span class="tile-name">Invoices</span><svg viewBox="0 0 66 30"><polyline class="ui-line" points="2,24 14,17 25,21 37,9 49,13 62,4"/><circle class="ui-pick" cx="62" cy="4" r="4"/></svg></div>
+</div>
+<div class="rows">
+<div class="row"><span class="dot"></span><span class="lines"><span></span><span></span></span><span class="state paid">Paid</span></div>
+<div class="row"><span class="dot"></span><span class="lines"><span></span><span></span></span><span class="state">Sent</span></div>
+<div class="row"><span class="dot"></span><span class="lines"><span></span><span></span></span><span class="state">New</span></div>
+</div>
+</div>
+</div>
+<div class="float float-chart">
+<div class="float-head"><span>This month</span><span>Sales</span></div>
+<svg viewBox="0 0 200 72" preserveAspectRatio="none"><defs><linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd08a" stop-opacity=".45"/><stop offset="1" stop-color="#3fd08a" stop-opacity="0"/></linearGradient></defs><path d="M0 58 C24 54 34 38 56 40 S92 56 112 34 S150 22 168 26 S190 12 200 8 V72 H0 Z" fill="url(#chart-fill)"/><path class="ui-curve" d="M0 58 C24 54 34 38 56 40 S92 56 112 34 S150 22 168 26 S190 12 200 8"/></svg>
+</div>
+<div class="float float-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#14161a"/><path d="M7 12.5l3.4 3.4L17 9" fill="none" stroke="#3fd08a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Invoice paid</div>
+<div class="float float-order"><span class="dot"></span><span>New order<span class="from">from the website</span></span></div>
+</div>
+</div>
+</div>
+</div>
+
+<section class="showcase" id="work" aria-labelledby="work-title">
+<div class="wrap">
+<h2 class="sec-title" id="work-title">Selected work</h2>
+<p class="sec-sub">Some built for clients, some for myself.</p>
+<p class="sec-more"><a href="/work/">All work <span aria-hidden="true">→</span></a></p>
 <ul class="cards">
-<li class="card">
-<img class="mark" src="/img/cattdeck.png" alt="" width="44" height="44">
-<div>
-<h3>Cattdeck</h3>
-<p class="meta">Android and iPhone app · Morcatt Labs</p>
-<p>A Synology NAS manager for the phone: files, Docker, packages, settings, alerts and a security check, in four languages. In a closed test on Android.</p>
-<a href="https://labs.morcatt.com/cattdeck/">About Cattdeck</a>
+<li class="card" style="--i:0;--t:t-clinic;--p:i-clinic">
+<div class="card-text">
+<p class="card-kind">Client work · ProKinetic</p>
+<h3><a href="/work/clinic/">A website and a phone line that answers by itself</a></h3>
+<p class="card-sum">The website of ProKinetic, a physiotherapy clinic: a page for each kind of pain, in Romanian and Russian, with one tap to call or write. And an automated phone system for its calls.</p>
+<span class="card-go" aria-hidden="true">See the project →</span>
 </div>
+<div class="card-pic mid"><picture><source media="(max-width: 760px)" type="image/avif" srcset="/img/prokinetic-detail-800.avif 800w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px" width="800" height="533"><source media="(max-width: 760px)" type="image/webp" srcset="/img/prokinetic-detail-800.webp 800w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px" width="800" height="533"><source type="image/avif" srcset="/img/prokinetic-640.avif 640w, /img/prokinetic-1200.avif 1200w, /img/prokinetic-1920.avif 1920w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px"><source type="image/webp" srcset="/img/prokinetic-640.webp 640w, /img/prokinetic-1200.webp 1200w, /img/prokinetic-1920.webp 1920w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px"><img src="/img/prokinetic-1200.webp" alt="The home page of the ProKinetic website: the headline, a button to call and buttons for WhatsApp and Viber, next to a photo of a therapist at work." width="1200" height="900" loading="lazy" decoding="async"></picture></div>
 </li>
-<li class="card">
-<img class="mark" src="/img/cattseo.png" alt="" width="44" height="44">
-<div>
-<h3>CattSEO</h3>
-<p class="meta">WordPress plugin · Morcatt Labs</p>
-<p>Makes a WordPress site multilingual by translating it on the server from your own dictionary, with hreflang, translated SEO and WooCommerce.</p>
-<a href="https://morcatt.com/cattseo/">Features and pricing</a>
+<li class="card" style="--i:1;--t:t-cattdeck;--p:i-cattdeck">
+<div class="card-text">
+<p class="card-kind">Cattdeck · Android and iPhone app</p>
+<h3><a href="https://labs.morcatt.com/cattdeck/">A Synology NAS in your pocket</a></h3>
+<p class="card-sum">A Synology NAS manager for the phone: files, Docker, packages, settings, alerts and a security check, in four languages. Free on Google Play; iPhone comes next.</p>
+<p class="stores"><a href="https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck">Google Play <span aria-hidden="true">↗</span></a></p>
 </div>
+<div class="card-pic phones"><picture><img src="/img/cattdeck-home-500.webp" srcset="/img/cattdeck-home-260.webp 260w, /img/cattdeck-home-500.webp 500w" sizes="(max-width: 760px) 130px, 200px" alt="The Cattdeck home screen on a phone: the health of the NAS, processor, memory and a security check." width="500" height="1021" loading="lazy" decoding="async"></picture><picture><img src="/img/cattdeck-docker-500.webp" srcset="/img/cattdeck-docker-260.webp 260w, /img/cattdeck-docker-500.webp 500w" sizes="(max-width: 760px) 130px, 200px" alt="The Cattdeck Docker screen on a phone: a list of containers with their load." width="500" height="1021" loading="lazy" decoding="async"></picture></div>
 </li>
-<li class="card">
-<span class="mark letter" aria-hidden="true">F</span>
-<div>
-<h3>Football team bot</h3>
-<p class="meta">Telegram bot and web panel</p>
-<p>Keeps track of a weekly football game, splits the players into balanced teams and runs anonymous votes. One small container on my NAS.</p>
+<li class="card" style="--i:2;--t:t-site-and-cards;--p:i-site-and-cards">
+<div class="card-text">
+<p class="card-kind">Client work · A construction company in Poland</p>
+<h3><a href="/work/site-and-cards/">A website and the business cards to match</a></h3>
+<p class="card-sum">A website for a construction company, with business cards designed alongside it.</p>
+<span class="card-go" aria-hidden="true">See the project →</span>
 </div>
+<div class="card-pic mid"><picture><source media="(max-width: 760px)" type="image/avif" srcset="/img/site-and-cards-detail-800.avif 800w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px" width="800" height="533"><source media="(max-width: 760px)" type="image/webp" srcset="/img/site-and-cards-detail-800.webp 800w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px" width="800" height="533"><source type="image/avif" srcset="/img/site-and-cards-640.avif 640w, /img/site-and-cards-1200.avif 1200w, /img/site-and-cards-1920.avif 1920w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px"><source type="image/webp" srcset="/img/site-and-cards-640.webp 640w, /img/site-and-cards-1200.webp 1200w, /img/site-and-cards-1920.webp 1920w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px"><img src="/img/site-and-cards-1200.webp" alt="A construction company website in Polish: a photo of new apartment blocks with a crane, the services and the projects. Beside it, two business cards in dark grey and orange. The name of the company is blurred." width="1200" height="900" loading="lazy" decoding="async"></picture></div>
 </li>
-<li class="card">
-<span class="mark letter" aria-hidden="true">M</span>
-<div>
-<h3>MedScopeX</h3>
-<p class="meta">Machine learning · Flask</p>
-<p>Medical image analysis with a convolutional neural network, and an AI assistant to talk through the results.</p>
+<li class="card" style="--i:3;--t:t-orders;--p:i-orders">
+<div class="card-text">
+<p class="card-kind">Packroom · Back office for a small online shop</p>
+<h3><a href="/work/orders/">Every order, from the click to the courier</a></h3>
+<p class="card-sum">Each order goes through the same steps: checked, picked from the shelves, packed, labelled, handed to the courier. The stock and the courier&#x27;s list follow by themselves.</p>
+<span class="card-go" aria-hidden="true">See the project →</span>
 </div>
+<div class="card-pic mid"><picture><source media="(max-width: 760px)" type="image/avif" srcset="/img/packroom-detail-800.avif 800w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px" width="800" height="533"><source media="(max-width: 760px)" type="image/webp" srcset="/img/packroom-detail-800.webp 800w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px" width="800" height="533"><source type="image/avif" srcset="/img/packroom-640.avif 640w, /img/packroom-1200.avif 1200w, /img/packroom-1920.avif 1920w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px"><source type="image/webp" srcset="/img/packroom-640.webp 640w, /img/packroom-1200.webp 1200w, /img/packroom-1920.webp 1920w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px"><img src="/img/packroom-1200.webp" alt="The Packroom screen, in Romanian: the numbers of the day, the six steps of an order with their counts, the orders waiting to be picked and one order open with its picking list." width="1200" height="900" loading="lazy" decoding="async"></picture></div>
+</li>
+<li class="card" style="--i:4;--t:t-german-site;--p:i-german-site">
+<div class="card-text">
+<p class="card-kind">Client work · A company in Germany</p>
+<h3><a href="/work/german-site/">A company website, all in German</a></h3>
+<p class="card-sum">A WordPress site for a company in Germany, with every page in German.</p>
+<span class="card-go" aria-hidden="true">See the project →</span>
+</div>
+<div class="card-pic mid"><picture><source media="(max-width: 760px)" type="image/avif" srcset="/img/german-site-detail-800.avif 800w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px" width="800" height="533"><source media="(max-width: 760px)" type="image/webp" srcset="/img/german-site-detail-800.webp 800w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px" width="800" height="533"><source type="image/avif" srcset="/img/german-site-640.avif 640w, /img/german-site-1200.avif 1200w, /img/german-site-1920.avif 1920w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px"><source type="image/webp" srcset="/img/german-site-640.webp 640w, /img/german-site-1200.webp 1200w, /img/german-site-1920.webp 1920w" sizes="(max-width: 760px) calc(100vw - 72px), (max-width: 1250px) 50vw, 571px"><img src="/img/german-site-1200.webp" alt="A company home page in German with a large headline and two buttons. Beside it, an editing panel with a switch for an English version and a list of checks. The name of the company is blurred." width="1200" height="900" loading="lazy" decoding="async"></picture></div>
 </li>
 </ul>
-<!-- featured:end -->
-<a class="more" href="/work/">All work, year by year</a>
+<p class="all-work"><a href="/work/">All work <span aria-hidden="true">→</span></a></p>
 </div>
 </section>
 
-<section class="wrap section" aria-labelledby="now-title">
-<h2 id="now-title">Now</h2>
-<p class="now">Cattdeck is in a closed test on Android and getting ready for Google Play. The iPhone version comes after that.</p>
-<p class="now-date">December 2026</p>
+<section class="how" id="how" aria-labelledby="how-title">
+<div class="wrap">
+<h2 class="sec-title" id="how-title">How I work</h2>
+<p class="sec-sub">What you are probably wondering, answered up front.</p>
+<ul class="rules">
+<li><h3>&quot;How much will it cost in the end?&quot;</h3><p>You get a fixed price before work starts, with a list of what it covers. It changes only if you ask for more.</p></li>
+<li><h3>&quot;What if it's not what I needed?&quot;</h3><p>I ask a lot before I build anything, and you see it working early, while changes are still cheap.</p></li>
+<li><h3>&quot;Will I know what's going on?&quot;</h3><p>You hear from me every week, in plain words, with something you can open and try.</p></li>
+<li><h3>&quot;Will my people actually use it?&quot;</h3><p>I build it for the person who uses it all day, and test it on the devices they have: an old phone, a tablet, the office computer.</p></li>
+<li><h3>&quot;Will it work with what we already use?&quot;</h3><p>I connect it to the tools you already have, so nobody types the same thing twice.</p></li>
+<li><h3>&quot;What happens after it's done?&quot;</h3><p>I keep it running and fix what breaks. You are not left alone with it.</p></li>
+</ul>
+</div>
 </section>
 
-<section class="wrap contact" id="contact" aria-labelledby="contact-title">
-<h2 id="contact-title">Say hello</h2>
-<p>A project, a question about one of my apps, or just a note. I read everything.</p>
+<section class="about" id="about" aria-labelledby="about-title">
+<div class="wrap">
+<h2 class="sec-title" id="about-title">One person to talk to, from the first email to the last fix</h2>
+<p class="sec-sub">You always talk to the person who builds it.</p>
+<dl class="facts">
+<div><dt>Clients so far</dt><dd>A telecom company, medical clinics, hair removal salons, online shops, a gardening business, a renovation company.</dd></div>
+<div><dt>By day</dt><dd>Data engineer.</dd></div>
+<div><dt>Evenings</dt><dd>My own products, under <a href="https://labs.morcatt.com/">Morcatt Labs</a>.</dd></div>
+<div><dt>Team</dt><dd>Mostly just me. When a project needs more hands, I bring in people I trust.</dd></div>
+<div><dt>Where</dt><dd>Based in Europe.</dd></div>
+<div><dt>Languages</dt><dd>Romanian, Russian and English.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="end" id="write" aria-labelledby="write-title">
+<div class="wrap">
+<h2 class="sec-title" id="write-title">Tell me something in IT can't be done, then watch.</h2>
 <a class="mail" href="mailto:contact@morcatt.com">contact@morcatt.com</a>
+<p class="copy-row" hidden><button class="copy" type="button" data-done="Copied" data-said="Address copied.">Copy address</button><span class="copy-said" role="status"></span></p>
+<p class="end-note">A few lines are enough: what's wrong now, what you'd like instead, and a deadline or budget if you have one. I answer quickly.</p>
+</div>
 </section>
 </main>
 
-<footer>
+<footer class="foot">
 <div class="wrap">
-<p>© 2026 Morcatt, Moldova.</p>
 <nav aria-label="Footer">
-<ul>
-<li><a href="https://labs.morcatt.com/">Morcatt Labs</a></li>
-<li><a href="/cattdeck/privacy/">Cattdeck privacy</a></li>
-<li><a href="https://github.com/morcatt-labs">GitHub</a></li>
-</ul>
+<a href="mailto:contact@morcatt.com">contact@morcatt.com</a>
+<a href="https://labs.morcatt.com/">Morcatt Labs</a>
+<a href="/cattseo/">CattSEO</a>
+<a href="/cattdeck/privacy/">Cattdeck privacy</a>
+<a href="/cattdeck/support/">Cattdeck support</a>
 </nav>
 </div>
 </footer>
+
+<script>
+(function () {
+  /* A language picked by hand is remembered, so the next visit opens in it. The words of this
+     script are not in it: they come from the page, which is written once for each language. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.langs a') : null;
+    if (a) try { localStorage.setItem('lang', a.getAttribute('hreflang')); } catch (err) {}
+  });
+
+  var row = document.querySelector('.copy-row');
+  if (row && navigator.clipboard) {
+    var button = row.querySelector('.copy'), said = row.querySelector('.copy-said'), label = button.textContent, timer;
+    row.hidden = false;
+    button.addEventListener('click', function () {
+      navigator.clipboard.writeText('contact@morcatt.com').then(function () {
+        button.textContent = button.getAttribute('data-done');
+        said.textContent = button.getAttribute('data-said');
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          button.textContent = label;
+          said.textContent = '';
+        }, 2000);
+      }, function () {
+        getSelection().selectAllChildren(document.querySelector('.mail'));
+      });
+    });
+  }
+
+  /* The dial follows the page: each link that points into this page is a stop, and the stop of
+     the part on screen stands under the green point. */
+  (function () {
+    var dial = document.querySelector('.top'), links = dial ? [].slice.call(dial.querySelectorAll('nav a')) : [];
+    var parts = links.map(function (a) {
+      var id = a.getAttribute('href');
+      return id.charAt(0) === '#' ? document.getElementById(id.slice(1)) : null;
+    }).filter(Boolean);
+    if (parts.length < 4) return;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fill = document.createElement('span'), tops = [], line = 0, now = -1, held = -1, last = '', queued = false, timer;
+    /* The name in the hub gets a second word, "Home", to turn into when the Home stop is out of sight */
+    var brand = dial.querySelector('.brand'), name = brand.querySelector('span'), word = document.createElement('span'), back = document.createElement('span');
+    word.className = 'word';
+    back.textContent = brand.getAttribute('data-home');
+    brand.replaceChild(word, name);
+    word.appendChild(name);
+    word.appendChild(back);
+    brand.setAttribute('aria-label', brand.getAttribute('data-label'));
+    fill.className = 'dial-fill';
+    fill.setAttribute('aria-hidden', 'true');
+    dial.insertBefore(fill, dial.firstChild);
+    links.forEach(function (a, i) { a.style.setProperty('--i', i); });
+    dial.classList.add('live');
+
+    function measure() {
+      var y = scrollY, end = document.documentElement.scrollHeight - innerHeight;
+      line = innerHeight * .4;
+      brand.style.setProperty('--shift', (name.offsetWidth - back.offsetWidth) / 2 + 'px');
+      tops = parts.map(function (el, i) {
+        return i ? Math.min(el.getBoundingClientRect().top + y, end + line - (parts.length - 1 - i)) : -1;
+      });
+      draw();
+    }
+    function draw() {
+      queued = false;
+      var y = scrollY + line, c = 0, p, t;
+      while (c < tops.length - 1 && tops[c + 1] <= y) c++;
+      p = c;
+      /* The ring rests on a stop for the first part of a section, then runs to the next one
+         and lands on it at full speed, like a ratchet */
+      if (!calm && c < tops.length - 1) {
+        t = Math.max(0, ((y - tops[c]) / (tops[c + 1] - tops[c]) - .4) / .6);
+        p = c + t * t;
+      }
+      if (held > -1) p = held;
+      p = p.toFixed(3);
+      if (p !== last) {
+        last = p;
+        dial.style.setProperty('--p', p);
+        links.forEach(function (a, i) { a.classList.toggle('far', Math.abs(i - p) > 1.5); });
+        brand.classList.toggle('home', p > 1.5);
+      }
+      if (c !== now) {
+        if (now > -1) {
+          links[now].removeAttribute('aria-current');
+          if (!calm) {
+            dial.classList.remove('click');
+            void dial.offsetWidth;
+            dial.classList.add('click');
+            clearTimeout(timer);
+            timer = setTimeout(function () { dial.classList.remove('click'); }, 300);
+          }
+        }
+        links[c].setAttribute('aria-current', 'location');
+        now = c;
+      }
+    }
+    function ask() {
+      if (!queued) { queued = true; requestAnimationFrame(draw); }
+    }
+    /* A stop reached with the keyboard turns to the top, so the focused link is never out of sight */
+    dial.addEventListener('focusin', function (e) {
+      var i = links.indexOf(e.target);
+      held = i > -1 && e.target.matches(':focus-visible') ? i : -1;
+      ask();
+    });
+    dial.addEventListener('focusout', function () { held = -1; ask(); });
+    /* On this page the mark goes to the top without loading the page again */
+    brand.addEventListener('click', function (e) {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      scrollTo(0, 0);
+      history.replaceState(null, '', location.pathname);
+    });
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', measure);
+    addEventListener('load', measure);
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+    measure();
+  })();
+
+  if (!matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+  var hero = document.querySelector('.hero'), scene = document.querySelector('.scene');
+  if (hero && scene) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      scene.style.setProperty('--mx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3));
+      scene.style.setProperty('--my', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3));
+    });
+    hero.addEventListener('pointerleave', function () {
+      scene.style.removeProperty('--mx');
+      scene.style.removeProperty('--my');
+    });
+  }
+  function follow(lists, item) {
+    document.querySelectorAll(lists).forEach(function (list) {
+      list.addEventListener('pointermove', function (e) {
+        var el = e.target.closest(item);
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--px', Math.round(e.clientX - r.left) + 'px');
+        el.style.setProperty('--py', Math.round(e.clientY - r.top) + 'px');
+        el.style.setProperty('--tx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3));
+        el.style.setProperty('--ty', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3));
+      });
+    });
+  }
+  follow('.cards', '.card');
+  follow('.rules, .index', 'li');
+
+  var trail = document.createElement('div'), bits = [], next = 0, lastX = 0, lastY = 0;
+  trail.className = 'trail';
+  trail.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(trail);
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (dx * dx + dy * dy < 400) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    var bit = bits[next];
+    if (!bit) {
+      bit = bits[next] = document.createElement('span');
+      trail.appendChild(bit);
+    }
+    next = (next + 1) % 32;
+    bit.textContent = Math.random() < .5 ? '0' : '1';
+    bit.style.left = lastX + 'px';
+    bit.style.top = lastY + 'px';
+    bit.className = bit.className === 'a' ? 'b' : 'a';
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>

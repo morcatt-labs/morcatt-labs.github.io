@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowing the NAS is in trouble before it breaks | Morcatt</title>
+<meta name="description" content="A Telegram bot for my home NAS: a status panel, alerts and a few safe controls.">
+<link rel="canonical" href="https://morcatt.com/work/nas-bot/">
+<link rel="alternate" hreflang="en" href="https://morcatt.com/work/nas-bot/">
+<link rel="alternate" hreflang="ro" href="https://morcatt.com/ro/work/nas-bot/">
+<link rel="alternate" hreflang="ru" href="https://morcatt.com/ru/work/nas-bot/">
+<link rel="alternate" hreflang="x-default" href="https://morcatt.com/work/nas-bot/">
+<script>
+/* Language: a first visit goes to the visitor's own language, when the site has it. English is
+   the default. A language picked by hand in the top corner is remembered and wins. */
+(function () {
+  var have = ['ro', 'ru'], lost = document.documentElement.hasAttribute('data-lost'), want = '', list, i, code;
+  if (lost) want = (location.pathname.match(/^\/([a-z]{2})\//) || [])[1] || '';
+  if (have.indexOf(want) < 0) {
+    want = '';
+    try { want = localStorage.getItem('lang') || ''; } catch (e) {}
+  }
+  if (!want) {
+    list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (i = 0; i < list.length && !want; i++) {
+      code = String(list[i]).slice(0, 2).toLowerCase();
+      if (code === 'mo') code = 'ro';
+      if (code === 'en' || have.indexOf(code) > -1) want = code;
+    }
+  }
+  if (have.indexOf(want) > -1) location.replace('/' + want + (lost ? '/404/' : location.pathname + location.search + location.hash));
+})();
+</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14161a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morcatt">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Knowing the NAS is in trouble before it breaks | Morcatt">
+<meta property="og:description" content="A Telegram bot for my home NAS: a status panel, alerts and a few safe controls.">
+<meta property="og:url" content="https://morcatt.com/work/nas-bot/">
+<meta property="og:image" content="https://morcatt.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Morcatt: software that keeps your business running quietly.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="langs" aria-label="Language"><div class="wrap"><a href="/work/nas-bot/" lang="en" hreflang="en" aria-current="page">EN<span> English</span></a><a href="/ro/work/nas-bot/" lang="ro" hreflang="ro">RO<span> Română</span></a><a href="/ru/work/nas-bot/" lang="ru" hreflang="ru">RU<span> Русский</span></a></div></nav>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/" data-home="Home" data-label="Morcatt, home"><svg width="22" height="18" viewBox="16 22 68 56" aria-hidden="true"><path d="M16 22h19l28 27H44z"/><path class="fold" d="M44 51h19L35 78H16z"/><rect class="cur" x="57" y="67" width="27" height="11"/></svg><span>Morcatt</span></a>
+<nav aria-label="Main">
+<a href="/work/" aria-current="true">Work</a>
+<a href="/#about">About</a>
+</nav>
+</div>
+</header>
+
+<main id="main" class="sheet work">
+<a class="back" href="/work/"><span aria-hidden="true">←</span> All work</a>
+<h1 style="view-transition-name:t-nas-bot">Knowing the NAS is in trouble before it breaks</h1>
+<p class="work-meta">NAS watcher · Telegram bot · 2026</p>
+<div class="card-pic work-pic" style="view-transition-name:i-nas-bot"><picture><source media="(max-width: 760px)" type="image/avif" srcset="/img/nasbot-detail-800.avif 800w" sizes="(max-width: 1040px) calc(100vw - 64px), 920px" width="800" height="533"><source media="(max-width: 760px)" type="image/webp" srcset="/img/nasbot-detail-800.webp 800w" sizes="(max-width: 1040px) calc(100vw - 64px), 920px" width="800" height="533"><source type="image/avif" srcset="/img/nasbot-640.avif 640w, /img/nasbot-1200.avif 1200w, /img/nasbot-1920.avif 1920w" sizes="(max-width: 1040px) calc(100vw - 64px), 920px"><source type="image/webp" srcset="/img/nasbot-640.webp 640w, /img/nasbot-1200.webp 1200w, /img/nasbot-1920.webp 1920w" sizes="(max-width: 1040px) calc(100vw - 64px), 920px"><img src="/img/nasbot-1200.webp" alt="Messages from the NAS bot, in Romanian: a power cut alert, the power coming back, a summary of the day before, and the status panel with its buttons." width="1200" height="900" fetchpriority="high" decoding="async"></picture></div>
+<div class="story">
+<h2>The problem</h2>
+<p>I only found out something was wrong with my NAS after it broke.</p>
+<h2>What I built</h2>
+<p>A bot that watches the disks, the RAID, the UPS battery, the temperature, the containers, my websites and their certificates. It writes to me only when something changes.</p>
+<p>It also has a small dashboard and a few safe controls.</p>
+<h2>How it turned out</h2>
+<p>It runs on my NAS every day.</p>
+</div>
+<p class="work-ask">Need something like this? <a href="mailto:contact@morcatt.com">contact@morcatt.com</a></p>
+<section class="more" aria-labelledby="more-title">
+<h2 id="more-title">More work</h2>
+<ul class="index">
+<li><a class="entry has-thumb" href="/work/football/"><span class="entry-title" style="view-transition-name:t-football">Even teams for a weekly football match</span><span class="entry-meta">Football team bot · Telegram bot and web panel</span><picture class="entry-thumb"><source type="image/avif" srcset="/img/football-thumb-240.avif 240w" sizes="108px"><img src="/img/football-thumb-240.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></picture></a></li>
+<li><a class="entry has-thumb" href="/work/dictionary/"><span class="entry-title" style="view-transition-name:t-dictionary">A Romanian dictionary that shows where the stress falls</span><span class="entry-meta">Smart dictionary · Web app</span><picture class="entry-thumb"><source type="image/avif" srcset="/img/dictionary-thumb-240.avif 240w" sizes="108px"><img src="/img/dictionary-thumb-240.webp" alt="" width="240" height="160" loading="lazy" decoding="async"></picture></a></li>
+</ul>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap">
+<nav aria-label="Footer">
+<a href="mailto:contact@morcatt.com">contact@morcatt.com</a>
+<a href="https://labs.morcatt.com/">Morcatt Labs</a>
+<a href="/cattseo/">CattSEO</a>
+<a href="/cattdeck/privacy/">Cattdeck privacy</a>
+<a href="/cattdeck/support/">Cattdeck support</a>
+</nav>
+</div>
+</footer>
+
+<script>
+(function () {
+  /* A language picked by hand is remembered, so the next visit opens in it. The words of this
+     script are not in it: they come from the page, which is written once for each language. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.langs a') : null;
+    if (a) try { localStorage.setItem('lang', a.getAttribute('hreflang')); } catch (err) {}
+  });
+
+  var row = document.querySelector('.copy-row');
+  if (row && navigator.clipboard) {
+    var button = row.querySelector('.copy'), said = row.querySelector('.copy-said'), label = button.textContent, timer;
+    row.hidden = false;
+    button.addEventListener('click', function () {
+      navigator.clipboard.writeText('contact@morcatt.com').then(function () {
+        button.textContent = button.getAttribute('data-done');
+        said.textContent = button.getAttribute('data-said');
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          button.textContent = label;
+          said.textContent = '';
+        }, 2000);
+      }, function () {
+        getSelection().selectAllChildren(document.querySelector('.mail'));
+      });
+    });
+  }
+
+  /* The dial follows the page: each link that points into this page is a stop, and the stop of
+     the part on screen stands under the green point. */
+  (function () {
+    var dial = document.querySelector('.top'), links = dial ? [].slice.call(dial.querySelectorAll('nav a')) : [];
+    var parts = links.map(function (a) {
+      var id = a.getAttribute('href');
+      return id.charAt(0) === '#' ? document.getElementById(id.slice(1)) : null;
+    }).filter(Boolean);
+    if (parts.length < 4) return;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fill = document.createElement('span'), tops = [], line = 0, now = -1, held = -1, last = '', queued = false, timer;
+    /* The name in the hub gets a second word, "Home", to turn into when the Home stop is out of sight */
+    var brand = dial.querySelector('.brand'), name = brand.querySelector('span'), word = document.createElement('span'), back = document.createElement('span');
+    word.className = 'word';
+    back.textContent = brand.getAttribute('data-home');
+    brand.replaceChild(word, name);
+    word.appendChild(name);
+    word.appendChild(back);
+    brand.setAttribute('aria-label', brand.getAttribute('data-label'));
+    fill.className = 'dial-fill';
+    fill.setAttribute('aria-hidden', 'true');
+    dial.insertBefore(fill, dial.firstChild);
+    links.forEach(function (a, i) { a.style.setProperty('--i', i); });
+    dial.classList.add('live');
+
+    function measure() {
+      var y = scrollY, end = document.documentElement.scrollHeight - innerHeight;
+      line = innerHeight * .4;
+      brand.style.setProperty('--shift', (name.offsetWidth - back.offsetWidth) / 2 + 'px');
+      tops = parts.map(function (el, i) {
+        return i ? Math.min(el.getBoundingClientRect().top + y, end + line - (parts.length - 1 - i)) : -1;
+      });
+      draw();
+    }
+    function draw() {
+      queued = false;
+      var y = scrollY + line, c = 0, p, t;
+      while (c < tops.length - 1 && tops[c + 1] <= y) c++;
+      p = c;
+      /* The ring rests on a stop for the first part of a section, then runs to the next one
+         and lands on it at full speed, like a ratchet */
+      if (!calm && c < tops.length - 1) {
+        t = Math.max(0, ((y - tops[c]) / (tops[c + 1] - tops[c]) - .4) / .6);
+        p = c + t * t;
+      }
+      if (held > -1) p = held;
+      p = p.toFixed(3);
+      if (p !== last) {
+        last = p;
+        dial.style.setProperty('--p', p);
+        links.forEach(function (a, i) { a.classList.toggle('far', Math.abs(i - p) > 1.5); });
+        brand.classList.toggle('home', p > 1.5);
+      }
+      if (c !== now) {
+        if (now > -1) {
+          links[now].removeAttribute('aria-current');
+          if (!calm) {
+            dial.classList.remove('click');
+            void dial.offsetWidth;
+            dial.classList.add('click');
+            clearTimeout(timer);
+            timer = setTimeout(function () { dial.classList.remove('click'); }, 300);
+          }
+        }
+        links[c].setAttribute('aria-current', 'location');
+        now = c;
+      }
+    }
+    function ask() {
+      if (!queued) { queued = true; requestAnimationFrame(draw); }
+    }
+    /* A stop reached with the keyboard turns to the top, so the focused link is never out of sight */
+    dial.addEventListener('focusin', function (e) {
+      var i = links.indexOf(e.target);
+      held = i > -1 && e.target.matches(':focus-visible') ? i : -1;
+      ask();
+    });
+    dial.addEventListener('focusout', function () { held = -1; ask(); });
+    /* On this page the mark goes to the top without loading the page again */
+    brand.addEventListener('click', function (e) {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      scrollTo(0, 0);
+      history.replaceState(null, '', location.pathname);
+    });
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', measure);
+    addEventListener('load', measure);
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+    measure();
+  })();
+
+  if (!matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+  var hero = document.querySelector('.hero'), scene = document.querySelector('.scene');
+  if (hero && scene) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      scene.style.setProperty('--mx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3));
+      scene.style.setProperty('--my', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3));
+    });
+    hero.addEventListener('pointerleave', function () {
+      scene.style.removeProperty('--mx');
+      scene.style.removeProperty('--my');
+    });
+  }
+  function follow(lists, item) {
+    document.querySelectorAll(lists).forEach(function (list) {
+      list.addEventListener('pointermove', function (e) {
+        var el = e.target.closest(item);
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--px', Math.round(e.clientX - r.left) + 'px');
+        el.style.setProperty('--py', Math.round(e.clientY - r.top) + 'px');
+        el.style.setProperty('--tx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3));
+        el.style.setProperty('--ty', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3));
+      });
+    });
+  }
+  follow('.cards', '.card');
+  follow('.rules, .index', 'li');
+
+  var trail = document.createElement('div'), bits = [], next = 0, lastX = 0, lastY = 0;
+  trail.className = 'trail';
+  trail.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(trail);
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (dx * dx + dy * dy < 400) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    var bit = bits[next];
+    if (!bit) {
+      bit = bits[next] = document.createElement('span');
+      trail.appendChild(bit);
+    }
+    next = (next + 1) % 32;
+    bit.textContent = Math.random() < .5 ? '0' : '1';
+    bit.style.left = lastX + 'px';
+    bit.style.top = lastY + 'px';
+    bit.className = bit.className === 'a' ? 'b' : 'a';
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

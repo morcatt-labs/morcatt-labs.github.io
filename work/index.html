@@ -3,173 +3,328 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work: apps, websites and tools by Cătălin | Morcatt</title>
-<meta name="description" content="What Cătălin has built, year by year: Morcatt Labs products, client websites, Telegram bots, and smart home setups.">
+<title>Work: web apps, websites and tools | Morcatt</title>
+<meta name="description" content="Web apps, websites, phone apps and bots. Some of it is work for clients, most of it shown without their names.">
 <link rel="canonical" href="https://morcatt.com/work/">
+<link rel="alternate" hreflang="en" href="https://morcatt.com/work/">
+<link rel="alternate" hreflang="ro" href="https://morcatt.com/ro/work/">
+<link rel="alternate" hreflang="ru" href="https://morcatt.com/ru/work/">
+<link rel="alternate" hreflang="x-default" href="https://morcatt.com/work/">
+<script>
+/* Language: a first visit goes to the visitor's own language, when the site has it. English is
+   the default. A language picked by hand in the top corner is remembered and wins. */
+(function () {
+  var have = ['ro', 'ru'], lost = document.documentElement.hasAttribute('data-lost'), want = '', list, i, code;
+  if (lost) want = (location.pathname.match(/^\/([a-z]{2})\//) || [])[1] || '';
+  if (have.indexOf(want) < 0) {
+    want = '';
+    try { want = localStorage.getItem('lang') || ''; } catch (e) {}
+  }
+  if (!want) {
+    list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (i = 0; i < list.length && !want; i++) {
+      code = String(list[i]).slice(0, 2).toLowerCase();
+      if (code === 'mo') code = 'ro';
+      if (code === 'en' || have.indexOf(code) > -1) want = code;
+    }
+  }
+  if (have.indexOf(want) > -1) location.replace('/' + want + (lost ? '/404/' : location.pathname + location.search + location.hash));
+})();
+</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#14161a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Morcatt">
-<meta property="og:title" content="Work | Morcatt">
-<meta property="og:description" content="Apps, websites and tools, year by year.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Work: web apps, websites and tools | Morcatt">
+<meta property="og:description" content="Web apps, websites, phone apps and bots. Some of it is work for clients, most of it shown without their names.">
 <meta property="og:url" content="https://morcatt.com/work/">
-<link rel="icon" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.css">
+<meta property="og:image" content="https://morcatt.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Morcatt: software that keeps your business running quietly.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+<style>.all:has(.sift [value="web"]:checked) .piece:not([data-g="web"]){display:none}.all:has(.sift [value="site"]:checked) .piece:not([data-g="site"]){display:none}.all:has(.sift [value="phone"]:checked) .piece:not([data-g="phone"]){display:none}.all:has(.sift [value="bot"]:checked) .piece:not([data-g="bot"]){display:none}.all:has(.sift [value="home"]:checked) .piece:not([data-g="home"]){display:none}</style>
 </head>
 <body>
-<div class="backdrop" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top">
-<a class="brand" href="/"><img src="/favicon.png" alt="" width="30" height="30">Morcatt</a>
+<nav class="langs" aria-label="Language"><div class="wrap"><a href="/work/" lang="en" hreflang="en" aria-current="page">EN<span> English</span></a><a href="/ro/work/" lang="ro" hreflang="ro">RO<span> Română</span></a><a href="/ru/work/" lang="ru" hreflang="ru">RU<span> Русский</span></a></div></nav>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/" data-home="Home" data-label="Morcatt, home"><svg width="22" height="18" viewBox="16 22 68 56" aria-hidden="true"><path d="M16 22h19l28 27H44z"/><path class="fold" d="M44 51h19L35 78H16z"/><rect class="cur" x="57" y="67" width="27" height="11"/></svg><span>Morcatt</span></a>
 <nav aria-label="Main">
-<ul>
-<li><a href="/#companies">Companies</a></li>
-<li><a href="/work/" aria-current="page">Work</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
+<a href="/work/" aria-current="page">Work</a>
+<a href="/#about">About</a>
 </nav>
+</div>
 </header>
 
-<main id="main">
-<section class="wrap page-hero" aria-labelledby="page-title">
-<h1 id="page-title">Work, year by year.</h1>
-<p class="lead">Products I make under Morcatt Labs, work for clients (without their names), and tools I built for myself and friends.</p>
-</section>
-
-<div class="wrap">
-<!-- work:start -->
-<section class="year" aria-labelledby="y2026">
-<h2 id="y2026">2026</h2>
-<ul class="entries">
-<li class="entry" id="cattdeck">
-<img class="mark" src="/img/cattdeck.png" alt="" width="44" height="44">
-<div>
-<h3>Cattdeck</h3>
-<p class="meta">Android and iPhone app · Morcatt Labs</p>
-<p>A Synology NAS manager for the phone: files, Docker, packages, settings, alerts and a security check, in four languages. In a closed test on Android.</p>
-<div class="links"><a href="https://labs.morcatt.com/cattdeck/">About Cattdeck</a></div>
-</div>
-</li>
-<li class="entry" id="cattseo">
-<img class="mark" src="/img/cattseo.png" alt="" width="44" height="44">
-<div>
-<h3>CattSEO</h3>
-<p class="meta">WordPress plugin · Morcatt Labs</p>
-<p>Makes a WordPress site multilingual by translating it on the server from your own dictionary, with hreflang, translated SEO and WooCommerce.</p>
-<div class="links"><a href="https://morcatt.com/cattseo/">Features and pricing</a></div>
-</div>
-</li>
-<li class="entry" id="cattport">
-<img class="mark" src="/img/cattport.png" alt="" width="44" height="44">
-<div>
-<h3>Cattport</h3>
-<p class="meta">DSM package · Morcatt Labs · <span title="Released 2026-12-11">1.0.0</span></p>
-<p>Puts your Docker services and links as tiles in the Synology DSM menu. In Package Center through our own package source.</p>
-<div class="links"><a href="https://github.com/morcatt-labs/cattport">Source on GitHub</a></div>
-</div>
-</li>
-<li class="entry" id="perestroika">
-<img class="mark stamp" src="/img/perestroika.png" alt="" width="44" height="44">
-<div>
-<h3>Perestroika</h3>
-<p class="meta">DSM package · Morcatt Labs · <span title="Released 2026-12-14">1.0.0</span></p>
-<p>Writes a docker-compose.yml for every container on a Synology NAS, even the ones made by hand. It only reads, never changes.</p>
-<div class="links"><a href="https://github.com/morcatt-labs/perestroika">Source on GitHub</a></div>
-</div>
-</li>
-<li class="entry" id="football-bot">
-<span class="mark letter" aria-hidden="true">F</span>
-<div>
-<h3>Football team bot</h3>
-<p class="meta">Telegram bot and web panel</p>
-<p>Keeps track of a weekly football game, splits the players into balanced teams and runs anonymous votes. One small container on my NAS.</p>
-</div>
-</li>
-<li class="entry" id="nas-bot">
-<span class="mark letter" aria-hidden="true">N</span>
-<div>
-<h3>NAS watcher</h3>
-<p class="meta">Telegram bot</p>
-<p>A Telegram bot for my home NAS: a status panel, alerts and a few safe controls.</p>
-</div>
-</li>
-<li class="entry" id="academic-portfolio">
-<span class="mark letter" aria-hidden="true">P</span>
-<div>
-<h3>Portfolio for a researcher</h3>
-<p class="meta">Client website</p>
-<p>A public academic portfolio with research and publications, a private office to edit it, and QR code tools.</p>
-</div>
-</li>
-<li class="entry" id="renovation-site">
-<span class="mark letter" aria-hidden="true">W</span>
-<div>
-<h3>Website for a renovation company</h3>
-<p class="meta">Client website</p>
-<p>Service pages, a project gallery, a contact form with a small CRM and a content editor. Not launched yet.</p>
-</div>
-</li>
-<li class="entry" id="smart-home">
-<span class="mark letter" aria-hidden="true">S</span>
-<div>
-<h3>Smart home for a family house</h3>
-<p class="meta">Home Assistant</p>
-<p>Lights, cameras and voice commands set up room by room, with rules that stay on the home network.</p>
-</div>
-</li>
-<li class="entry" id="lg-tv">
-<span class="mark letter" aria-hidden="true">T</span>
-<div>
-<h3>TV channels on an LG TV</h3>
-<p class="meta">Smart TV</p>
-<p>Romanian and Moldovan TV channels on an LG smart TV.</p>
-</div>
-</li>
+<main id="main" class="sheet all">
+<h1>All work</h1>
+<p class="sheet-lead">Web apps, websites, phone apps and bots. Some of it is work for clients, most of it shown without their names.</p>
+<fieldset class="sift">
+<legend>Show</legend>
+<label><input type="radio" name="show" value="" checked><span>Everything</span></label>
+<label><input type="radio" name="show" value="web"><span>Web apps</span></label>
+<label><input type="radio" name="show" value="site"><span>Websites</span></label>
+<label><input type="radio" name="show" value="phone"><span>Phone and TV apps</span></label>
+<label><input type="radio" name="show" value="bot"><span>Bots</span></label>
+<label><input type="radio" name="show" value="home"><span>Smart home and NAS</span></label>
+</fieldset>
+<p class="sift-said" role="status" data-say="Showing:"></p>
+<ul class="wall">
+<li class="piece s6" data-g="site" data-n="0" style="--c:var(--tint-1);--p:i-clinic"><div class="piece-pic mid"><picture class="whole"><source type="image/avif" srcset="/img/prokinetic-640.avif 640w, /img/prokinetic-1200.avif 1200w, /img/prokinetic-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/prokinetic-1200.webp" srcset="/img/prokinetic-640.webp 640w, /img/prokinetic-1200.webp 1200w, /img/prokinetic-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The home page of the ProKinetic website: the headline, a button to call and buttons for WhatsApp and Viber, next to a photo of a therapist at work." width="1200" height="900" loading="eager" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/prokinetic-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/prokinetic-detail-800.webp" srcset="/img/prokinetic-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The home page of the ProKinetic website: the headline, a button to call and buttons for WhatsApp and Viber, next to a photo of a therapist at work." width="800" height="533" loading="eager" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">ProKinetic · Website and phone line</p><h2 style="view-transition-name:t-clinic"><a href="/work/clinic/">A website and a phone line that answers by itself</a></h2><p class="piece-sum">The website of ProKinetic, a physiotherapy clinic: a page for each kind of pain, in Romanian and Russian, with one tap to call or write. And an automated phone system for its calls.</p></div></li>
+<li class="piece s4" data-g="phone" data-n="1" style="--c:var(--tint-2);--p:i-cattdeck"><div class="piece-pic phones"><picture><img src="/img/cattdeck-home-500.webp" srcset="/img/cattdeck-home-260.webp 260w, /img/cattdeck-home-500.webp 500w" sizes="(max-width: 760px) 130px, 200px" alt="The Cattdeck home screen on a phone: the health of the NAS, processor, memory and a security check." width="500" height="1021" loading="lazy" decoding="async"></picture><picture><img src="/img/cattdeck-docker-500.webp" srcset="/img/cattdeck-docker-260.webp 260w, /img/cattdeck-docker-500.webp 500w" sizes="(max-width: 760px) 130px, 200px" alt="The Cattdeck Docker screen on a phone: a list of containers with their load." width="500" height="1021" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">Cattdeck · Android and iPhone app</p><h2 style="view-transition-name:t-cattdeck"><a href="https://labs.morcatt.com/cattdeck/">A Synology NAS in your pocket <span aria-hidden="true">↗</span></a></h2><p class="piece-sum">A Synology NAS manager for the phone: files, Docker, packages, settings, alerts and a security check, in four languages. Free on Google Play; iPhone comes next.</p><p class="stores"><a href="https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck">Google Play <span aria-hidden="true">↗</span></a></p></div></li>
+<li class="piece still s2" data-g="web" data-n="18" style="--c:var(--tint-1);--p:i-medscopex"><div class="piece-pic mid"><picture class="whole"><source type="image/avif" srcset="/img/medscopex-640.avif 640w, /img/medscopex-1200.avif 1200w, /img/medscopex-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/medscopex-1200.webp" srcset="/img/medscopex-640.webp 640w, /img/medscopex-1200.webp 1200w, /img/medscopex-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A chest image with a heat map over the area the network looked at most. Beside it, the scores for three results and a chat that explains them." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/medscopex-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/medscopex-detail-800.webp" srcset="/img/medscopex-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A chest image with a heat map over the area the network looked at most. Beside it, the scores for three results and a chat that explains them." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">MedScopeX · Web app with machine learning</p><h2 style="view-transition-name:t-medscopex">Medical images read by a neural network</h2><p class="piece-sum">A web app that hospitals and clinics open in the browser. It reads medical images with a convolutional neural network, and an assistant talks through the results.</p></div></li>
+<li class="piece still s2" data-g="phone" data-n="17" style="--c:var(--tint-2);--p:i-tv"><div class="piece-pic mid"><picture class="whole"><source type="image/avif" srcset="/img/tv-640.avif 640w, /img/tv-1200.avif 1200w, /img/tv-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/tv-1200.webp" srcset="/img/tv-640.webp 640w, /img/tv-1200.webp 1200w, /img/tv-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A TV screen with a list of favourite channels on the left, the programme now playing, and the guide for the evening along the bottom." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/tv-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/tv-detail-800.webp" srcset="/img/tv-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A TV screen with a list of favourite channels on the left, the programme now playing, and the guide for the evening along the bottom." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">Smart TV</p><h2 style="view-transition-name:t-tv">Live TV channels on an LG smart TV</h2></div></li>
+<li class="piece s3" data-g="site" data-n="2" style="--c:var(--tint-5);--p:i-site-and-cards"><div class="piece-pic mid"><picture class="whole"><source type="image/avif" srcset="/img/site-and-cards-640.avif 640w, /img/site-and-cards-1200.avif 1200w, /img/site-and-cards-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/site-and-cards-1200.webp" srcset="/img/site-and-cards-640.webp 640w, /img/site-and-cards-1200.webp 1200w, /img/site-and-cards-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A construction company website in Polish: a photo of new apartment blocks with a crane, the services and the projects. Beside it, two business cards in dark grey and orange. The name of the company is blurred." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/site-and-cards-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/site-and-cards-detail-800.webp" srcset="/img/site-and-cards-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A construction company website in Polish: a photo of new apartment blocks with a crane, the services and the projects. Beside it, two business cards in dark grey and orange. The name of the company is blurred." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">A construction company in Poland · Website and print</p><h2 style="view-transition-name:t-site-and-cards"><a href="/work/site-and-cards/">A website and the business cards to match</a></h2><p class="piece-sum">A website for a construction company, with business cards designed alongside it.</p></div></li>
+<li class="piece s3" data-g="web" data-n="3" style="--c:var(--tint-6);--p:i-orders"><div class="piece-pic mid"><picture class="whole"><source type="image/avif" srcset="/img/packroom-640.avif 640w, /img/packroom-1200.avif 1200w, /img/packroom-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/packroom-1200.webp" srcset="/img/packroom-640.webp 640w, /img/packroom-1200.webp 1200w, /img/packroom-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The Packroom screen, in Romanian: the numbers of the day, the six steps of an order with their counts, the orders waiting to be picked and one order open with its picking list." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/packroom-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/packroom-detail-800.webp" srcset="/img/packroom-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The Packroom screen, in Romanian: the numbers of the day, the six steps of an order with their counts, the orders waiting to be picked and one order open with its picking list." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">Packroom · Back office for a small online shop</p><h2 style="view-transition-name:t-orders"><a href="/work/orders/">Every order, from the click to the courier</a></h2><p class="piece-sum">Each order goes through the same steps: checked, picked from the shelves, packed, labelled, handed to the courier. The stock and the courier&#x27;s list follow by themselves.</p></div></li>
+<li class="piece s4 flip" data-g="site" data-n="4" style="--c:var(--tint-6);--p:i-german-site"><div class="piece-pic mid"><picture class="whole"><source type="image/avif" srcset="/img/german-site-640.avif 640w, /img/german-site-1200.avif 1200w, /img/german-site-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/german-site-1200.webp" srcset="/img/german-site-640.webp 640w, /img/german-site-1200.webp 1200w, /img/german-site-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A company home page in German with a large headline and two buttons. Beside it, an editing panel with a switch for an English version and a list of checks. The name of the company is blurred." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/german-site-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/german-site-detail-800.webp" srcset="/img/german-site-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A company home page in German with a large headline and two buttons. Beside it, an editing panel with a switch for an English version and a list of checks. The name of the company is blurred." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">A company in Germany · Website</p><h2 style="view-transition-name:t-german-site"><a href="/work/german-site/">A company website, all in German</a></h2><p class="piece-sum">A WordPress site for a company in Germany, with every page in German.</p></div></li>
+<li class="piece s2 flip" data-g="web" data-n="16" style="--c:var(--tint-3);--p:i-dictionary"><div class="piece-pic"><picture class="whole"><source type="image/avif" srcset="/img/dictionary-640.avif 640w, /img/dictionary-1200.avif 1200w, /img/dictionary-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/dictionary-1200.webp" srcset="/img/dictionary-640.webp 640w, /img/dictionary-1200.webp 1200w, /img/dictionary-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A dictionary screen, in Romanian: one spelling, two words. Each is split into syllables, with the stressed one set heavier and raised, and its own meaning next to it." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/dictionary-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/dictionary-detail-800.webp" srcset="/img/dictionary-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A dictionary screen, in Romanian: one spelling, two words. Each is split into syllables, with the stressed one set heavier and raised, and its own meaning next to it." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">Smart dictionary · Web app</p><h2 style="view-transition-name:t-dictionary"><a href="/work/dictionary/">A Romanian dictionary that shows where the stress falls</a></h2><p class="piece-sum">A Romanian dictionary with meanings, stress marks and pronunciation.</p></div></li>
+<li class="piece s2 flip" data-g="bot" data-n="15" style="--c:var(--tint-4);--p:i-nas-bot"><div class="piece-pic"><picture class="whole"><source type="image/avif" srcset="/img/nasbot-640.avif 640w, /img/nasbot-1200.avif 1200w, /img/nasbot-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/nasbot-1200.webp" srcset="/img/nasbot-640.webp 640w, /img/nasbot-1200.webp 1200w, /img/nasbot-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="Messages from the NAS bot, in Romanian: a power cut alert, the power coming back, a summary of the day before, and the status panel with its buttons." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/nasbot-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/nasbot-detail-800.webp" srcset="/img/nasbot-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="Messages from the NAS bot, in Romanian: a power cut alert, the power coming back, a summary of the day before, and the status panel with its buttons." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">NAS watcher · Telegram bot</p><h2 style="view-transition-name:t-nas-bot"><a href="/work/nas-bot/">Knowing the NAS is in trouble before it breaks</a></h2><p class="piece-sum">A Telegram bot for my home NAS: a status panel, alerts and a few safe controls.</p></div></li>
+<li class="piece s3" data-g="site" data-n="5" style="--c:var(--tint-4);--p:i-renovation"><div class="piece-pic mid"><picture class="whole"><source type="image/avif" srcset="/img/renovation-640.avif 640w, /img/renovation-1200.avif 1200w, /img/renovation-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/renovation-1200.webp" srcset="/img/renovation-640.webp 640w, /img/renovation-1200.webp 1200w, /img/renovation-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A project editor with photos, a title, the works done and a Publish button. Beside it, a list of quote requests, the newest with buttons to reply or call back." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/renovation-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/renovation-detail-800.webp" srcset="/img/renovation-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A project editor with photos, a title, the works done and a Publish button. Beside it, a list of quote requests, the newest with buttons to reply or call back." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">A renovation company · Website</p><h2 style="view-transition-name:t-renovation"><a href="/work/renovation/">Quote requests, and a site they can update themselves</a></h2><p class="piece-sum">Service pages, a project gallery, a form that saves every quote request, and an editor the owners use on their own. Not launched yet.</p></div></li>
+<li class="piece s3" data-g="home" data-n="6" style="--c:var(--tint-3);--p:i-smart-home"><div class="piece-pic mid"><picture class="whole"><source type="image/avif" srcset="/img/smart-home-640.avif 640w, /img/smart-home-1200.avif 1200w, /img/smart-home-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/smart-home-1200.webp" srcset="/img/smart-home-640.webp 640w, /img/smart-home-1200.webp 1200w, /img/smart-home-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A house plan with the lit rooms in amber, a voice command and its answer, a camera view of the gate, a list of plugs and the power used today." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/smart-home-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/smart-home-detail-800.webp" srcset="/img/smart-home-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="A house plan with the lit rooms in amber, a voice command and its answer, a camera view of the gate, a list of plugs and the power used today." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">A family house · Smart home</p><h2 style="view-transition-name:t-smart-home"><a href="/work/smart-home/">A whole house run from one place</a></h2><p class="piece-sum">Lights, TVs, plugs, cameras and voice commands from different brands, set up room by room in one system.</p></div></li>
+<li class="piece s4" data-g="bot" data-n="7" style="--c:var(--tint-2);--p:i-booking"><div class="piece-pic mid"><picture class="whole"><source type="image/avif" srcset="/img/freehour-640.avif 640w, /img/freehour-1200.avif 1200w, /img/freehour-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/freehour-1200.webp" srcset="/img/freehour-640.webp 640w, /img/freehour-1200.webp 1200w, /img/freehour-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The Freehour screen, in Romanian: a chat where a client books a haircut and confirms a reminder, next to the owner&#x27;s week with every booking and its state." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/freehour-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/freehour-detail-800.webp" srcset="/img/freehour-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The Freehour screen, in Romanian: a chat where a client books a haircut and confirms a reminder, next to the owner&#x27;s week with every booking and its state." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">Freehour · Booking bot for a salon or a clinic</p><h2 style="view-transition-name:t-booking"><a href="/work/booking/">Bookings that fill the week on their own</a></h2><p class="piece-sum">Clients book in a Telegram chat, without a call. The bot reminds them the day before and asks them to confirm. The owner sees the whole week on one screen.</p></div></li>
+<li class="piece s2" data-g="bot" data-n="14" style="--c:var(--tint-5);--p:i-football"><div class="piece-pic fade"><picture class="whole"><source type="image/avif" srcset="/img/football-640.avif 640w, /img/football-1200.avif 1200w, /img/football-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/football-1200.webp" srcset="/img/football-640.webp 640w, /img/football-1200.webp 1200w, /img/football-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The football bot, in Romanian. In front, a chat where the bot asks a player to rate a teammate from 1 to 5 and helps the organiser tick who paid in cash. Behind it, the organisers&#x27; panel with the next game and three even teams." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/football-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/football-detail-800.webp" srcset="/img/football-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The football bot, in Romanian. In front, a chat where the bot asks a player to rate a teammate from 1 to 5 and helps the organiser tick who paid in cash. Behind it, the organisers&#x27; panel with the next game and three even teams." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">Football team bot · Telegram bot and web panel</p><h2 style="view-transition-name:t-football"><a href="/work/football/">Even teams for a weekly football match</a></h2><p class="piece-sum">A Telegram bot for a weekly football game. It keeps the list of players, makes even teams and runs anonymous votes.</p></div></li>
+<li class="piece s2" data-g="home" data-n="13" style="--c:var(--tint-6);--p:i-perestroika"><div class="piece-pic fade"><picture class="whole"><source type="image/avif" srcset="/img/perestroika-640.avif 640w, /img/perestroika-1200.avif 1200w, /img/perestroika-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/perestroika-1200.webp" srcset="/img/perestroika-640.webp 640w, /img/perestroika-1200.webp 1200w, /img/perestroika-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The Perestroika container list on a Synology NAS: a search field, filters, and one row per container with its image and labels such as running, stopped and has secrets." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/perestroika-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/perestroika-detail-800.webp" srcset="/img/perestroika-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The Perestroika container list on a Synology NAS: a search field, filters, and one row per container with its image and labels such as running, stopped and has secrets." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">Perestroika · DSM package</p><h2 style="view-transition-name:t-perestroika"><a href="https://labs.morcatt.com/">A docker-compose file for every container <span aria-hidden="true">↗</span></a></h2><p class="piece-sum">Writes a docker-compose.yml for every container on a Synology NAS, even the ones made by hand. It only reads, never changes.</p></div></li>
+<li class="piece s3" data-g="web" data-n="8" style="--c:var(--tint-1);--p:i-quotes"><div class="piece-pic mid"><picture class="whole"><source type="image/avif" srcset="/img/devizo-640.avif 640w, /img/devizo-1200.avif 1200w, /img/devizo-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/devizo-1200.webp" srcset="/img/devizo-640.webp 640w, /img/devizo-1200.webp 1200w, /img/devizo-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The Devizo screen: a quote open with the sizes of a room and the work ticked, next to the page the client gets with every price and the total." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/devizo-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/devizo-detail-800.webp" srcset="/img/devizo-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The Devizo screen: a quote open with the sizes of a room and the work ticked, next to the page the client gets with every price and the total." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">Devizo · Quote builder for a trades business</p><h2 style="view-transition-name:t-quotes"><a href="/work/quotes/">A renovation quote sent the day of the visit</a></h2><p class="piece-sum">Type the sizes of each room, tick the work, send. The client accepts on a clean page, and the list of materials and the crew&#x27;s calendar follow.</p></div></li>
+<li class="piece s3" data-g="web" data-n="9" style="--c:var(--tint-5);--p:i-fleet"><div class="piece-pic fade"><picture class="whole"><source type="image/avif" srcset="/img/hauldesk-640.avif 640w, /img/hauldesk-1200.avif 1200w, /img/hauldesk-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/hauldesk-1200.webp" srcset="/img/hauldesk-640.webp 640w, /img/hauldesk-1200.webp 1200w, /img/hauldesk-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The Hauldesk screen: four numbers for the fleet, revenue by week as bars, and a list of the trucks that need a look." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/hauldesk-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/hauldesk-detail-800.webp" srcset="/img/hauldesk-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The Hauldesk screen: four numbers for the fleet, revenue by week as bars, and a list of the trucks that need a look." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">Hauldesk · Fleet dashboard for a trucking company</p><h2 style="view-transition-name:t-fleet"><a href="/work/fleet/">Which trucks earn and which run empty</a></h2><p class="piece-sum">Revenue per mile, empty miles and late deliveries, for the whole fleet and for every truck. With a dispatch board for the loads of the day and a list of the invoices still unpaid.</p></div></li>
+<li class="piece s4 flip" data-g="web" data-n="10" style="--c:var(--tint-4);--p:i-therapy"><div class="piece-pic mid"><picture class="whole"><source type="image/avif" srcset="/img/tidewell-640.avif 640w, /img/tidewell-1200.avif 1200w, /img/tidewell-1920.avif 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/tidewell-1200.webp" srcset="/img/tidewell-640.webp 640w, /img/tidewell-1200.webp 1200w, /img/tidewell-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="Three Tidewell screens: the website of the practice, a patient&#x27;s next session and the requests waiting at the practice." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/tidewell-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/tidewell-detail-800.webp" srcset="/img/tidewell-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="Three Tidewell screens: the website of the practice, a patient&#x27;s next session and the requests waiting at the practice." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">Tidewell · Website, patient account and dashboard for a therapy practice</p><h2 style="view-transition-name:t-therapy"><a href="/work/therapy/">A practice where patients book without calling</a></h2><p class="piece-sum">One system seen from three sides: the public website, the patient&#x27;s own account and the dashboard of the practice. What happens on one shows on the others.</p></div></li>
+<li class="piece s2 flip" data-g="home" data-n="12" style="--c:var(--tint-1);--p:i-cattport"><div class="piece-pic mid"><picture class="whole"><source type="image/avif" srcset="/img/cattport-640.avif 640w, /img/cattport-1200.avif 1200w, /img/cattport-1600.avif 1600w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/cattport-1200.webp" srcset="/img/cattport-640.webp 640w, /img/cattport-1200.webp 1200w, /img/cattport-1600.webp 1600w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The Cattport editor: a dialog to edit one tile, with its name, local address, domain address, who sees it and a switch to hide it from the DSM menu." width="1200" height="900" loading="lazy" decoding="async"></picture><picture class="close"><source type="image/avif" srcset="/img/cattport-detail-800.avif 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px"><img src="/img/cattport-detail-800.webp" srcset="/img/cattport-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The Cattport editor: a dialog to edit one tile, with its name, local address, domain address, who sees it and a switch to hide it from the DSM menu." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">Cattport · DSM package</p><h2 style="view-transition-name:t-cattport"><a href="https://labs.morcatt.com/">Docker services in the Synology main menu <span aria-hidden="true">↗</span></a></h2><p class="piece-sum">Puts your Docker services and links as tiles in the Synology DSM menu.</p></div></li>
+<li class="piece s2 flip" data-g="site" data-n="11" style="--c:var(--tint-3);--p:i-cattseo"><div class="piece-pic fade"><picture class="whole"><img src="/cattseo/img/overview.webp" alt="The CattSEO overview screen in the WordPress admin, with one tile per language." width="1200" height="800" loading="lazy" decoding="async"></picture><picture class="close"><img src="/img/cattseo-detail-800.webp" srcset="/img/cattseo-detail-800.webp 800w" sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1250px) 66vw, 800px" alt="The CattSEO overview screen in the WordPress admin, with one tile per language." width="800" height="533" loading="lazy" decoding="async"></picture></div><div class="piece-text"><p class="piece-meta">CattSEO · WordPress plugin</p><h2 style="view-transition-name:t-cattseo"><a href="/cattseo/">Many languages, no heavy scripts <span aria-hidden="true">↗</span></a></h2><p class="piece-sum">Makes a WordPress site work in several languages. It translates on the server, from your own dictionary, and adds no scripts by default. Works with WooCommerce.</p></div></li>
 </ul>
-</section>
-<section class="year" aria-labelledby="y2025">
-<h2 id="y2025">2025</h2>
-<ul class="entries">
-<li class="entry" id="medscopex">
-<span class="mark letter" aria-hidden="true">M</span>
-<div>
-<h3>MedScopeX</h3>
-<p class="meta">Machine learning · Flask</p>
-<p>Medical image analysis with a convolutional neural network, and an AI assistant to talk through the results.</p>
-</div>
-</li>
-<li class="entry" id="smart-dictionary">
-<span class="mark letter" aria-hidden="true">S</span>
-<div>
-<h3>Smart dictionary</h3>
-<p class="meta">Web app · Flask</p>
-<p>A Romanian dictionary with meanings, stress marks and pronunciation.</p>
-</div>
-</li>
-</ul>
-</section>
-<!-- work:end -->
-</div>
-
-<section class="wrap contact" id="contact" aria-labelledby="contact-title">
-<h2 id="contact-title">Want something like this?</h2>
-<p>Tell me what you need. For apps, websites and custom work, <a href="https://labs.morcatt.com/services/">Morcatt Labs services</a> has the details.</p>
-<a class="mail" href="mailto:contact@morcatt.com">contact@morcatt.com</a>
-</section>
+<p class="work-ask">Need something like this? <a href="mailto:contact@morcatt.com">contact@morcatt.com</a></p>
 </main>
 
-<footer>
+<footer class="foot">
 <div class="wrap">
-<p>© 2026 Morcatt, Moldova.</p>
 <nav aria-label="Footer">
-<ul>
-<li><a href="https://labs.morcatt.com/">Morcatt Labs</a></li>
-<li><a href="/cattdeck/privacy/">Cattdeck privacy</a></li>
-<li><a href="https://github.com/morcatt-labs">GitHub</a></li>
-</ul>
+<a href="mailto:contact@morcatt.com">contact@morcatt.com</a>
+<a href="https://labs.morcatt.com/">Morcatt Labs</a>
+<a href="/cattseo/">CattSEO</a>
+<a href="/cattdeck/privacy/">Cattdeck privacy</a>
+<a href="/cattdeck/support/">Cattdeck support</a>
 </nav>
 </div>
 </footer>
+
+<script>
+(function () {
+  /* A language picked by hand is remembered, so the next visit opens in it. The words of this
+     script are not in it: they come from the page, which is written once for each language. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.langs a') : null;
+    if (a) try { localStorage.setItem('lang', a.getAttribute('hreflang')); } catch (err) {}
+  });
+
+  var row = document.querySelector('.copy-row');
+  if (row && navigator.clipboard) {
+    var button = row.querySelector('.copy'), said = row.querySelector('.copy-said'), label = button.textContent, timer;
+    row.hidden = false;
+    button.addEventListener('click', function () {
+      navigator.clipboard.writeText('contact@morcatt.com').then(function () {
+        button.textContent = button.getAttribute('data-done');
+        said.textContent = button.getAttribute('data-said');
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          button.textContent = label;
+          said.textContent = '';
+        }, 2000);
+      }, function () {
+        getSelection().selectAllChildren(document.querySelector('.mail'));
+      });
+    });
+  }
+
+  /* The dial follows the page: each link that points into this page is a stop, and the stop of
+     the part on screen stands under the green point. */
+  (function () {
+    var dial = document.querySelector('.top'), links = dial ? [].slice.call(dial.querySelectorAll('nav a')) : [];
+    var parts = links.map(function (a) {
+      var id = a.getAttribute('href');
+      return id.charAt(0) === '#' ? document.getElementById(id.slice(1)) : null;
+    }).filter(Boolean);
+    if (parts.length < 4) return;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fill = document.createElement('span'), tops = [], line = 0, now = -1, held = -1, last = '', queued = false, timer;
+    /* The name in the hub gets a second word, "Home", to turn into when the Home stop is out of sight */
+    var brand = dial.querySelector('.brand'), name = brand.querySelector('span'), word = document.createElement('span'), back = document.createElement('span');
+    word.className = 'word';
+    back.textContent = brand.getAttribute('data-home');
+    brand.replaceChild(word, name);
+    word.appendChild(name);
+    word.appendChild(back);
+    brand.setAttribute('aria-label', brand.getAttribute('data-label'));
+    fill.className = 'dial-fill';
+    fill.setAttribute('aria-hidden', 'true');
+    dial.insertBefore(fill, dial.firstChild);
+    links.forEach(function (a, i) { a.style.setProperty('--i', i); });
+    dial.classList.add('live');
+
+    function measure() {
+      var y = scrollY, end = document.documentElement.scrollHeight - innerHeight;
+      line = innerHeight * .4;
+      brand.style.setProperty('--shift', (name.offsetWidth - back.offsetWidth) / 2 + 'px');
+      tops = parts.map(function (el, i) {
+        return i ? Math.min(el.getBoundingClientRect().top + y, end + line - (parts.length - 1 - i)) : -1;
+      });
+      draw();
+    }
+    function draw() {
+      queued = false;
+      var y = scrollY + line, c = 0, p, t;
+      while (c < tops.length - 1 && tops[c + 1] <= y) c++;
+      p = c;
+      /* The ring rests on a stop for the first part of a section, then runs to the next one
+         and lands on it at full speed, like a ratchet */
+      if (!calm && c < tops.length - 1) {
+        t = Math.max(0, ((y - tops[c]) / (tops[c + 1] - tops[c]) - .4) / .6);
+        p = c + t * t;
+      }
+      if (held > -1) p = held;
+      p = p.toFixed(3);
+      if (p !== last) {
+        last = p;
+        dial.style.setProperty('--p', p);
+        links.forEach(function (a, i) { a.classList.toggle('far', Math.abs(i - p) > 1.5); });
+        brand.classList.toggle('home', p > 1.5);
+      }
+      if (c !== now) {
+        if (now > -1) {
+          links[now].removeAttribute('aria-current');
+          if (!calm) {
+            dial.classList.remove('click');
+            void dial.offsetWidth;
+            dial.classList.add('click');
+            clearTimeout(timer);
+            timer = setTimeout(function () { dial.classList.remove('click'); }, 300);
+          }
+        }
+        links[c].setAttribute('aria-current', 'location');
+        now = c;
+      }
+    }
+    function ask() {
+      if (!queued) { queued = true; requestAnimationFrame(draw); }
+    }
+    /* A stop reached with the keyboard turns to the top, so the focused link is never out of sight */
+    dial.addEventListener('focusin', function (e) {
+      var i = links.indexOf(e.target);
+      held = i > -1 && e.target.matches(':focus-visible') ? i : -1;
+      ask();
+    });
+    dial.addEventListener('focusout', function () { held = -1; ask(); });
+    /* On this page the mark goes to the top without loading the page again */
+    brand.addEventListener('click', function (e) {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      scrollTo(0, 0);
+      history.replaceState(null, '', location.pathname);
+    });
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', measure);
+    addEventListener('load', measure);
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+    measure();
+  })();
+
+  if (!matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+  var hero = document.querySelector('.hero'), scene = document.querySelector('.scene');
+  if (hero && scene) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      scene.style.setProperty('--mx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3));
+      scene.style.setProperty('--my', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3));
+    });
+    hero.addEventListener('pointerleave', function () {
+      scene.style.removeProperty('--mx');
+      scene.style.removeProperty('--my');
+    });
+  }
+  function follow(lists, item) {
+    document.querySelectorAll(lists).forEach(function (list) {
+      list.addEventListener('pointermove', function (e) {
+        var el = e.target.closest(item);
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--px', Math.round(e.clientX - r.left) + 'px');
+        el.style.setProperty('--py', Math.round(e.clientY - r.top) + 'px');
+        el.style.setProperty('--tx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3));
+        el.style.setProperty('--ty', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3));
+      });
+    });
+  }
+  follow('.cards', '.card');
+  follow('.rules, .index', 'li');
+
+  var trail = document.createElement('div'), bits = [], next = 0, lastX = 0, lastY = 0;
+  trail.className = 'trail';
+  trail.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(trail);
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (dx * dx + dy * dy < 400) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    var bit = bits[next];
+    if (!bit) {
+      bit = bits[next] = document.createElement('span');
+      trail.appendChild(bit);
+    }
+    next = (next + 1) % 32;
+    bit.textContent = Math.random() < .5 ? '0' : '1';
+    bit.style.left = lastX + 'px';
+    bit.style.top = lastY + 'px';
+    bit.className = bit.className === 'a' ? 'b' : 'a';
+  }, { passive: true });
+})();
+</script>
+<script>
+(function () {
+  var box = document.querySelector('.sift'), wall = document.querySelector('.wall'), said = document.querySelector('.sift-said');
+  if (!box || !wall) return;
+  var all = [].slice.call(wall.children).sort(function (a, b) { return a.getAttribute('data-n') - b.getAttribute('data-n'); });
+  function lay(group) {
+    var big = [], small = [], out = [], turn = 0, flip = false, side;
+    function put(piece, size) {
+      piece.className = piece.className.replace(/ (s\d|tall|flip|last)(?= |$)/g, '') + ' ' + size;
+      out.push(piece);
+    }
+    function few() { return small.length ? small.shift() : big.pop(); }
+    all.forEach(function (piece) {
+      var on = !group || piece.getAttribute('data-g') === group;
+      piece.hidden = !on;
+      if (on) (piece.hasAttribute('data-small') ? small : big).push(piece);
+    });
+    if (!group && big.length) put(big.shift(), 's6');
+    while (big.length || small.length) {
+      if (!big.length) {
+        if (small.length === 1) put(small.shift(), 's6');
+        else if (small.length === 2 || small.length === 4) { put(small.shift(), 's3'); put(small.shift(), 's3'); }
+        else { put(small.shift(), 's2'); put(small.shift(), 's2'); put(small.shift(), 's2 last'); }
+      } else if (big.length + small.length >= 3 && (turn % 2 === 0 || big.length === 1)) {
+        side = flip ? ' flip' : '';
+        flip = !flip;
+        put(big.shift(), 's4' + side); put(few(), 's2' + side); put(few(), 's2' + side);
+      } else if (big.length >= 2) { put(big.shift(), 's3'); put(big.shift(), 's3'); }
+      else if (small.length === 1) { put(big.shift(), 's4'); put(small.shift(), 's2 tall'); }
+      else put(big.shift(), 's6');
+      turn++;
+    }
+    out.forEach(function (piece) { wall.appendChild(piece); });
+  }
+  box.addEventListener('change', function (event) {
+    var top;
+    lay(event.target.value);
+    said.textContent = said.getAttribute('data-say') + ' ' + event.target.nextElementSibling.textContent + '.';
+    top = wall.getBoundingClientRect().top;
+    if (top < 0) window.scrollTo(0, window.pageYOffset + top - 96);
+  });
+})();
+</script>
 </body>
 </html>

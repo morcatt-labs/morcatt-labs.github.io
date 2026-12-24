@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hauldesk, a fleet dashboard for a trucking company | Morcatt</title>
+<meta name="description" content="For a trucking company: revenue per mile, empty miles and late deliveries, for the whole fleet and for every truck.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14161a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morcatt">
+<meta property="og:title" content="Hauldesk, a fleet dashboard for a trucking company | Morcatt">
+<meta property="og:description" content="For a trucking company: revenue per mile, empty miles and late deliveries, for the whole fleet and for every truck.">
+<meta property="og:image" content="https://morcatt.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Morcatt: software that keeps your business running quietly.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/apps.css">
+</head>
+<body class="app-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/"><svg width="22" height="18" viewBox="16 22 68 56" aria-hidden="true"><path d="M16 22h19l28 27H44z"/><path class="fold" d="M44 51h19L35 78H16z"/><rect class="cur" x="57" y="67" width="27" height="11"/></svg><span>Morcatt</span></a>
+<nav aria-label="Main">
+<a href="/work/fleet/">The project</a>
+<a href="/work/">Work</a>
+</nav>
+</div>
+</header>
+
+<main id="main" class="app-wrap">
+<div class="app-intro">
+<p class="app-kind">Fleet dashboard for a trucking company</p>
+<h1>Hauldesk</h1>
+<p class="app-lead">Pick a period and a terminal and every number follows: revenue, revenue per mile, empty miles and deliveries on time. Switch to Dispatch to give today's loads to trucks: each choice shows the empty miles it costs and whether the driver still has the hours. Billing follows the money after delivery. The fleet is a sample of twelve trucks. Nothing you do here is saved or sent.</p>
+<noscript><p class="app-lead">This page needs JavaScript to respond. <a href="/work/fleet/">Read about the project</a>.</p></noscript>
+</div>
+
+<div class="app ops" id="app" hidden>
+<form class="filters" id="filters">
+<fieldset>
+<legend class="legend">View</legend>
+<div class="chips">
+<label><input type="radio" name="view" value="overview" checked><span>Overview</span></label>
+<label><input type="radio" name="view" value="dispatch"><span>Dispatch</span></label>
+<label><input type="radio" name="view" value="billing"><span>Billing</span></label>
+</div>
+</fieldset>
+<fieldset id="period-set">
+<legend class="legend">Period</legend>
+<div class="chips">
+<label><input type="radio" name="period" value="4" checked><span>Last 4 weeks</span></label>
+<label><input type="radio" name="period" value="8"><span>Last 8 weeks</span></label>
+<label><input type="radio" name="period" value="12"><span>Last 12 weeks</span></label>
+</div>
+</fieldset>
+<fieldset>
+<legend class="legend">Terminal</legend>
+<div class="chips">
+<label><input type="radio" name="terminal" value="" checked><span>All</span></label>
+<label><input type="radio" name="terminal" value="Chicago"><span>Chicago</span></label>
+<label><input type="radio" name="terminal" value="Dallas"><span>Dallas</span></label>
+<label><input type="radio" name="terminal" value="Atlanta"><span>Atlanta</span></label>
+</div>
+</fieldset>
+</form>
+
+<p class="status" id="status" role="status"></p>
+
+<div class="ops-part" id="overview">
+<ul class="kpis" id="kpis"></ul>
+
+<div class="app-cols fleet-cols">
+<section class="panel" aria-labelledby="rev-title">
+<div class="panel-head">
+<h2 id="rev-title">Revenue by week</h2>
+<button class="btn quiet" type="button" id="as-table" aria-expanded="false" aria-controls="rev-table">Show as table</button>
+</div>
+<p class="plot-read" id="read" role="status"></p>
+<div class="plot" id="plot" tabindex="0" role="group" aria-label="Revenue by week, as bars. Use the left and right arrow keys to read each week.">
+<div class="plot-area">
+<div class="plot-grid" id="grid" aria-hidden="true"></div>
+<div class="plot-cols" id="cols"></div>
+</div>
+</div>
+<ul class="keys" aria-hidden="true">
+<li><span class="key in"></span>In the period</li>
+<li><span class="key"></span>Earlier weeks</li>
+</ul>
+<div class="scroll" id="rev-table" hidden>
+<table class="fleet">
+<caption class="copy-said">Revenue by week</caption>
+<thead><tr><th scope="col">Week of</th><th scope="col">Revenue</th><th scope="col">Loads</th><th scope="col">In the period</th></tr></thead>
+<tbody id="rev-rows"></tbody>
+</table>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="look-title">
+<div class="panel-head"><h2 id="look-title">Needs a look</h2><small>Worked out from the loads</small></div>
+<ul class="look" id="look"></ul>
+</section>
+</div>
+
+<section class="panel" aria-labelledby="trucks-title">
+<div class="panel-head"><h2 id="trucks-title">Trucks</h2><small>Press a column name to sort<span class="swipe">. Swipe sideways for every column</span></small></div>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="trucks-title">
+<table class="fleet trucks" id="trucks">
+<thead><tr id="trucks-head"></tr></thead>
+<tbody id="trucks-rows"></tbody>
+</table>
+</div>
+</section>
+</div>
+
+<div class="ops-part" id="dispatch" hidden>
+<ul class="kpis" id="week"></ul>
+<div class="board loads">
+<section class="lane" aria-labelledby="t-open"><h2 id="t-open">Waiting for a truck <span id="n-open"></span></h2><ul id="lane-open"></ul></section>
+<section class="lane" aria-labelledby="t-assigned"><h2 id="t-assigned">Assigned <span id="n-assigned"></span></h2><ul id="lane-assigned"></ul></section>
+<section class="lane" aria-labelledby="t-road"><h2 id="t-road">On the road <span id="n-road"></span></h2><ul id="lane-road"></ul></section>
+<section class="lane" aria-labelledby="t-done"><h2 id="t-done">Delivered <span id="n-done"></span></h2><ul id="lane-done"></ul></section>
+</div>
+</div>
+
+<div class="ops-part" id="billing" hidden>
+<ul class="kpis" id="cash"></ul>
+<section class="panel" aria-labelledby="bill-title">
+<div class="panel-head"><h2 id="bill-title">Invoices</h2><small>An invoice goes out when the proof of delivery comes in<span class="swipe">. Swipe sideways for every column</span></small></div>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="bill-title">
+<table class="fleet bills">
+<thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Load</th><th scope="col" class="num">Amount</th><th scope="col">Sent</th><th scope="col">Status</th><th scope="col"><span class="copy-said">Next step</span></th></tr></thead>
+<tbody id="bill-rows"></tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+
+<p class="app-foot">Need a dashboard like this for your business? Write to <a href="mailto:contact@morcatt.com">contact@morcatt.com</a>.</p>
+</main>
+
+<script>
+(function () {
+  var WEEKS = 24, SHOWN = 12;
+  var trucks = [
+    { id: 101, who: 'Mike R.', at: 'Chicago', empty: .09, late: .04 },
+    { id: 102, who: 'Andrei L.', at: 'Chicago', empty: .12, late: .05 },
+    { id: 103, who: 'Darnell W.', at: 'Chicago', empty: .10, late: .03 },
+    { id: 104, who: 'Luis G.', at: 'Chicago', empty: .13, late: .22 },
+    { id: 105, who: 'James T.', at: 'Dallas', empty: .08, late: .04 },
+    { id: 106, who: 'Sergiu B.', at: 'Dallas', empty: .11, late: .05 },
+    { id: 107, who: 'Carlos M.', at: 'Dallas', empty: .14, late: .05 },
+    { id: 108, who: 'Vasile M.', at: 'Dallas', empty: .30, late: .05 },
+    { id: 109, who: 'Tom H.', at: 'Atlanta', empty: .10, late: .03 },
+    { id: 110, who: 'Ion C.', at: 'Atlanta', empty: .12, late: .05 },
+    { id: 111, who: 'Victor P.', at: 'Atlanta', empty: .09, late: .04, idle: 2 },
+    { id: 112, who: 'Dan S.', at: 'Atlanta', empty: .15, late: .05 }
+  ];
+
+  // The sample loads: the same every time, so the numbers do not jump between visits.
+  var seed = 1606;
+  function rnd() {
+    seed = (seed + 0x6D2B79F5) | 0;
+    var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  // cell[week][truck], week 0 is the latest full week
+  var cell = [];
+  (function () {
+    var w, t, n, k, truck, loaded, sum;
+    for (w = 0; w < WEEKS; w += 1) {
+      cell[w] = [];
+      for (t = 0; t < trucks.length; t += 1) {
+        truck = trucks[t];
+        sum = { loads: 0, loaded: 0, empty: 0, revenue: 0, late: 0 };
+        n = truck.idle === w ? 0 : 3 + Math.floor(rnd() * 3);
+        for (k = 0; k < n; k += 1) {
+          loaded = Math.round(380 + rnd() * 640);
+          sum.loads += 1;
+          sum.loaded += loaded;
+          sum.empty += Math.round(loaded * Math.max(.02, truck.empty + (rnd() - .5) * .08));
+          sum.revenue += Math.round(loaded * (2.2 + rnd() * .7 - w * .008));
+          if (rnd() < truck.late) sum.late += 1;
+        }
+        cell[w][t] = sum;
+      }
+    }
+  })();
+
+  var monday = (function () {
+    var d = new Date();
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 7);
+    return d;
+  })();
+  function weekName(w) {
+    var d = new Date(monday);
+    d.setDate(d.getDate() - 7 * w);
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function whole(n) { return Math.round(n).toLocaleString('en-US'); }
+  function money(n) { return '$' + whole(n); }
+  function short(n) {
+    if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+    if (n >= 1e4) return '$' + (n / 1e3).toFixed(1) + 'K';
+    return money(n);
+  }
+  function share(part, all) { return all ? part / all * 100 : 0; }
+  function pct(n) { return Math.round(n) + '%'; }
+
+  function total(from, to, pick) {
+    var sum = { loads: 0, loaded: 0, empty: 0, revenue: 0, late: 0 }, w, t, c;
+    for (w = from; w < to; w += 1) {
+      for (t = 0; t < trucks.length; t += 1) {
+        if (!pick(trucks[t])) continue;
+        c = cell[w][t];
+        sum.loads += c.loads; sum.loaded += c.loaded; sum.empty += c.empty; sum.revenue += c.revenue; sum.late += c.late;
+      }
+    }
+    sum.miles = sum.loaded + sum.empty;
+    sum.perMile = sum.miles ? sum.revenue / sum.miles : 0;
+    sum.emptyPct = share(sum.empty, sum.miles);
+    sum.onTime = share(sum.loads - sum.late, sum.loads);
+    return sum;
+  }
+
+  var state = { period: 4, terminal: '', sort: 'id', down: false, at: 0 };
+  function inScope(truck) { return !state.terminal || truck.at === state.terminal; }
+
+  // The four numbers on top, each against the same number of weeks before
+  function drawKpis(now, before) {
+    var span = 'the ' + state.period + ' weeks before';
+    var list = [
+      ['Revenue', short(now.revenue), share(now.revenue - before.revenue, before.revenue), '%', true],
+      ['Revenue per mile', '$' + now.perMile.toFixed(2), share(now.perMile - before.perMile, before.perMile), '%', true],
+      ['Empty miles', pct(now.emptyPct), now.emptyPct - before.emptyPct, ' pts', false],
+      ['Deliveries on time', pct(now.onTime), now.onTime - before.onTime, ' pts', true]
+    ];
+    $('kpis').textContent = '';
+    list.forEach(function (k) {
+      var li = el('li', 'kpi'), move = k[2], flat = Math.abs(move) < .05, good = (move > 0) === k[4], delta;
+      li.appendChild(el('p', 'kpi-name', k[0]));
+      li.appendChild(el('p', 'kpi-value', k[1]));
+      delta = el('p', 'kpi-delta');
+      if (flat) {
+        delta.appendChild(el('span', '', 'Same as ' + span));
+      } else {
+        delta.appendChild(el('b', good ? 'delta good' : 'delta bad', (move > 0 ? '↑ ' : '↓ ') + Math.abs(move).toFixed(1) + k[3]));
+        delta.appendChild(el('span', 'copy-said', good ? ', better' : ', worse'));
+        delta.appendChild(el('span', '', ' vs ' + span));
+      }
+      li.appendChild(delta);
+      $('kpis').appendChild(li);
+    });
+  }
+
+  // The bars: twelve weeks, the ones in the period in green
+  var weeks = [];
+  function drawPlot() {
+    var top = 0, step, lines, i, w, sum, col, bar, name, val;
+    weeks = [];
+    for (w = SHOWN - 1; w >= 0; w -= 1) {
+      sum = total(w, w + 1, inScope);
+      weeks.push({ w: w, name: weekName(w), revenue: sum.revenue, loads: sum.loads, on: w < state.period });
+      top = Math.max(top, sum.revenue);
+    }
+    step = [2e3, 5e3, 1e4, 2e4, 2.5e4, 5e4, 1e5].filter(function (s) { return Math.ceil(top * 1.1 / s) <= 5; })[0] || 2e5;
+    lines = Math.max(1, Math.ceil(top * 1.1 / step));
+    $('grid').textContent = '';
+    for (i = 0; i <= lines; i += 1) {
+      var line = el('span');
+      line.style.bottom = (i / lines * 100) + '%';
+      line.appendChild(el('i', '', i ? '$' + (i * step / 1e3) + 'K' : '$0'));
+      $('grid').appendChild(line);
+    }
+    $('cols').textContent = '';
+    weeks.forEach(function (week, n) {
+      col = el('div', week.on ? 'plot-col in' : 'plot-col');
+      bar = el('span', 'plot-bar');
+      bar.style.height = (week.revenue / (lines * step) * 100) + '%';
+      col.appendChild(bar);
+      if (week.w === 0) {
+        val = el('span', 'plot-val', short(week.revenue));
+        val.style.bottom = bar.style.height;
+        col.appendChild(val);
+      }
+      name = el('span', 'plot-x' + (n % 2 ? ' lbl-a' : '') + (n % 3 === 2 ? ' lbl-b' : ''), week.name);
+      col.appendChild(name);
+      col.addEventListener('pointerenter', function () { read(n); });
+      col.addEventListener('pointerdown', function () { read(n); });
+      $('cols').appendChild(col);
+    });
+    $('rev-rows').textContent = '';
+    weeks.forEach(function (week) {
+      var tr = el('tr');
+      tr.appendChild(el('th', '', week.name)).scope = 'row';
+      tr.appendChild(el('td', '', money(week.revenue)));
+      tr.appendChild(el('td', '', week.loads));
+      tr.appendChild(el('td', '', week.on ? 'Yes' : 'No'));
+      $('rev-rows').appendChild(tr);
+    });
+    read(weeks.length - 1);
+  }
+  function read(n) {
+    var week = weeks[n], cols = $('cols').children, i;
+    state.at = n;
+    for (i = 0; i < cols.length; i += 1) cols[i].classList.toggle('at', i === n);
+    $('read').textContent = '';
+    $('read').appendChild(el('b', '', money(week.revenue)));
+    $('read').appendChild(document.createTextNode(' in the week of ' + week.name + ', from ' + week.loads + (week.loads === 1 ? ' load' : ' loads')));
+  }
+  $('plot').addEventListener('keydown', function (event) {
+    var to = { ArrowLeft: state.at - 1, ArrowRight: state.at + 1, Home: 0, End: weeks.length - 1 }[event.key];
+    if (to == null) return;
+    event.preventDefault();
+    read(Math.max(0, Math.min(weeks.length - 1, to)));
+  });
+  $('plot').addEventListener('pointerleave', function () { read(weeks.length - 1); });
+  $('as-table').addEventListener('click', function () {
+    var open = $('rev-table').hidden;
+    $('rev-table').hidden = !open;
+    this.setAttribute('aria-expanded', open);
+    this.textContent = open ? 'Hide the table' : 'Show as table';
+  });
+
+  // One line for each truck that stands out in the period
+  function drawLook(rows, fleet) {
+    var found = [], w;
+    rows.forEach(function (row) {
+      var name = 'Truck ' + row.truck.id + ', ' + row.truck.who;
+      if (row.emptyPct >= 20) found.push([name, pct(row.emptyPct) + ' of its miles were empty. The fleet is at ' + pct(fleet.emptyPct) + '.']);
+      if (row.loads >= 5 && row.onTime < 85) found.push([name, row.late + ' of ' + row.loads + ' deliveries were late.']);
+      for (w = 0; w < state.period; w += 1) {
+        if (!cell[w][row.index].loads) found.push([name, 'No loads in the week of ' + weekName(w) + '.']);
+      }
+    });
+    care.forEach(function (c) {
+      var truck = trucks.filter(function (t) { return t.id === c[0]; })[0];
+      if (inScope(truck)) found.push(['Truck ' + truck.id + ', ' + truck.who, c[1]]);
+    });
+    $('look').textContent = '';
+    if (!found.length) $('look').appendChild(el('li', 'none', 'Nothing stands out in this period.'));
+    found.forEach(function (item) {
+      var li = el('li');
+      li.appendChild(el('b', '', item[0]));
+      li.appendChild(el('span', '', item[1]));
+      $('look').appendChild(li);
+    });
+  }
+
+  var columns = [
+    ['id', 'Truck'], ['who', 'Driver'], ['at', 'Terminal'], ['loads', 'Loads', 1], ['miles', 'Miles', 1],
+    ['revenue', 'Revenue', 1], ['perMile', 'Per mile', 1], ['emptyPct', 'Empty miles', 1], ['onTime', 'On time', 1]
+  ];
+  function drawHead() {
+    $('trucks-head').textContent = '';
+    columns.forEach(function (c) {
+      var th = el('th', c[2] ? 'num' : ''), b = el('button', 'sort', c[1]);
+      th.scope = 'col';
+      b.type = 'button';
+      if (state.sort === c[0]) {
+        th.setAttribute('aria-sort', state.down ? 'descending' : 'ascending');
+        b.appendChild(el('span', '', state.down ? '↓' : '↑')).setAttribute('aria-hidden', 'true');
+      }
+      b.addEventListener('click', function () {
+        state.down = state.sort === c[0] ? !state.down : !!c[2];
+        state.sort = c[0];
+        drawTrucks(lastRows);
+        $('trucks-head').children[columns.indexOf(c)].firstChild.focus();
+      });
+      th.appendChild(b);
+      $('trucks-head').appendChild(th);
+    });
+  }
+  // From the shop and from the drivers' papers
+  var care = [[103, 'Trailer inspection is due this week.'], [106, 'Oil service is due in 600 miles.'], [110, 'The driver\'s medical card expires in 9 days.']];
+  var lastRows = [];
+  function drawTrucks(rows) {
+    var key = state.sort, flip = state.down ? -1 : 1;
+    lastRows = rows;
+    drawHead();
+    rows = rows.slice().sort(function (a, b) {
+      var x = key in a ? a[key] : a.truck[key], y = key in b ? b[key] : b.truck[key];
+      return (x < y ? -1 : x > y ? 1 : a.truck.id - b.truck.id) * flip;
+    });
+    $('trucks-rows').textContent = '';
+    rows.forEach(function (row) {
+      var tr = el('tr'), high = row.emptyPct >= 20, td, meter, fill;
+      tr.appendChild(el('th', '', row.truck.id)).scope = 'row';
+      tr.appendChild(el('td', '', row.truck.who));
+      tr.appendChild(el('td', 'dim', row.truck.at));
+      tr.appendChild(el('td', 'num', row.loads));
+      tr.appendChild(el('td', 'num', whole(row.miles)));
+      tr.appendChild(el('td', 'num', money(row.revenue)));
+      tr.appendChild(el('td', 'num', '$' + row.perMile.toFixed(2)));
+      td = el('td', 'num');
+      meter = el('span', high ? 'meter high' : 'meter');
+      fill = el('span');
+      fill.style.width = Math.min(100, row.emptyPct / 30 * 100) + '%';
+      meter.appendChild(fill);
+      meter.setAttribute('aria-hidden', 'true');
+      if (high) td.appendChild(el('span', 'low', 'High'));
+      td.appendChild(meter);
+      td.appendChild(el('span', 'meter-n', pct(row.emptyPct)));
+      tr.appendChild(td);
+      td = el('td', 'num');
+      if (row.loads >= 5 && row.onTime < 85) td.appendChild(el('span', 'low', 'Low'));
+      td.appendChild(document.createTextNode(pct(row.onTime)));
+      tr.appendChild(td);
+      $('trucks-rows').appendChild(tr);
+    });
+  }
+
+  // Dispatch: today's loads, and the truck each one goes to
+  var place = {
+    Chicago: [41.88, -87.63], Milwaukee: [43.04, -87.91], Indianapolis: [39.77, -86.16], Columbus: [39.96, -83.00],
+    Detroit: [42.33, -83.05], 'St. Louis': [38.63, -90.20], Louisville: [38.25, -85.76],
+    Dallas: [32.78, -96.80], Houston: [29.76, -95.37], 'San Antonio': [29.42, -98.49], 'Oklahoma City': [35.47, -97.52],
+    Memphis: [35.15, -90.05],
+    Atlanta: [33.75, -84.39], Nashville: [36.16, -86.78], Charlotte: [35.23, -80.84], Birmingham: [33.52, -86.80],
+    Jacksonville: [30.33, -81.66], Savannah: [32.08, -81.09]
+  };
+  // Road miles, close enough for a sample: the straight line between two cities plus 18%
+  function road(a, b) {
+    if (a === b) return 0;
+    var p = place[a], q = place[b], rad = Math.PI / 180;
+    var x = Math.sin((q[0] - p[0]) * rad / 2), y = Math.sin((q[1] - p[1]) * rad / 2);
+    var h = x * x + Math.cos(p[0] * rad) * Math.cos(q[0] * rad) * y * y;
+    return Math.round(3959 * 2 * Math.asin(Math.sqrt(h)) * 1.18);
+  }
+  // What each load carries, for whom, and when it has to be there. The last number is minutes behind schedule.
+  var cargo = {
+    5101: ['Auto parts', 38000, 'Lumen Auto Parts', '12:30 PM'], 5102: ['Paper rolls', 42000, 'Harlow Paper', '2:00 PM'],
+    5103: ['Canned food', 40500, 'Kettle Ridge Foods', '6:00 PM'], 5104: ['Auto parts', 31000, 'Lumen Auto Parts', '6:30 PM'],
+    5105: ['Building supply', 44000, 'Tallpine Supply', '9:00 PM'], 5106: ['Bottled water', 43500, 'Kettle Ridge Foods', '12:00 PM'],
+    5107: ['Furniture', 18000, 'Northgate Brokerage', '6:30 PM'], 5108: ['Building supply', 41000, 'Tallpine Supply', '1:30 PM'],
+    5109: ['Empty pallets', 9000, 'Northgate Brokerage', '8:30 PM'], 5110: ['Canned food', 39000, 'Kettle Ridge Foods', '9:30 PM'],
+    5111: ['Paper rolls', 41500, 'Harlow Paper', '12:30 PM'], 5112: ['Furniture', 16500, 'Northgate Brokerage', '2:00 PM'],
+    5113: ['Fresh produce', 36000, 'Sable Creek Produce', '5:30 PM', 45], 5114: ['Auto parts', 28000, 'Lumen Auto Parts', '8:00 PM'],
+    5115: ['Fresh produce', 34000, 'Sable Creek Produce', '9:30 PM']
+  };
+  var loads = [
+    [5101, 'Chicago', 'Chicago', 'Columbus', 2.45, '5:30 AM', 'done', 101],
+    [5102, 'Chicago', 'Milwaukee', 'Indianapolis', 2.6, '7:00 AM', 'road', 102],
+    [5103, 'Chicago', 'Chicago', 'St. Louis', 2.3, '11:00 AM', 'assigned', 103],
+    [5104, 'Chicago', 'Columbus', 'Detroit', 2.7, '1:30 PM', 'open'],
+    [5105, 'Chicago', 'Chicago', 'Louisville', 2.4, '2:00 PM', 'open'],
+    [5106, 'Dallas', 'Dallas', 'Houston', 2.55, '6:00 AM', 'done', 105],
+    [5107, 'Dallas', 'Houston', 'San Antonio', 2.8, '1:00 PM', 'open'],
+    [5108, 'Dallas', 'Dallas', 'Oklahoma City', 2.35, '8:30 AM', 'road', 106],
+    [5109, 'Dallas', 'Oklahoma City', 'Dallas', 2.5, '3:30 PM', 'open'],
+    [5110, 'Dallas', 'Dallas', 'Memphis', 2.65, '11:30 AM', 'assigned', 107],
+    [5111, 'Atlanta', 'Atlanta', 'Nashville', 2.4, '6:30 AM', 'done', 109],
+    [5112, 'Atlanta', 'Atlanta', 'Charlotte', 2.75, '8:00 AM', 'road', 110],
+    [5113, 'Atlanta', 'Birmingham', 'Jacksonville', 2.55, '9:00 AM', 'road', 111],
+    [5114, 'Atlanta', 'Nashville', 'Atlanta', 2.3, '2:30 PM', 'open'],
+    [5115, 'Atlanta', 'Savannah', 'Atlanta', 2.6, '4:00 PM', 'open']
+  ].map(function (l) {
+    var miles = road(l[2], l[3]);
+    var load = { id: l[0], at: l[1], from: l[2], to: l[3], miles: miles, pay: Math.round(miles * l[4] / 5) * 5, day: l[5], lane: l[6], truck: null, dead: 0 };
+    var more = cargo[load.id];
+    load.what = more[0]; load.lb = more[1]; load.who = more[2]; load.by = more[3]; load.slip = more[4] || 0; load.pod = load.id === 5101;
+    trucks.forEach(function (truck) {
+      if (!truck.where) truck.where = truck.at;
+      if (truck.id !== l[7]) return;
+      load.truck = truck;
+      load.dead = road(truck.where, load.from);
+      if (load.lane === 'done') truck.where = load.to;
+    });
+    return load;
+  });
+  var lanes = ['open', 'assigned', 'road', 'done'];
+  // A driver may drive 11 hours in a day. What is left today, after the loads already given to the truck, at 50 miles an hour.
+  var LIMIT = 11, SPEED = 50;
+  function hoursLeft(truck) {
+    var used = 0;
+    loads.forEach(function (l) { if (l.truck === truck) used += (l.dead + l.miles) / SPEED; });
+    return Math.max(0, LIMIT - used);
+  }
+  function hm(h) {
+    var m = Math.round(h * 60 / 5) * 5;
+    return Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '');
+  }
+  var nobody = { open: 'Every load has a truck.', assigned: 'Nothing is waiting for pickup.', road: 'No truck is on the road.', done: 'Nothing delivered yet.' };
+  function many(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
+  function busy(truck) {
+    return loads.some(function (l) { return l.truck === truck && (l.lane === 'assigned' || l.lane === 'road'); });
+  }
+  // The free trucks of the load's terminal, the closest to the pickup first
+  function freeFor(load) {
+    return trucks.filter(function (t) { return t.at === load.at && !busy(t); })
+      .map(function (t) {
+        var dead = road(t.where, load.from), need = (dead + load.miles) / SPEED, left = hoursLeft(t);
+        return { truck: t, dead: dead, need: need, left: left, short: need > left };
+      })
+      .sort(function (a, b) { return a.short - b.short || a.dead - b.dead || a.truck.id - b.truck.id; });
+  }
+  function onBoard() { return loads.filter(function (l) { return !state.terminal || l.at === state.terminal; }); }
+  function boardLine() {
+    var mine = onBoard(), open = mine.filter(function (l) { return l.lane === 'open'; }).length;
+    return 'Today, ' + (state.terminal ? 'the ' + state.terminal + ' terminal' : 'all terminals') + ': ' + many(mine.length, 'load') + ', ' +
+      open + ' waiting for a truck.';
+  }
+  function move(load, to, said) {
+    load.lane = to;
+    drawBoard();
+    $('status').textContent = said;
+    var card = $('load-' + load.id), first = card.querySelector('select, button');
+    if (!first) card.setAttribute('role', 'group');
+    (first || card).focus();
+  }
+  function act(text, quiet, run) {
+    var b = el('button', quiet ? 'btn quiet' : 'btn', text);
+    b.type = 'button';
+    b.addEventListener('click', run);
+    return b;
+  }
+  function card(load) {
+    var li = el('li', 'load'), h = el('h3'), facts = el('p', 'load-facts'), free, field, label, select, hint, row, wrong, eta;
+    li.id = 'load-' + load.id;
+    li.tabIndex = -1;
+    h.appendChild(document.createTextNode(load.from));
+    h.appendChild(el('span', '', ' → ')).setAttribute('aria-hidden', 'true');
+    h.appendChild(el('span', 'copy-said', ' to '));
+    h.appendChild(document.createTextNode(load.to));
+    li.appendChild(h);
+    facts.appendChild(el('span', '', 'Load ' + load.id + ', pickup ' + load.day));
+    facts.appendChild(el('b', '', whole(load.miles) + ' mi, ' + money(load.pay)));
+    li.appendChild(facts);
+    li.appendChild(el('p', 'dim', load.what + ', ' + whole(load.lb) + ' lb, for ' + load.who + '. Deliver by ' + load.by + '.'));
+    if (load.truck) {
+      li.appendChild(el('p', 'load-truck', 'Truck ' + load.truck.id + ', ' + load.truck.who));
+      li.appendChild(el('p', 'dim', load.dead ? whole(load.dead) + ' empty miles to the pickup' : 'No empty miles to the pickup'));
+    }
+    if (load.lane === 'open') {
+      free = freeFor(load);
+      if (!free.length) {
+        li.appendChild(el('p', 'dim', 'No free truck in ' + load.at + '. Deliver a load first.'));
+      } else {
+        field = el('div', 'field');
+        label = el('label', '', 'Give to');
+        select = el('select');
+        select.id = 'pick-' + load.id;
+        label.htmlFor = select.id;
+        free.forEach(function (f) {
+          var o = el('option', '', f.truck.id + ' ' + f.truck.who + ', ' + whole(f.dead) + ' mi, ' + (f.short ? 'not enough hours' : hm(f.left) + ' left'));
+          o.value = f.truck.id;
+          select.appendChild(o);
+        });
+        hint = el('p', 'dim');
+        hint.id = 'why-' + load.id;
+        select.setAttribute('aria-describedby', hint.id);
+        select.addEventListener('change', function () {
+          var f = free[select.selectedIndex];
+          hint.textContent = (f.dead ? whole(f.dead) + ' empty miles from ' + f.truck.where + ' to the pickup.' : 'Already in ' + load.from + '. No empty miles.') +
+            ' ' + hm(f.need) + ' of driving, ' + hm(f.left) + ' left today. Pays $' + (load.pay / (f.dead + load.miles)).toFixed(2) + ' a mile with the empty miles.';
+          wrong.textContent = '';
+        });
+        field.appendChild(label);
+        field.appendChild(select);
+        field.appendChild(hint);
+        wrong = el('p', 'error');
+        wrong.id = 'no-' + load.id;
+        field.appendChild(wrong);
+        li.appendChild(field);
+        select.dispatchEvent(new Event('change'));
+        li.appendChild(act('Assign', false, function () {
+          var truck = trucks.filter(function (t) { return t.id === +select.value; })[0], f = free[select.selectedIndex];
+          if (f.short) {
+            wrong.textContent = 'Truck ' + truck.id + ' needs ' + hm(f.need) + ' of driving and has ' + hm(f.left) + ' left today. Pick another truck, or plan the load for tomorrow.';
+            select.focus();
+            return;
+          }
+          load.truck = truck;
+          load.dead = road(truck.where, load.from);
+          move(load, 'assigned', 'Load ' + load.id + ' given to truck ' + truck.id + ', ' + truck.who + ' ' +
+            (load.dead ? whole(load.dead) + ' empty miles to the pickup.' : 'No empty miles to the pickup.'));
+        }));
+      }
+    }
+    if (load.lane === 'assigned') {
+      row = el('div', 'btn-row');
+      row.appendChild(act('Picked up', false, function () {
+        move(load, 'road', 'Load ' + load.id + ' is on the road to ' + load.to + '.');
+      }));
+      row.appendChild(act('Take back', true, function () {
+        load.truck = null;
+        load.dead = 0;
+        move(load, 'open', 'Load ' + load.id + ' is waiting for a truck again.');
+      }));
+      li.appendChild(row);
+    }
+    if (load.lane === 'road') {
+      eta = el('p', 'eta');
+      if (load.slip) eta.appendChild(el('span', 'low', 'Late'));
+      eta.appendChild(document.createTextNode(load.slip ? 'Running ' + load.slip + ' min behind. The customer got the new time.' : 'On schedule for ' + load.by + '.'));
+      li.appendChild(eta);
+      li.appendChild(act('Delivered', false, function () {
+        load.truck.where = load.to;
+        move(load, 'done', 'Load ' + load.id + ' delivered. ' + money(load.pay) + ' added to today. Truck ' + load.truck.id + ' is free in ' + load.to + '.');
+      }));
+    }
+    if (load.lane === 'done') {
+      if (load.pod) li.appendChild(el('p', 'dim', 'Proof of delivery in. Invoice sent, due in 30 days.'));
+      else {
+        li.appendChild(el('p', 'dim', 'Waiting for the signed proof of delivery from the driver.'));
+        li.appendChild(act('Paperwork came in', true, function () {
+          load.pod = true;
+          move(load, 'done', 'The invoice for load ' + load.id + ', ' + money(load.pay) + ', went to ' + load.who + '. Due in 30 days.');
+        }));
+      }
+    }
+    return li;
+  }
+  function drawBoard() {
+    var mine = onBoard(), sum = { done: 0, doneMiles: 0, doneN: 0, road: 0, roadN: 0, open: 0, dead: 0, loaded: 0 }, free;
+    lanes.forEach(function (lane) {
+      var box = $('lane-' + lane), here = mine.filter(function (l) { return l.lane === lane; });
+      $('n-' + lane).textContent = here.length;
+      box.textContent = '';
+      if (!here.length) box.appendChild(el('li', 'none', nobody[lane]));
+      here.forEach(function (load) { box.appendChild(card(load)); });
+    });
+    mine.forEach(function (l) {
+      if (l.lane === 'done') { sum.done += l.pay; sum.doneMiles += l.miles; sum.doneN += 1; }
+      if (l.lane === 'road') { sum.road += l.pay; sum.roadN += 1; }
+      if (l.lane === 'open') sum.open += 1;
+      if (l.truck) { sum.dead += l.dead; sum.loaded += l.miles; }
+    });
+    free = trucks.filter(function (t) { return inScope(t) && !busy(t); }).length;
+    $('week').textContent = '';
+    [
+      ['Delivered today', money(sum.done), many(sum.doneN, 'load') + ', ' + whole(sum.doneMiles) + ' miles'],
+      ['On the road', many(sum.roadN, 'load'), money(sum.road) + ' when delivered'],
+      ['Waiting for a truck', many(sum.open, 'load'), many(free, 'truck') + ' free'],
+      ['Empty miles today', pct(share(sum.dead, sum.dead + sum.loaded)), whole(sum.dead) + ' of ' + whole(sum.dead + sum.loaded) + ' miles driven or planned']
+    ].forEach(function (k) {
+      var li = el('li', 'kpi');
+      li.appendChild(el('p', 'kpi-name', k[0]));
+      li.appendChild(el('p', 'kpi-value', k[1]));
+      li.appendChild(el('p', 'kpi-delta', k[2]));
+      $('week').appendChild(li);
+    });
+  }
+
+  // Billing: older invoices of the sample, plus today's loads once their proof of delivery is in. age is days since it was sent.
+  var TERMS = 30;
+  var bills = [
+    [4871, 5012, 'Kettle Ridge Foods', 'Dallas', 'Dallas to Memphis', 1290, 41],
+    [4874, 5019, 'Northgate Brokerage', 'Atlanta', 'Atlanta to Charlotte', 735, 36],
+    [4880, 5031, 'Harlow Paper', 'Chicago', 'Milwaukee to Indianapolis', 745, 27],
+    [4883, 5036, 'Lumen Auto Parts', 'Chicago', 'Chicago to Columbus', 795, 22],
+    [4889, 5049, 'Tallpine Supply', 'Dallas', 'Dallas to Houston', 680, 16],
+    [4893, 5057, 'Sable Creek Produce', 'Atlanta', 'Savannah to Atlanta', 685, 11],
+    [4897, 5066, 'Kettle Ridge Foods', 'Chicago', 'Chicago to St. Louis', 710, 7],
+    [4902, 5078, 'Northgate Brokerage', 'Dallas', 'Houston to San Antonio', 625, 3],
+    [4861, 4990, 'Harlow Paper', 'Atlanta', 'Atlanta to Nashville', 605, 44, 29],
+    [4866, 5001, 'Lumen Auto Parts', 'Chicago', 'Columbus to Detroit', 520, 39, 33],
+    [4868, 5006, 'Tallpine Supply', 'Dallas', 'Dallas to Oklahoma City', 530, 38, 24]
+  ].map(function (b) { return { no: b[0], load: b[1], who: b[2], at: b[3], lane: b[4], sum: b[5], age: b[6], paid: b[7] || 0 }; });
+  var nextBill = 4905;
+  function drawBilling() {
+    loads.forEach(function (l) {
+      if (!l.pod || l.billed) return;
+      l.billed = true;
+      bills.push({ no: nextBill++, load: l.id, who: l.who, at: l.at, lane: l.from + ' to ' + l.to, sum: l.pay, age: 0, paid: 0 });
+    });
+    var mine = bills.filter(function (b) { return !state.terminal || b.at === state.terminal; }),
+      open = mine.filter(function (b) { return !b.paid; }), late = open.filter(function (b) { return b.age > TERMS; }),
+      paid = mine.filter(function (b) { return b.paid; }),
+      wait = onBoard().filter(function (l) { return l.lane === 'done' && !l.pod; });
+    function add(list, key) { return list.reduce(function (s, x) { return s + x[key]; }, 0); }
+    $('cash').textContent = '';
+    [
+      ['Delivered, paperwork missing', money(add(wait, 'pay')), many(wait.length, 'load') + ' without proof of delivery'],
+      ['Unpaid invoices', money(add(open, 'sum')), many(open.length, 'invoice') + ', terms ' + TERMS + ' days'],
+      ['Overdue', money(add(late, 'sum')), many(late.length, 'invoice') + ' past ' + TERMS + ' days'],
+      ['Days to get paid', paid.length ? Math.round(add(paid, 'paid') / paid.length) + ' days' : 'No data', 'average of ' + many(paid.length, 'paid invoice')]
+    ].forEach(function (k) {
+      var li = el('li', 'kpi');
+      li.appendChild(el('p', 'kpi-name', k[0]));
+      li.appendChild(el('p', 'kpi-value', k[1]));
+      li.appendChild(el('p', 'kpi-delta', k[2]));
+      $('cash').appendChild(li);
+    });
+    $('bill-rows').textContent = '';
+    mine.slice().sort(function (a, b) { return (a.paid ? 1 : 0) - (b.paid ? 1 : 0) || b.age - a.age; }).forEach(function (b) {
+      var tr = el('tr'), over = !b.paid && b.age > TERMS, td = el('td'), last = el('td', 'act');
+      tr.id = 'bill-' + b.no;
+      tr.appendChild(el('th', '', b.no)).scope = 'row';
+      tr.appendChild(el('td', '', b.who));
+      tr.appendChild(el('td', 'dim', b.load + ', ' + b.lane));
+      tr.appendChild(el('td', 'num', money(b.sum)));
+      tr.appendChild(el('td', 'dim', b.age ? many(b.age, 'day') + ' ago' : 'today'));
+      if (over) td.appendChild(el('span', 'low', 'Overdue'));
+      td.appendChild(document.createTextNode(b.paid ? 'Paid in ' + many(b.paid, 'day') : over ? many(b.age - TERMS, 'day') + ' late' : 'Due in ' + many(TERMS - b.age, 'day')));
+      tr.appendChild(td);
+      function done(said) {
+        drawBilling();
+        $('status').textContent = said;
+        var row = $('bill-' + b.no), next = row.querySelector('button');
+        if (next) next.focus(); else { row.tabIndex = -1; row.focus(); }
+      }
+      if (!b.paid) {
+        if (over && !b.nudged) last.appendChild(act('Remind', false, function () {
+          b.nudged = true;
+          done('A reminder for invoice ' + b.no + ' went to ' + b.who + ', with the proof of delivery attached.');
+        }));
+        if (b.nudged) last.appendChild(el('span', 'dim', 'Reminded today'));
+        last.appendChild(act('Mark paid', true, function () {
+          b.paid = Math.max(1, b.age);
+          done('Invoice ' + b.no + ' is paid: ' + money(b.sum) + ' from ' + b.who + '.');
+        }));
+      }
+      tr.appendChild(last);
+      $('bill-rows').appendChild(tr);
+    });
+    return 'Billing, ' + (state.terminal ? 'the ' + state.terminal + ' terminal' : 'all terminals') + ': ' + many(open.length, 'invoice') + ' unpaid, ' + money(add(open, 'sum')) + '. ' +
+      (late.length ? many(late.length, 'invoice') + ' overdue.' : 'None overdue.');
+  }
+
+  function draw() {
+    var board = state.view === 'dispatch', cash = state.view === 'billing';
+    $('overview').hidden = board || cash;
+    $('dispatch').hidden = !board;
+    $('billing').hidden = !cash;
+    $('period-set').hidden = board || cash;
+    if (cash) {
+      $('status').textContent = drawBilling();
+      return;
+    }
+    if (board) {
+      drawBoard();
+      $('status').textContent = boardLine();
+      return;
+    }
+    var now = total(0, state.period, inScope), before = total(state.period, state.period * 2, inScope), rows = [];
+    trucks.forEach(function (truck, index) {
+      if (!inScope(truck)) return;
+      var row = total(0, state.period, function (t) { return t === truck; });
+      row.truck = truck;
+      row.index = index;
+      rows.push(row);
+    });
+    $('status').textContent = 'The last ' + state.period + ' weeks, ' + (state.terminal ? 'the ' + state.terminal + ' terminal' : 'all terminals') +
+      ': ' + rows.length + ' trucks, ' + whole(now.loads) + ' loads, ' + whole(now.miles) + ' miles.';
+    drawKpis(now, before);
+    drawPlot();
+    drawLook(rows, now);
+    drawTrucks(rows);
+  }
+
+  $('filters').addEventListener('change', function () {
+    state.view = this.elements.view.value;
+    state.period = +this.elements.period.value;
+    state.terminal = this.elements.terminal.value;
+    draw();
+  });
+  $('filters').addEventListener('submit', function (event) { event.preventDefault(); });
+
+  draw();
+  $('app').hidden = false;
+})();
+</script>
+</body>
+</html>
