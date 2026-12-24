@@ -8,8 +8,11 @@
       "kind": "Android and iPhone app · Morcatt Labs",
       "icon": "/img/cattdeck.png",
       "featured": true,
-      "summary": "A Synology NAS manager for the phone: files, Docker, packages, settings, alerts and a security check, in four languages. In a closed test on Android.",
-      "links": [{ "label": "About Cattdeck", "href": "https://labs.morcatt.com/cattdeck/" }]
+      "summary": "A Synology NAS manager for the phone: files, Docker, packages, settings, alerts and a security check, in four languages. Free on Google Play; iPhone comes next.",
+      "links": [
+        { "label": "About Cattdeck", "href": "https://labs.morcatt.com/cattdeck/" },
+        { "label": "Get it on Google Play", "href": "https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck" }
+      ]
     },
     {
       "id": "cattseo",
