@@ -1437,7 +1437,7 @@ a.entry:hover { background: var(--surface); }
 @keyframes bit-a { from { opacity: .8; transform: none; } to { opacity: 0; transform: translateY(16px); } }
 @keyframes bit-b { from { opacity: .8; transform: none; } to { opacity: 0; transform: translateY(16px); } }
 
-@keyframes drift { to { translate: 0 var(--drift); } }
+@keyframes drift { to { translate: 0 0; } }
 @keyframes rule-rise { from { transform: translateY(18px) scale(.97); } to { transform: none; } }
 
 @media (min-width: 761px) and (min-height: 760px) {
@@ -1486,10 +1486,9 @@ a.entry:hover { background: var(--surface); }
      until the works begin. As the first screen leaves, its content drifts down into that room and
      stops 56px above the works. Without this the page is whole, only with more room there. */
   @supports (animation-timeline: view()) {
-    @media (min-width: 901px) and (min-height: 481px) {
+    @media (min-width: 761px) and (min-height: 481px), (max-width: 760px) and (min-height: 860px) {
       .hero { view-timeline: --first block; }
       .hero .wrap {
-        --drift: max(80px, (100svh - 746px) / 2 + 80px);
         animation: drift cubic-bezier(.4, .4, .6, 1) both;
         animation-timeline: --first;
         animation-range: exit 0% exit 70%;
@@ -1513,11 +1512,8 @@ a.entry:hover { background: var(--surface); }
   .rules li, .rules .q-wide { grid-column: auto; }
 }
 
-/* On a wide screen the first screen fills the window, so everything under its content stays empty
-   until the works begin. In a tall window the content sits up to 34px lower (the room for the dial
-   is still kept in full), and the works start close under the first screen. */
-@media (min-width: 901px) and (min-height: 481px) {
-  .hero { padding-top: calc(72px + clamp(0px, 100svh - 720px, 68px)); }
+/* From a tablet up the first screen fills the window, so the works start close under it. */
+@media (min-width: 761px) and (min-height: 481px) {
   .showcase {
     padding-top: 32px;
     background: radial-gradient(46% 110px at 50% 110px, var(--glow-work), transparent) no-repeat;
@@ -1614,9 +1610,25 @@ a.entry:hover { background: var(--surface); }
   .top nav a::after { left: 8px; right: 8px; }
 }
 
-@media (max-width: 760px) and (min-height: 860px) {
-  .hero { padding-bottom: 136px; }
+/* From a tablet up, the content of the first screen is laid out at its bottom, 56px above the
+   works, and `translate` lifts it to where it sat before: centred in the room above the dial. So
+   the first screen looks the same when the page opens, and while it scrolls away the content can
+   drift back down and close the empty room (see the scroll part above). `100%` is the height of
+   the content itself, so this holds at every width and in every language. A first screen taller
+   than the window is not lifted at all. A narrow window counts only when it is tall enough to
+   fit the whole first screen. */
+@media (min-width: 761px) and (min-height: 481px), (max-width: 760px) and (min-height: 860px) {
+  .hero { --pt: 56px; align-items: end; padding-bottom: 56px; }
+  .hero .wrap {
+    --room: (100svh - var(--pt) - 136px - 100%);
+    translate: 0 calc(-1 * max(0px, min(80px + var(--room) / 2, 80px + var(--room))));
+  }
 }
+/* On a wide screen the content also sits up to 34px lower in a tall window. */
+@media (min-width: 901px) and (min-height: 481px) {
+  .hero { --pt: calc(72px + clamp(0px, 100svh - 720px, 68px)); padding-top: var(--pt); }
+}
+
 
 @media (max-width: 359px) {
   .wrap { padding: 0 16px; }
