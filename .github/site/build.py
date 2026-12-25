@@ -768,7 +768,8 @@ def render_sitemap():
         if "index.html" not in files:
             continue
         with open(os.path.join(folder, "index.html"), encoding="utf-8") as f:
-            if re.search(r'<meta name="robots" content="[^"]*noindex', f.read()):
+            # Pages that only forward to another address are left out too.
+            if re.search(r'<meta (name="robots" content="[^"]*noindex|http-equiv="refresh")', f.read()):
                 continue
         rel = os.path.relpath(folder, ROOT).replace(os.sep, "/")
         paths.append("/" if rel == "." else f"/{rel}/")
