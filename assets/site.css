@@ -1437,6 +1437,7 @@ a.entry:hover { background: var(--surface); }
 @keyframes bit-a { from { opacity: .8; transform: none; } to { opacity: 0; transform: translateY(16px); } }
 @keyframes bit-b { from { opacity: .8; transform: none; } to { opacity: 0; transform: translateY(16px); } }
 
+@keyframes drift { to { translate: 0 var(--drift); } }
 @keyframes rule-rise { from { transform: translateY(18px) scale(.97); } to { transform: none; } }
 
 @media (min-width: 761px) and (min-height: 760px) {
@@ -1462,9 +1463,9 @@ a.entry:hover { background: var(--surface); }
   .card::before,
   .card::after,
   .rules li::before,
-.rates li::before,
+  .rates li::before,
   .rules li::after,
-.rates li::after { transition: opacity var(--t-fast) var(--ease); }
+  .rates li::after { transition: opacity var(--t-fast) var(--ease); }
   .mail,
   .back,
   .work-ask a,
@@ -1479,6 +1480,21 @@ a.entry:hover { background: var(--surface); }
   /* While scrolling: each row of a work page rises into place */
   @supports (animation-timeline: view()) {
     .index li { animation: rule-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
+  }
+
+  /* While scrolling: the first screen fills the window, so under its content there is empty room
+     until the works begin. As the first screen leaves, its content drifts down into that room and
+     stops 56px above the works. Without this the page is whole, only with more room there. */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 901px) and (min-height: 481px) {
+      .hero { view-timeline: --first block; }
+      .hero .wrap {
+        --drift: max(80px, (100svh - 746px) / 2 + 80px);
+        animation: drift cubic-bezier(.4, .4, .6, 1) both;
+        animation-timeline: --first;
+        animation-range: exit 0% exit 70%;
+      }
+    }
   }
   .mock { transition: transform var(--t-part) var(--ease); }
   .card:hover .mock {
