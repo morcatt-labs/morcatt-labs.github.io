@@ -134,14 +134,14 @@
 
     "A clinic website with accounts for patients and doctors": {"ro": "Un site de clinică, cu conturi pentru pacienți și medici", "ru": "Сайт клиники с личными кабинетами для пациентов и врачей"},
     "A private clinic in Germany": {"ro": "O clinică privată din Germania", "ru": "Частная клиника в Германии"},
-    "A website for a private clinic in Germany. Patients and doctors each sign in to their own account, and the clinic has an internal platform for conferences.": {"ro": "Un site pentru o clinică privată din Germania. Pacienții și medicii intră fiecare în contul lui, iar clinica are o platformă internă pentru conferințe.", "ru": "Сайт для частной клиники в Германии. У пациентов и врачей свои личные кабинеты, а у клиники есть внутренняя платформа для конференций."},
+    "A website for a private clinic in Germany. Patients and doctors each sign in to their own account and meet in video sessions on the clinic's own platform.": {"ro": "Un site pentru o clinică privată din Germania. Pacienții și medicii intră fiecare în contul lui și se văd în ședințe video, pe platforma clinicii.", "ru": "Сайт для частной клиники в Германии. У пациентов и врачей свои личные кабинеты, а встречаются они на видеосеансах на платформе клиники."},
     "A home page in German with a large headline and two buttons. Beside it, an editing panel with a switch for an English version and a list of checks. The name of the clinic is blurred.": {"ro": "O primă pagină în germană, cu un titlu mare și două butoane. Alături, un panou de editare cu un comutator pentru varianta în engleză și o listă de verificări. Numele clinicii este estompat.", "ru": "Главная страница на немецком с крупным заголовком и двумя кнопками. Рядом панель редактирования с переключателем английской версии и списком проверок. Название клиники размыто."},
     "A private clinic in Germany needed a website where its patients and its doctors can sign in.": {"ro": "O clinică privată din Germania avea nevoie de un site în care pacienții și medicii ei să poată intra în cont.", "ru": "Частной клинике в Германии нужен был сайт, где пациенты и врачи могут войти в свой кабинет."},
     "A WordPress website for the clinic.": {"ro": "Site-ul clinicii, pe WordPress.", "ru": "Сайт клиники на WordPress."},
     "A personal account for patients and one for doctors.": {"ro": "Un cont personal pentru pacienți și unul pentru medici.", "ru": "Личный кабинет для пациентов и отдельный для врачей."},
-    "An internal platform for conferences.": {"ro": "O platformă internă pentru conferințe.", "ru": "Внутренняя платформа для конференций."},
+    "An internal platform for video sessions between patients and doctors.": {"ro": "O platformă internă pentru ședințe video între pacienți și medici.", "ru": "Внутренняя платформа для видеосеансов между пациентами и врачами."},
     "Patient and doctor accounts": {"ro": "Conturi pentru pacienți și medici", "ru": "Кабинеты пациентов и врачей"},
-    "Conference platform": {"ro": "Platformă de conferințe", "ru": "Платформа для конференций"},
+    "Video sessions": {"ro": "Ședințe video", "ru": "Видеосеансы"},
 
     "A website and the business cards to match": {"ro": "Un site și cărțile de vizită pe măsura lui", "ru": "Сайт и визитки в том же стиле"},
     "A construction company in Poland": {"ro": "O firmă de construcții din Polonia", "ru": "Строительная компания в Польше"},
@@ -320,13 +320,13 @@
       "who": "A private clinic in Germany",
       "kind": "Website",
       "featured": 5,
-      "summary": "A website for a private clinic in Germany. Patients and doctors each sign in to their own account, and the clinic has an internal platform for conferences.",
+      "summary": "A website for a private clinic in Germany. Patients and doctors each sign in to their own account and meet in video sessions on the clinic's own platform.",
       "pic": {"type": "image", "anchor": "center", "src": "/img/german-site-1200.webp", "width": 1200, "height": 900, "alt": "A home page in German with a large headline and two buttons. Beside it, an editing panel with a switch for an English version and a list of checks. The name of the clinic is blurred.", "wide": {"base": "/img/german-site", "widths": [640, 1200, 1920], "formats": ["avif", "webp"]}, "detail": {"base": "/img/german-site-detail", "widths": [800], "formats": ["avif", "webp"], "width": 800, "height": 533}},
       "story": [
         {"title": "What they needed", "text": ["A private clinic in Germany needed a website where its patients and its doctors can sign in."]},
-        {"title": "What I built", "text": ["A WordPress website for the clinic.", "A personal account for patients and one for doctors.", "An internal platform for conferences."]}
+        {"title": "What I built", "text": ["A WordPress website for the clinic.", "A personal account for patients and one for doctors.", "An internal platform for video sessions between patients and doctors."]}
       ],
-      "delivered": ["Website", "Patient and doctor accounts", "Conference platform"],
+      "delivered": ["Website", "Patient and doctor accounts", "Video sessions"],
       "thumb": {"base": "/img/german-site-thumb", "widths": [240], "formats": ["avif", "webp"], "width": 240, "height": 160}
     },
 
