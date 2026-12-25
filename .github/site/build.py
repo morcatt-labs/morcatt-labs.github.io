@@ -368,7 +368,8 @@ def render_cards(entries):
             f'<p class="card-sum">{e(t(item["summary"]))}</p>',
             stores(item) or f'<span class="card-go" aria-hidden="true">{e(t(item.get("go", "See the project")))} {arrow}</span>',
             "</div>",
-            picture(item),
+            # The first card is one screen down: its picture is fetched ahead, quietly, so it is there on arrival.
+            picture(item).replace('loading="lazy"', 'loading="eager" fetchpriority="low"') if n == 0 else picture(item),
             "</li>",
         ]
     out.append("</ul>")

@@ -199,12 +199,22 @@
   })();
 
   if (!matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+  /* The mouse can report its place many times between two pictures of the screen. Only the last
+     place before each picture is used, so the page is measured and redrawn once, not many times. */
+  function once(key, e, work) {
+    var x = e.clientX, y = e.clientY;
+    if (key.next) { key.next = function () { work(x, y); }; return; }
+    key.next = function () { work(x, y); };
+    requestAnimationFrame(function () { var f = key.next; key.next = null; f(); });
+  }
   var hero = document.querySelector('.hero'), scene = document.querySelector('.scene');
   if (hero && scene) {
     hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      scene.style.setProperty('--mx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3));
-      scene.style.setProperty('--my', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3));
+      once(hero, e, function (x, y) {
+        var r = hero.getBoundingClientRect();
+        scene.style.setProperty('--mx', (((x - r.left) / r.width - .5) * 2).toFixed(3));
+        scene.style.setProperty('--my', (((y - r.top) / r.height - .5) * 2).toFixed(3));
+      });
     });
     hero.addEventListener('pointerleave', function () {
       scene.style.removeProperty('--mx');
@@ -216,16 +226,19 @@
       list.addEventListener('pointermove', function (e) {
         var el = e.target.closest(item);
         if (!el) return;
-        var r = el.getBoundingClientRect();
-        el.style.setProperty('--px', Math.round(e.clientX - r.left) + 'px');
-        el.style.setProperty('--py', Math.round(e.clientY - r.top) + 'px');
-        el.style.setProperty('--tx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3));
-        el.style.setProperty('--ty', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3));
+        once(list, e, function (x, y) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--px', Math.round(x - r.left) + 'px');
+          el.style.setProperty('--py', Math.round(y - r.top) + 'px');
+          el.style.setProperty('--tx', (((x - r.left) / r.width - .5) * 2).toFixed(3));
+          el.style.setProperty('--ty', (((y - r.top) / r.height - .5) * 2).toFixed(3));
+        });
       });
     });
   }
   follow('.cards', '.card');
   follow('.rules, .index', 'li');
+  follow('.self', '.q-pic');
 
   var trail = document.createElement('div'), bits = [], next = 0, lastX = 0, lastY = 0;
   trail.className = 'trail';
