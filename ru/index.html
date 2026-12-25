@@ -151,6 +151,23 @@
 </div>
 </section>
 
+<section class="cost" id="prices" aria-labelledby="prices-title">
+<div class="wrap">
+<h2 class="sec-title" id="prices-title">С чего начинаются цены</h2>
+<p class="sec-sub">Каждый проект свой. Это отправные точки.</p>
+<ul class="rates">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.6"/><path d="M3.5 9.2h17M6.6 7.1h.01M9 7.1h.01"/><path d="M7 12.6h6M7 15.6h10"/></svg><h3>Сайт для бизнеса</h3><p>Сайт, который показывает, чем вы занимаетесь, и помогает с вами связаться.</p><p class="rate"><span>от</span> <b>700 €</b></p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><h3>Интернет-магазин</h3><p>Магазин, где люди находят, заказывают и платят без звонка вам.</p><p class="rate"><span>от</span> <b>2 000 €</b></p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.6"/><path d="M9 4.5v15M12 9h5.5M12 12.5h5.5M12 16h3"/></svg><h3>Веб-приложение</h3><p>Инструмент, сделанный под то, как работает ваш бизнес.</p><p class="rate"><span>от</span> <b>5 000 €</b></p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M11 17.6h2"/></svg><h3>Мобильное приложение</h3><p>Ваш сервис в кармане у клиентов.</p><p class="rate"><span>от</span> <b>6 000 €</b></p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4L3.5 10.8l5.8 2.2 2.3 6.5z"/><path d="M9.3 13L20.5 4"/></svg><h3>Telegram-бот</h3><p>Рутинные вопросы и заявки, решённые прямо в чате.</p><p class="rate"><span>от</span> <b>350 €</b></p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.8" cy="12" r="2.4"/><circle cx="18.2" cy="6" r="2.4"/><circle cx="18.2" cy="18" r="2.4"/><path d="M8 10.9l8-3.8M8 13.1l8 3.8"/></svg><h3>Автоматизация</h3><p>Повторяющаяся работа, переданная программам.</p><p class="rate"><span>от</span> <b>300 €</b></p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8.5H4z"/><path d="M10 19.5v-5h4v5"/></svg><h3>Умный дом и NAS</h3><p>Ваши устройства и файлы в одной системе.</p><p class="rate"><span>от</span> <b>250 €</b></p></li>
+</ul>
+<p class="rates-note">Цена вашего проекта фиксируется до начала работы, со списком того, что в неё входит.</p>
+</div>
+</section>
+
 <section class="about" id="about" aria-labelledby="about-title">
 <div class="wrap">
 <h2 class="sec-title" id="about-title">Один человек на связи, от первого письма до последней правки</h2>
@@ -362,7 +379,7 @@
     });
   }
   follow('.cards', '.card');
-  follow('.rules, .index', 'li');
+  follow('.rules, .rates, .index', 'li');
   follow('.self', '.q-pic');
 
   var trail = document.createElement('div'), bits = [], next = 0, lastX = 0, lastY = 0;

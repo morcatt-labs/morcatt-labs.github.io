@@ -559,7 +559,9 @@ h1 {
 .card::before,
 .card::after,
 .rules li::before,
-.rules li::after {
+.rates li::before,
+.rules li::after,
+.rates li::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -568,7 +570,8 @@ h1 {
   opacity: 0;
 }
 .card::before,
-.rules li::before {
+.rules li::before,
+.rates li::before {
   z-index: 1;
   padding: 1.5px;
   background: radial-gradient(360px circle at var(--px, 50%) var(--py, 50%), var(--accent), transparent 70%);
@@ -577,7 +580,8 @@ h1 {
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 .card::after,
-.rules li::after {
+.rules li::after,
+.rates li::after {
   z-index: -1;
   background: radial-gradient(320px circle at var(--px, 50%) var(--py, 50%), rgb(63 208 138 / .04), transparent 70%);
 }
@@ -585,7 +589,9 @@ h1 {
   .card:hover::before,
   .card:hover::after,
   .rules li:hover::before,
-  .rules li:hover::after { opacity: 1; }
+.rates li:hover::before,
+  .rules li:hover::after,
+.rates li:hover::after { opacity: 1; }
 }
 
 .card-text { display: flex; flex-direction: column; align-items: flex-start; padding: 56px 48px 48px 56px; }
@@ -958,6 +964,42 @@ h1 {
 
 /* About: on the left one thread of notes, all from the same sender; on the right a short list
    of facts, label first. Under them, the kinds of clients so far, each with a small sign. */
+
+/* What it costs: one tile per kind of work, with its starting price. The tiles are not
+   links, so they get the same quiet edge light as the panels above and nothing else. */
+.cost { padding-bottom: 128px; }
+.rates { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 48px; }
+.rates li {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 250px;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--surface) linear-gradient(160deg, rgb(238 240 243 / .06), transparent 62%);
+  box-shadow: 0 0 0 1px rgb(238 240 243 / .07) inset;
+}
+.rates svg {
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  border-radius: 50%;
+  background: rgb(63 208 138 / .10);
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rates h3 { margin-top: 20px; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.02em; font-weight: 650; }
+.rates h3 + p { margin: 8px 0 28px; color: var(--text-2); text-wrap: pretty; }
+.rate { margin-top: auto; display: flex; align-items: baseline; gap: 8px; }
+.rate span { color: var(--text-2); font-size: .9375rem; }
+.rate b { font-size: 2rem; line-height: 1; letter-spacing: -.03em; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rates-note { max-width: 52ch; margin: 32px auto 0; color: var(--text-2); text-align: center; text-wrap: balance; }
 
 .about { padding-bottom: 128px; }
 .about .sec-title { max-width: 24ch; }
@@ -1420,7 +1462,9 @@ a.entry:hover { background: var(--surface); }
   .card::before,
   .card::after,
   .rules li::before,
-  .rules li::after { transition: opacity var(--t-fast) var(--ease); }
+.rates li::before,
+  .rules li::after,
+.rates li::after { transition: opacity var(--t-fast) var(--ease); }
   .mail,
   .back,
   .work-ask a,
@@ -1453,6 +1497,17 @@ a.entry:hover { background: var(--surface); }
   .rules li, .rules .q-wide { grid-column: auto; }
 }
 
+/* On a wide screen the first screen fills the window, so everything under its content stays empty
+   until the works begin. In a tall window the content sits up to 34px lower (the room for the dial
+   is still kept in full), and the works start close under the first screen. */
+@media (min-width: 901px) and (min-height: 481px) {
+  .hero { padding-top: calc(72px + clamp(0px, 100svh - 720px, 68px)); }
+  .showcase {
+    padding-top: 32px;
+    background: radial-gradient(46% 110px at 50% 110px, var(--glow-work), transparent) no-repeat;
+  }
+}
+
 @media (max-width: 900px) {
   /* Room under the row of languages, so a long first line of the headline does not run into it */
   .langs { top: 0; }
@@ -1480,6 +1535,13 @@ a.entry:hover { background: var(--surface); }
   .how { padding-bottom: 96px; }
   .rules { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 24px; }
   .rules li { min-height: 0; border-radius: var(--r-lg); }
+  .rates { gap: 12px; margin-top: 40px; }
+  .rates li { flex-basis: 100%; max-width: none; display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; align-items: center; padding: 20px 24px 22px; border-radius: var(--r-lg); }
+  .rates svg { grid-row: span 2; }
+  .rates h3 { margin-top: 0; font-size: 1.1875rem; }
+  .rates h3 + p { grid-row: 3; grid-column: 1 / -1; margin: 14px 0 0; }
+  .rate { grid-row: 2; grid-column: 2; margin-top: 4px; gap: 6px; }
+  .rate b { font-size: 1.1875rem; letter-spacing: -.01em; color: var(--accent); }
   .q-text { padding: 0 24px 28px; }
   .q-pic { min-height: 264px; padding: 36px 20px 12px; }
   .about { padding-bottom: 96px; }
