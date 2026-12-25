@@ -990,8 +990,9 @@ h1 {
 .facts dd { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -.01em; text-wrap: pretty; }
 .facts a { display: inline-block; margin: -11px 0; padding: 11px 0; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .trades-title { margin-top: 72px; color: var(--text-2); font-size: .9375rem; font-weight: 400; text-align: center; }
-.trades { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 16px; max-width: 1040px; margin: 24px auto 0; }
-.trades li { display: grid; justify-items: center; align-content: start; gap: 12px; font-weight: 600; line-height: 1.3; text-align: center; text-wrap: balance; }
+/* Wraps and stays centred with any number of fields */
+.trades { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 16px; max-width: 960px; margin: 24px auto 0; }
+.trades li { display: grid; justify-items: center; align-content: start; gap: 12px; width: 176px; font-weight: 600; line-height: 1.3; text-align: center; text-wrap: balance; }
 .trades svg {
   width: 56px;
   height: 56px;
@@ -1489,7 +1490,9 @@ a.entry:hover { background: var(--surface); }
   .facts div { grid-template-columns: 1fr; padding: 18px 0; }
   .facts dd { font-size: 1.125rem; }
   .trades-title { margin-top: 48px; }
-  .trades { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; font-size: .9375rem; }
+  .trades { gap: 24px 12px; font-size: .9375rem; }
+  .trades li { gap: 10px; width: min(150px, calc((100% - 12px) / 2)); }
+  .trades svg { width: 48px; height: 48px; padding: 12px; }
   .card { grid-template-columns: 1fr; min-height: 0; border-radius: var(--r-lg); }
   .card h3 a::after { border-radius: var(--r-lg); }
   .card-text { padding: 28px 24px 24px; }
