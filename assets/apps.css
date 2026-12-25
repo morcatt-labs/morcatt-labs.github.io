@@ -295,7 +295,8 @@ th[aria-sort] .sort { color: var(--ui-ink); }
   .plot-bar { transition: height 300ms var(--ease), background-color var(--t-fast) var(--ease); }
   .plot-val { transition: bottom 300ms var(--ease); }
   .meter span { transition: width 300ms var(--ease); }
-  .salon .flip input, .salon .flip input::before, .salon .tap { transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+  .salon .flip input, .salon .flip input::before, .salon .tap, .salon .slotb { transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease); }
+  .salon .gauge span, .salon .track span { transition: width 300ms var(--ease); }
   .salon .chat { scroll-behavior: smooth; }
   .btn, .chips span, .week td, .feed li { transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), filter var(--t-fast) var(--ease); }
 }
@@ -373,7 +374,8 @@ th[aria-sort] .sort { color: var(--ui-ink); }
 .salon .panel.phone { display: flex; flex-direction: column; height: 640px; border: 2px solid var(--ui-ink); border-radius: 36px; background: var(--ui-card); overflow: hidden; }
 .salon .panel.phone > * + * { margin-top: 0; }
 .salon .chat-top { display: flex; align-items: center; gap: 12px; padding: 16px 18px 14px; border-bottom: 1px solid var(--ui-cell); }
-.salon .chat-top img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.salon .face { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ui-ink); color: var(--ui-bg); font-size: 1.25rem; font-weight: 600; overflow: hidden; }
+.salon .chat-top img { display: block; width: 44px; height: 44px; object-fit: cover; }
 .salon .chat-top h2 { font-size: 1.375rem; }
 .salon .chat { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ui-cell) transparent; background: #f0ebfa; }
 .salon .chat:focus-visible { outline-offset: -5px; border-radius: 0 0 32px 32px; }
@@ -403,48 +405,133 @@ th[aria-sort] .sort { color: var(--ui-ink); }
 .salon .stagebar { display: grid; gap: 10px; padding: 0 4px; text-align: center; }
 .salon .stagebar .status { color: var(--ui-ink-2); font-size: .9375rem; font-weight: 500; }
 
+/* Above everything: the kind of business on the left, the language on the right */
+.salon .app-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--ui-cell); }
+.salon .app-bar .app-lang { margin: 0; }
+.salon .kinds legend { color: var(--ui-ink-2); font-size: .875rem; }
+.salon .chips span { border: 1.5px solid var(--app-edge); border-radius: 12px; background: none; color: var(--ui-ink); font-weight: 600; white-space: nowrap; }
+.salon .chips input:checked + span { border-color: var(--ui-ink); background: var(--ui-ink); color: var(--ui-bg); }
+.salon .btn.small { padding: 0 14px; font-size: .9375rem; }
+
 /* The owner's screen */
-.salon .figs { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 16px 0; }
-.salon .figs div { padding-left: 18px; border-left: 1px solid var(--ui-cell); }
-.salon .figs div:first-child { padding-left: 0; border-left: 0; }
+.salon .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 0; }
+.salon .figs div { min-width: 0; padding-left: 18px; border-left: 1px solid var(--ui-cell); }
+.salon .figs div:nth-child(3n + 1) { padding-left: 0; border-left: 0; }
 .salon .figs dt { color: var(--ui-ink-2); font-size: .875rem; }
-.salon .figs dd { font-family: var(--salon-head); font-size: 2.125rem; line-height: 1.2; white-space: nowrap; }
+.salon .figs dd { font-family: var(--salon-head); font-size: 1.875rem; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.salon .figs dd small { font-size: .8125rem; line-height: 1.35; white-space: normal; }
+.salon .todayline { padding: 14px 18px; border-radius: 14px; background: var(--ui-card); font-size: 1.0625rem; line-height: 1.45; }
+
+/* The calendar. Every hour in it is a button: a booking opens its card, a free hour takes a new one. */
+.salon .agenda-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
 .salon .scroll { position: relative; margin-inline: -4px; padding: 4px 4px 8px; }
 .salon .swipe { display: none; margin-top: 6px; }
+.salon .calhint { margin-top: 8px; }
 .app.salon .week { border-collapse: collapse; border-spacing: 0; }
+.salon .week.day { min-width: 0; }
 .salon .week thead th { padding-bottom: 10px; color: var(--ui-ink); font-family: var(--salon-head); font-size: 1.125rem; font-weight: 400; letter-spacing: .02em; }
+.salon .week thead th small { font-size: .8125rem; letter-spacing: 0; }
 .salon .week thead th.today abbr { padding: 2px 10px; border-radius: 10px; background: var(--ui-ink); color: var(--ui-bg); }
 .salon .week abbr { text-decoration: none; }
-.salon .week td { height: 50px; border: 1px solid var(--ui-cell); border-radius: 0; background: none; }
+.salon .week td { height: 50px; padding: 0; border: 1px solid var(--ui-cell); border-radius: 0; background: none; }
 .salon .week td.corner { border: 0; }
-.salon .week td.taken { background: var(--ui-ink); color: var(--ui-bg); }
+.salon .slotb { display: block; width: 100%; min-height: 50px; padding: 4px 7px; border: 0; border-radius: 0; background: none; color: var(--ui-ink-2); font: inherit; font-size: .8125rem; line-height: 1.25; text-align: center; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.salon .slotb:focus-visible { outline: 3px solid var(--ui-ink); outline-offset: -3px; border-radius: 0; box-shadow: inset 0 0 0 6px var(--ui-card); }
+.salon .slotb[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 5px var(--ui-ink); }
+.salon .week td.taken { padding: 0; background: var(--ui-ink); color: var(--ui-bg); }
+.salon .week td.taken .slotb { color: inherit; text-align: left; }
 .salon .week td.done { background: var(--ui-cell); color: var(--ui-ink); }
 .salon .week td.ask { background: none; color: var(--ui-ink); outline: 2px dashed var(--app-edge); outline-offset: -5px; }
+.salon .week td.miss { background: repeating-linear-gradient(135deg, transparent 0 7px, var(--ui-cell) 7px 9px); color: var(--ui-ink); }
 .salon .week td.fresh { background: var(--accent); color: var(--ui-ink); outline: 0; }
+.salon .week td.past { background: rgb(200 189 230 / .3); }
+.salon .week td.kept { background: #ffd3e1; }
+.salon .week td.blocked { background: repeating-linear-gradient(135deg, var(--ui-cell) 0 3px, transparent 3px 8px); }
+.salon .week td:is(.kept, .blocked) .slotb { color: var(--ui-ink); font-weight: 600; }
+.salon .week td.kept .slotb { white-space: normal; }
+.salon .week td.drop { background: var(--ui-card); outline: 2px dashed var(--ui-ink); outline-offset: -4px; }
+.salon .week td.drop .slotb { color: var(--ui-ink); font-weight: 700; }
+.salon .week tr.lunch th { font-weight: 400; }
+.salon .week tr.lunch td { height: 30px; border-inline: 0; background: rgb(200 189 230 / .3); color: var(--ui-ink-2); font-size: .8125rem; letter-spacing: .04em; text-align: center; }
 .salon .marks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; color: var(--ui-ink-2); font-size: .8125rem; }
 .salon .marks li::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border-radius: 3px; background: var(--ui-ink); }
 .salon .marks .m-done::before { background: var(--ui-cell); }
 .salon .marks .m-ask::before { background: none; outline: 2px dashed var(--app-edge); outline-offset: -2px; }
 .salon .marks .m-new::before { background: var(--accent); }
 .salon .marks .m-ok::before { content: "✓"; color: var(--ui-bg); font-size: .6875rem; font-weight: 700; line-height: 14px; text-align: center; }
+.salon .marks .m-miss::before { content: "✕"; background: none; outline: 1px solid var(--app-edge); outline-offset: -1px; color: var(--ui-ink); font-size: .625rem; font-weight: 700; line-height: 14px; text-align: center; }
+.salon .marks .m-held::before { background: #ffd3e1; outline: 1px solid var(--app-edge); outline-offset: -1px; }
+.salon .marks .m-block::before { background: repeating-linear-gradient(135deg, var(--app-edge) 0 2px, transparent 2px 5px); outline: 1px solid var(--app-edge); outline-offset: -1px; }
+.salon .marks .m-due::before { background: repeating-linear-gradient(135deg, var(--app-edge) 0 3px, var(--ui-cell) 3px 6px); }
+
+/* The card of the hour that was pressed, right under the calendar */
+.salon .slot-card { margin-top: 16px; padding: 18px 20px 20px; border: 2px solid var(--ui-ink); border-radius: 18px; background: var(--ui-card); }
+.salon .slot-card > * + * { margin-top: 8px; }
+.salon .slot-card h4 { font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+.salon .slot-card h4:focus-visible { outline-offset: 4px; }
+.salon .slot-card .btn-row { margin-top: 16px; }
+.salon .slot-card form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--ui-cell); }
+.salon .slot-card form > :is(.legend, .btn-row) { grid-column: 1 / -1; margin-top: 0; }
+.salon .movehint { font-weight: 600; }
+.salon .field { align-content: start; }
+.salon .field label { font-size: .9375rem; }
+.salon .field select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--app-edge); border-radius: 12px; background: #fff; color: var(--ui-ink); font: inherit; font-size: 1rem; cursor: pointer; }
+.salon .field input[type="search"] { -webkit-appearance: none; appearance: none; }
+
 .salon .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 36px; align-items: start; }
-.salon .pair .panel-head { padding-bottom: 8px; border-bottom: 1px solid var(--ui-cell); }
+.salon .pair .panel-head { align-items: center; min-height: 54px; padding-bottom: 8px; border-bottom: 1px solid var(--ui-cell); }
+
+/* The team: how full the week of each one is, and the first hour still free */
+.salon .team li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who see" "gauge gauge" "n n" "next next"; align-items: center; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--ui-cell); }
+.salon .team .who { grid-area: who; }
+.salon .team b { display: block; font-weight: 600; }
+.salon .team .btn { grid-area: see; }
+.salon .gauge { grid-area: gauge; display: block; height: 10px; margin: 8px 0 4px; border-radius: 5px; background: var(--ui-cell); overflow: hidden; }
+.salon .gauge span { display: block; height: 100%; border-radius: 5px; background: var(--ui-ink); }
+.salon .team .n { grid-area: n; color: var(--ui-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.salon .team li > small:not(.n) { grid-area: next; }
+
+/* Money by day: what is already taken, full, and what is still expected, hatched */
+.salon .daybars li { display: grid; grid-template-columns: 2.75em minmax(0, 1fr) 5.6em; align-items: center; gap: 10px; min-height: 48px; border-bottom: 1px solid var(--ui-cell); }
+.salon .daybars li:is(:hover, :focus-visible) { background: rgb(200 189 230 / .35); }
+.salon .daybars li:focus-visible { outline-offset: -3px; }
+.salon .dayname { justify-self: start; font-weight: 600; }
+.salon .dayname.today { padding: 2px 8px; border-radius: 10px; background: var(--ui-ink); color: var(--ui-bg); }
+.salon .track { display: flex; gap: 2px; height: 18px; }
+.salon .track span { min-width: 3px; border-radius: 4px; }
+.salon .track .got { background: var(--ui-ink); }
+.salon .track .due { background: repeating-linear-gradient(135deg, var(--app-edge) 0 3px, var(--ui-cell) 3px 6px); }
+.salon .amt { font-size: .9375rem; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.salon .read { min-height: 2.9em; margin-top: 10px; font-weight: 600; line-height: 1.45; }
+.salon .bill tbody th { width: auto; }
+.salon .bill th, .salon .bill td { padding: 10px 0 10px 12px; font-size: .875rem; }
+.salon .bill tr > :first-child { padding-left: 0; }
+.salon .bill td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.salon .bill thead th:not(:first-child) { text-align: right; }
+#sources { margin-top: 8px; }
+
 .salon .flips li, .salon .botlog li, .salon .svc li, .salon .queue li { border-bottom: 1px solid var(--ui-cell); }
 .salon .flip { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 8px 0; cursor: pointer; }
 .salon .flip input { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 50px; height: 30px; margin: 0; border: 2px solid var(--app-edge); border-radius: 15px; background: none; cursor: pointer; }
 .salon .flip input::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--app-edge); }
 .salon .flip input:checked { border-color: var(--ui-ink); background: var(--ui-ink); }
 .salon .flip input:checked::before { background: var(--ui-card); transform: translateX(20px); }
+.salon .flip input:disabled { opacity: .45; cursor: not-allowed; }
 .salon .botlog li { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 10px; padding: 10px 0; font-size: .9375rem; line-height: 1.4; }
 .salon .botlog .dim { font-size: .875rem; font-variant-numeric: tabular-nums; }
 .salon .botlog li.fresh { margin-top: 6px; padding: 10px 12px; border: 0; border-radius: 12px; background: #ffd3e1; font-weight: 600; }
 .salon .botlog li.fresh .dim { color: var(--ui-ink); }
-.salon .svc li { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 14px; padding: 10px 0; }
-.salon .svc img { display: block; width: 88px; height: 66px; border-radius: 10px; object-fit: cover; }
+.salon .svc li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 64px; padding: 8px 0; }
+.salon .svc li.has-pic { grid-template-columns: 72px minmax(0, 1fr) auto; }
+.salon .svc img { display: block; width: 72px; height: 54px; border-radius: 10px; object-fit: cover; }
 .salon .svc b, .salon .queue b { display: block; font-weight: 600; }
 .salon .svc .n { color: var(--ui-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.salon .svc .flip { min-height: 48px; padding: 0 0 0 8px; }
 .salon .queue li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 8px 0; }
 .salon .queue li > span { flex: none; max-width: 45%; text-align: right; }
+.salon .find { margin: 12px 0 4px; }
+.salon #more { margin-top: 12px; }
+.salon .setts { display: grid; gap: 14px; padding: 14px 0 6px; }
 .salon .keeps { list-style: none; }
 .salon .keeps li { padding: 12px 0; border-bottom: 1px solid var(--ui-cell); }
 .salon .keeps b { font-weight: 600; }
@@ -675,14 +762,18 @@ th[aria-sort] .sort { color: var(--ui-ink); }
   .salon .swipe { display: block; }
   .salon .pair { grid-template-columns: minmax(0, 1fr); }
   .salon .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .salon .figs div:nth-child(n) { padding-left: 18px; border-left: 1px solid var(--ui-cell); }
   .salon .figs div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .salon .slot-card form { grid-template-columns: minmax(0, 1fr); }
+  .salon .slot-card { padding: 16px; }
+  .salon .app-bar { margin-bottom: 24px; padding-bottom: 20px; }
 }
 
 @media (max-width: 760px) {
   .app.salon { padding: 20px 16px 24px; border-radius: 22px; }
   .salon .panel.phone { border-radius: 30px; }
   .salon h2 { font-size: 1.625rem; }
-  .salon .figs dd { font-size: 1.875rem; white-space: normal; overflow-wrap: anywhere; }
+  .salon .figs dd { font-size: 1.625rem; white-space: normal; overflow-wrap: anywhere; }
   .app.trade { padding: 16px; border-radius: 8px; }
   .trade .row { display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 12px 14px; }
   .trade .row .who { flex: 1 1 55%; min-width: 0; }
@@ -915,7 +1006,12 @@ th[aria-sort] .sort { color: var(--ui-ink); }
 .salon .tap:active small { color: inherit; }
 .salon .flip:hover input:not(:checked):not(:focus-visible) { border-color: var(--ui-ink); }
 .salon .flip:hover input:checked:not(:focus-visible) { border-color: var(--ui-ink-2); background: var(--ui-ink-2); }
-.salon .flip input:active { scale: .94; }
+.salon .flip input:active:not(:disabled) { scale: .94; }
+.salon .chips input:not(:checked):hover + span { box-shadow: inset 0 0 0 1px var(--ui-ink); }
+.salon .week td:is(.open, .drop) .slotb:hover { background: var(--ui-card); color: var(--ui-ink); }
+.salon .week td:is(.taken, .kept, .blocked) .slotb:hover { background: rgb(255 255 255 / .22); }
+.salon .slotb:active { scale: .96; }
+.salon .field select:hover { border-color: var(--ui-ink); }
 
 .trade .row:active { background: var(--trade-pit); }
 

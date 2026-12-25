@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Freehour, a booking bot | Morcatt</title>
-<meta name="description" content="For a salon or a clinic: clients book in a Telegram chat and get reminders, and the owner sees the whole week on one screen.">
+<meta name="description" content="For any business that works by appointment: clients book in a Telegram chat and get reminders, and the owner runs the whole week from one screen.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#14161a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Morcatt">
 <meta property="og:title" content="Freehour, a booking bot | Morcatt">
-<meta property="og:description" content="For a salon or a clinic: clients book in a Telegram chat and get reminders, and the owner sees the whole week on one screen.">
+<meta property="og:description" content="For any business that works by appointment: clients book in a Telegram chat and get reminders, and the owner runs the whole week from one screen.">
 <meta property="og:image" content="https://morcatt.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,22 +36,33 @@
 
 <main id="main" class="app-wrap">
 <div class="app-intro">
-<p class="app-kind">Booking bot for a salon or a clinic</p>
+<p class="app-kind">Booking bot for a business that works by appointment</p>
 <h1>Freehour</h1>
-<p class="app-lead">Book a time in the chat, the way a client would in Telegram, then move time forward and watch the reminders go out. The owner's screen follows every step. The app opens in Romanian; the EN button at its top turns it into English. The data is a sample. Nothing you do here is saved or sent.</p>
+<p class="app-lead">Pick a kind of business, then book a time in the chat, the way a client would in Telegram. Move time forward and watch the reminders go out. On the owner's screen every booking opens: confirm it, move it, cancel it or mark a missed visit, and the bot, the waiting list and the numbers follow. The app opens in Romanian; the EN button at its top turns it into English. The data is a sample. Nothing you do here is saved or sent.</p>
 <noscript><p class="app-lead">This page needs JavaScript to respond. <a href="/work/booking/">Read about the project</a>.</p></noscript>
 </div>
 
 <div class="app salon" id="app" lang="ro" hidden>
+<div class="app-bar">
+<fieldset class="kinds">
+<legend data-t="kindLegend">Felul afacerii</legend>
+<div class="chips">
+<label><input type="radio" name="kind" value="salon" checked><span data-t="kSalon">Salon</span></label>
+<label><input type="radio" name="kind" value="dental"><span data-t="kDental">Cabinet stomatologic</span></label>
+<label><input type="radio" name="kind" value="auto"><span data-t="kAuto">Service auto</span></label>
+<label><input type="radio" name="kind" value="fit"><span data-t="kFit">Sală cu antrenori</span></label>
+</div>
+</fieldset>
 <fieldset class="app-lang">
 <legend class="vh" data-t="langLegend">Limba aplicației</legend>
 <label><input type="radio" name="lang" value="ro" aria-label="Română" checked><span>RO</span></label>
 <label><input type="radio" name="lang" value="en" aria-label="English"><span>EN</span></label>
 </fieldset>
+</div>
 <div class="app-cols">
 <div class="app-stack side">
 <section class="panel phone" aria-labelledby="chat-title">
-<div class="chat-top"><img src="/img/app-salon.webp" width="720" height="309" alt="" decoding="async"><div><h2 id="chat-title" data-t="chatTitle">Programări la salon</h2><small data-t="chatSub">Botul, pe telefonul clientului</small></div></div>
+<div class="chat-top"><span class="face" id="face" aria-hidden="true"></span><div><h2 id="chat-title"></h2><small data-t="chatSub">Botul, pe telefonul clientului</small></div></div>
 <div class="chat" id="chat" role="log" aria-labelledby="chat-title" tabindex="0"></div>
 </section>
 <div class="stagebar">
@@ -61,15 +72,45 @@
 </div>
 
 <section class="app-stack" aria-labelledby="dash-title">
-<div class="panel-head"><h2 id="dash-title" data-t="dashTitle">Săptămâna asta la salon</h2><small data-t="dashSub">Ecranul administratorului</small></div>
+<div class="panel-head"><h2 id="dash-title"></h2><small data-t="dashSub">Ecranul administratorului</small></div>
 <dl class="figs" id="figs"></dl>
-<div>
-<div class="scroll" tabindex="0" role="region" aria-labelledby="dash-title"><table class="week" id="week"></table></div>
+<p class="todayline" id="todayline"></p>
+
+<div class="agenda">
+<div class="agenda-bar">
+<fieldset>
+<legend class="vh" data-t="viewLegend">Ce arată calendarul</legend>
+<div class="chips">
+<label><input type="radio" name="view" value="week" checked><span data-t="vWeek">Săptămâna</span></label>
+<label><input type="radio" name="view" value="day"><span data-t="vDay">Azi</span></label>
+</div>
+</fieldset>
+<fieldset id="staff-set">
+<legend class="vh" data-t="staffLegend">Al cui program</legend>
+<div class="chips" id="staff-tabs"></div>
+</fieldset>
+</div>
+<div class="scroll"><table class="week" id="week"></table></div>
 <ul class="marks" aria-label="Ce înseamnă culorile" data-t-label="marks">
-<li class="m-done" data-t="mDone">Vizită încheiată</li><li class="m-ok" data-t="mOk">Confirmat de client</li><li class="m-ask" data-t="mAsk">Amintire trimisă, fără răspuns</li><li class="m-set" data-t="mSet">Programat</li><li class="m-new" data-t="mNew">Programat chiar acum</li>
+<li class="m-done" data-t="mDone">Vizită încheiată</li><li class="m-ok" data-t="mOk">Confirmat de client</li><li class="m-ask" data-t="mAsk">Amintire trimisă, fără răspuns</li><li class="m-set" data-t="mSet">Programat</li><li class="m-new" data-t="mNew">Programat chiar acum</li><li class="m-miss" data-t="mMiss">N-a venit</li><li class="m-held" data-t="mHeld">Oră propusă listei de așteptare</li><li class="m-block" data-t="mBlock">Oră blocată</li>
 </ul>
 <p class="dim swipe" data-t="swipe">Trage în lateral ca să vezi toată săptămâna.</p>
+<p class="dim calhint" data-t="calHint">Apasă pe o programare ca s-o confirmi, s-o muți sau s-o anulezi. Apasă pe o oră liberă ca să treci o programare luată la telefon.</p>
+<section class="slot-card" id="sheet" aria-live="polite" hidden></section>
 </div>
+
+<div class="pair">
+<section aria-labelledby="team-title">
+<div class="panel-head"><h3 id="team-title" data-t="teamTitle">Echipa</h3><small data-t="teamSub">Cât de plină e săptămâna fiecăruia</small></div>
+<ul class="team" id="team"></ul>
+</section>
+<section aria-labelledby="money-title">
+<div class="panel-head"><h3 id="money-title" data-t="moneyTitle">Încasări pe zile</h3><button class="btn quiet small" type="button" id="money-as" aria-pressed="false"></button></div>
+<div id="money"></div>
+<p class="dim" id="sources"></p>
+</section>
+</div>
+
 <div class="pair">
 <section aria-labelledby="auto-title">
 <div class="panel-head"><h3 id="auto-title" data-t="autoTitle">Ce face botul singur</h3></div>
@@ -78,43 +119,43 @@
 <li><label class="flip"><span><span data-t="f2">Amintire cu două ore înainte</span><small data-t="f2s">Un mesaj scurt, în ziua vizitei</small></span><input type="checkbox" role="switch" id="a-two" checked></label></li>
 <li><label class="flip"><span><span data-t="f3">Cere o notă după vizită</span><small data-t="f3s">O singură apăsare, de la 1 la 5</small></span><input type="checkbox" role="switch" id="a-rate" checked></label></li>
 <li><label class="flip"><span><span data-t="f4">Propune ora eliberată celor de pe lista de așteptare</span><small data-t="f4s">Când un client anulează sau își mută programarea</small></span><input type="checkbox" role="switch" id="a-wait" checked></label></li>
-<li><label class="flip"><span><span data-t="f5">Cere avans după două vizite ratate</span><small data-t="f5s">100 de lei țin ora rezervată și se scad din plată</small></span><input type="checkbox" role="switch" id="a-pre" checked></label></li>
+<li><label class="flip"><span><span data-t="f5">Cere avans după două vizite ratate</span><small id="f5s"></small></span><input type="checkbox" role="switch" id="a-pre" checked></label></li>
 <li><label class="flip"><span><span data-t="f6">Cheamă înapoi clienții care n-au mai venit de opt săptămâni</span><small data-t="f6s">Un singur mesaj, cu orele libere din săptămână</small></span><input type="checkbox" role="switch" id="a-back" checked></label></li>
 </ul>
 </section>
 <section aria-labelledby="log-title">
-<div class="panel-head"><h3 id="log-title" data-t="logTitle">Ce a făcut botul</h3><small data-t="logSub">Cele mai noi sus</small></div>
+<div class="panel-head"><h3 id="log-title" data-t="logTitle">Jurnalul zilei</h3><small data-t="logSub">Cele mai noi sus</small></div>
 <ol class="botlog" id="log" aria-live="polite"></ol>
 </section>
 </div>
+
 <div class="pair">
 <section aria-labelledby="svc-title">
-<div class="panel-head"><h3 id="svc-title" data-t="svcTitle">Servicii</h3><small id="rated"></small></div>
+<div class="panel-head"><h3 id="svc-title" data-t="svcTitle">Servicii</h3><small data-t="svcSub">Săptămâna asta. Oprește unul și botul nu-l mai propune</small></div>
 <ul class="svc" id="svc"></ul>
 </section>
 <section aria-labelledby="queue-title">
-<div class="panel-head"><h3 id="queue-title" data-t="queueTitle">Lista de așteptare</h3><small data-t="queueSub">Clienți care au cerut o zi deja plină</small></div>
+<div class="panel-head"><h3 id="queue-title" data-t="queueTitle">Lista de așteptare</h3><small data-t="queueSub">Clienți care așteaptă o oră într-o zi plină</small></div>
 <ul class="queue" id="queue"></ul>
 </section>
 </div>
+
 <div class="pair">
 <section aria-labelledby="people-title">
 <div class="panel-head"><h3 id="people-title" data-t="peopleTitle">Clienți</h3><small data-t="peopleSub">Botul ține minte istoricul fiecăruia</small></div>
-<ul class="queue people">
-<li><div><b>Doina C.</b><small data-t="p1">14 vizite, mai ales la vopsit. Vine o dată la cinci săptămâni</small></div><span class="dim" data-t="p1t">Clientă fidelă</span></li>
-<li><div><b>Tudor P.</b><small data-t="p2">4 programări, la 2 n-a venit și n-a anunțat</small></div><span class="tagged" data-t="p2t">Plătește avans</span></li>
-<li><div><b>Olesea T.</b><small data-t="p3">6 vizite, ultima acum nouă săptămâni</small></div><span class="tagged" data-t="p3t">S-a întors</span></li>
-<li><div><b>Aliona G.</b><small data-t="p4">3 vizite, mereu joia</small></div><span class="dim" data-t="p4t">Pe lista de așteptare</span></li>
-</ul>
+<div class="field find"><label for="find" data-t="findLabel">Caută un client</label><input id="find" type="search" autocomplete="off" spellcheck="false"></div>
+<ul class="queue people" id="people"></ul>
+<p class="dim" id="nobody" hidden data-t="nobody">Niciun client cu numele acesta.</p>
+<button class="btn quiet small" type="button" id="more" aria-expanded="false"></button>
 </section>
 <section aria-labelledby="rules-title">
-<div class="panel-head"><h3 id="rules-title" data-t="rulesTitle">Regulile botului</h3><small data-t="rulesSub">Le stabilește administratorul, o singură dată</small></div>
-<ul class="keeps">
-<li><b data-t="r1">Programarea se poate muta sau anula până cu 24 de ore înainte.</b> <span data-t="r1s">Mai târziu, botul întreabă întâi salonul.</span></li>
-<li><b data-t="r2">După două vizite ratate se cere avans.</b> <span data-t="r2s">100 de lei țin ora următoare și se scad din plată.</span></li>
-<li><b data-t="r3">Ora eliberată ajunge întâi la lista de așteptare.</b> <span data-t="r3s">Dacă n-o ia nimeni într-o oră, o poate lua oricine.</span></li>
-<li><b data-t="r4">Între 13:00 și 14:00 nu se fac programări.</b> <span data-t="r4s">Pauza de masă nu apare deloc în chat.</span></li>
-</ul>
+<div class="panel-head"><h3 id="rules-title" data-t="rulesTitle">Regulile botului</h3><small data-t="rulesSub">Le stabilește administratorul</small></div>
+<div class="setts">
+<div class="field"><label for="r-cancel" data-t="rCancel">Mutare sau anulare fără întrebări</label><select id="r-cancel"><option value="12"></option><option value="24" selected></option><option value="48"></option></select></div>
+<div class="field"><label for="r-pre" data-t="rPre">Avans după două vizite ratate</label><select id="r-pre"><option value="50"></option><option value="100" selected></option><option value="200"></option></select></div>
+<div class="field"><label for="r-hold" data-t="rHold">Ora eliberată rămâne la lista de așteptare</label><select id="r-hold"><option value="30"></option><option value="60" selected></option><option value="120"></option></select></div>
+</div>
+<ul class="keeps" id="keeps"></ul>
 </section>
 </div>
 </section>
@@ -126,13 +167,30 @@
 
 <script>
 (function () {
-  var services = [
-    { id: 'cut', min: 45, price: 250 },
-    { id: 'colour', min: 60, price: 600 },
-    { id: 'beard', min: 30, price: 150 }
-  ];
   var hours = ['09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00'];
-  var today = 1, client = 'Cristina', lang = 'ro';
+  /* It is Tuesday, a little after noon: the hours up to 12:00 have passed */
+  var today = 1, nowAt = 4, client = 'Cristina', lang = 'ro', kind = 'salon';
+
+  var POOL = ['Doina C.', 'Sergiu B.', 'Natalia R.', 'Vasile M.', 'Olesea T.', 'Andrei L.', 'Ludmila S.', 'Tudor P.', 'Aliona G.',
+    'Ion V.', 'Mihai D.', 'Elena S.', 'Pavel N.', 'Rodica B.', 'Victor A.', 'Maria T.', 'Nicolae G.', 'Tatiana M.', 'Dumitru R.',
+    'Angela P.', 'Ștefan C.', 'Veronica L.', 'Gheorghe B.', 'Daniela F.', 'Radu T.', 'Svetlana O.'];
+  /* What happened before this week: visits, missed visits, weeks since the last one */
+  var PAST = {};
+  POOL.forEach(function (name, i) { PAST[name] = [1 + (i * 7) % 9, 0, 2 + i % 5]; });
+  PAST['Doina C.'] = [14, 0, 5]; PAST['Tudor P.'] = [3, 1, 4]; PAST['Olesea T.'] = [6, 0, 9]; PAST['Aliona G.'] = [3, 0, 2];
+  PAST['Ion V.'] = [5, 0, 3]; PAST['Radu T.'] = [0, 0, 0]; PAST['Svetlana O.'] = [0, 0, 0]; PAST['Mihai D.'] = [11, 0, 4];
+
+  /* One product, four kinds of business. Each has its people, what each of them does, and its prices. */
+  var KINDS = {
+    salon: { seed: 11, mark: 'S', staff: ['Irina M.', 'Victor R.'], does: [[0, 1], [0, 2]],
+      svc: [{ min: 45, price: 250, img: 'cut' }, { min: 60, price: 600, img: 'colour' }, { min: 30, price: 150, img: 'beard' }] },
+    dental: { seed: 23, mark: 'C', staff: ['Dr. Lilia C.', 'Dr. Eugen T.', 'Dr. Corina A.'], does: [[0, 1, 2], [0, 1, 2], [0, 3]],
+      svc: [{ min: 30, price: 250 }, { min: 45, price: 800 }, { min: 60, price: 900 }, { min: 30, price: 400 }] },
+    auto: { seed: 37, mark: 'A', staff: ['Vitalie C.', 'Ghenadie P.'], does: [[0, 2, 3], [1, 4]],
+      svc: [{ min: 45, price: 450 }, { min: 30, price: 300 }, { min: 60, price: 700 }, { min: 30, price: 350 }, { min: 45, price: 500 }] },
+    fit: { seed: 41, mark: 'F', staff: ['Dan R.', 'Alina V.'], does: [[0, 1, 3], [0, 2, 3]],
+      svc: [{ min: 60, price: 300 }, { min: 45, price: 200 }, { min: 30, price: 150 }, { min: 60, price: 450 }] }
+  };
 
   /* Every text of the app, once for each language. The fixed texts of the page are written
      in Romanian in the markup above (data-t); their English is in en.fixed. */
@@ -141,14 +199,34 @@
       sep: '.',
       days: ['Lu', 'Ma', 'Mi', 'Jo', 'Vi'],
       dayNames: ['luni', 'marți', 'miercuri', 'joi', 'vineri'],
-      services: ['Tuns', 'Vopsit', 'Aranjat barbă'],
+      kinds: {
+        salon: { title: 'Programări la salon', dash: 'Săptămâna asta la salon', ask: 'Aici vă puteți programa la salon. Ce serviciu doriți?',
+          roles: ['stilistă', 'frizer'], services: ['Tuns', 'Vopsit', 'Aranjat barbă'] },
+        dental: { title: 'Programări la cabinet', dash: 'Săptămâna asta la cabinet', ask: 'Aici vă puteți programa la cabinetul stomatologic. Pentru ce veniți?',
+          roles: ['medic stomatolog', 'medic stomatolog', 'ortodont'], services: ['Consultație', 'Igienizare', 'Plombă', 'Control aparat dentar'] },
+        auto: { title: 'Programări la service', dash: 'Săptămâna asta la service', ask: 'Aici vă puteți programa mașina la service. Ce lucrare doriți?',
+          roles: ['mecanic', 'electrician auto'], services: ['Schimb de ulei', 'Diagnoză', 'Plăcuțe de frână', 'Schimb de roți', 'Aer condiționat'] },
+        fit: { title: 'Programări la sală', dash: 'Săptămâna asta la sală', ask: 'Aici vă puteți programa la un antrenor. Ce antrenament doriți?',
+          roles: ['antrenor', 'antrenoare'], services: ['Antrenament personal', 'Evaluare inițială', 'Stretching', 'Antrenament în doi'] }
+      },
       slot: function (d, h) { return d + ' la ' + h; },
-      hello: function (c) { return 'Bună ziua, ' + c + '. Aici vă puteți programa la salon. Ce serviciu doriți?'; },
+      todayAt: function (h) { return 'azi la ' + h; },
+      withWho: function (name) { return 'la ' + name; },
+      hello: function (c, ask) { return 'Bună ziua, ' + c + '. ' + ask; },
+      whoQ: 'La cine?',
+      anyone: 'Oricine e liber',
       whichDay: 'În ce zi?',
-      dayFull: function (d) { return cap(day(d)) + ' nu mai e nicio oră liberă. Alegeți altă zi.'; },
+      dayFull: function (d) { return cap(day(d)) + ' nu mai e nicio oră liberă.'; },
+      waitMe: 'Anunță-mă dacă se eliberează',
+      waitOk: function (d) { return 'V-am trecut pe lista de așteptare pentru ' + day(d) + '. Vă scriu imediat ce se eliberează o oră.'; },
+      offerMe: function (k) { return 'S-a eliberat o oră: ' + place(k) + '. O luați?'; },
+      takeIt: 'Da, o iau',
+      leaveIt: 'Nu, mulțumesc',
+      leftList: 'Am înțeles. V-am scos de pe lista de așteptare.',
+      gone: 'Ora s-a ocupat între timp. Alegeți alta?',
       otherDay: 'Altă zi',
       freeOn: function (d) { return 'Ore libere ' + day(d) + ':'; },
-      booked: function (s, k, remind) { return 'V-am programat: ' + svc(s) + ', ' + slot(k) + '.' + (remind ? ' Vă amintim cu o zi înainte.' : ''); },
+      booked: function (s, k, remind, h) { return 'V-am programat: ' + svc(s) + ', ' + place(k) + '.' + (remind ? ' Vă amintim cu o zi înainte.' : '') + ' Puteți muta sau anula până cu ' + hrs(h) + ' înainte.'; },
       move: 'Mută',
       cancel: 'Anulează',
       yes: 'Da, vin',
@@ -158,12 +236,15 @@
       again: 'Altă programare',
       outOf: function (n) { return n + ' din 5'; },
       thanks: 'Mulțumim. Vă puteți programa din nou oricând.',
-      remind: function (s, k) { return 'Vă amintim: ' + svc(s) + ', ' + slot(k) + '. Veniți?'; },
+      remind: function (s, k) { return 'Vă amintim: ' + svc(s) + ', ' + place(k) + '. Veniți?'; },
       twoHours: function (h) { return 'Vă așteptăm azi la ' + h + '.'; },
       howWas: function (c) { return 'Mulțumim că ați venit, ' + c + '. Cum a fost?'; },
+      ownerCancelled: function (k) { return 'Ne pare rău, programarea de ' + slot(k) + ' a fost anulată de administrator. Alegeți altă oră?'; },
+      ownerMoved: function (k) { return 'Programarea dumneavoastră a fost mutată: ' + place(k) + '.'; },
+      missedMsg: 'Nu ați ajuns la programare. Vă puteți programa din nou oricând.',
       now: 'Acum',
       mon: 'Lu',
-      nNew: function (c, k, s) { return 'Programare nouă prin bot: ' + c + ', ' + slot(k) + ', ' + svc(s) + '.'; },
+      nNew: function (c, k, s) { return 'Programare nouă prin bot: ' + c + ', ' + place(k) + ', ' + low(svc(s)) + '.'; },
       nOk: function (c, k) { return c + ' a confirmat pentru ' + slot(k) + '.'; },
       nMove: function (c, k) { return c + ' își mută programarea. Ora de ' + slot(k) + ' e din nou liberă.'; },
       nCancel: function (c, k) { return 'Anulat de client: ' + c + ', ' + slot(k) + '.'; },
@@ -172,39 +253,131 @@
       nRemindNo: function (c, k) { return c + ' a primit amintirea pentru ' + slot(k) + '. Încă n-a răspuns.'; },
       nTwo: function (c) { return c + ' a primit mesajul de cu două ore înainte.'; },
       nAskRate: function (c) { return 'Notă cerută după vizită: ' + c + '.'; },
-      nOffer: function (k, who) { return who + ', de pe lista de așteptare, a primit oferta pentru ' + slot(k) + '.'; },
-      nPre: 'Lui Tudor P. i s-a cerut un avans de 100 de lei pentru miercuri, după două vizite ratate.',
-      nBack: 'Invitație trimisă la 3 clienți care n-au mai venit de opt săptămâni. Olesea T. s-a programat joi la 17:00.',
+      nOffer: function (k, who) { return who + ', de pe lista de așteptare, a primit oferta pentru ' + place(k) + '.'; },
+      nWaitMe: function (c, d) { return c + ' s-a trecut pe lista de așteptare pentru ' + day(d) + '.'; },
+      nTook: function (c, k) { return c + ' a luat ora eliberată: ' + place(k) + '.'; },
+      nLeft: function (c) { return c + ' a ieșit de pe lista de așteptare.'; },
+      nMissMon: function (c, k) { return c + ' n-a venit ' + slot(k) + ' și n-a anunțat.'; },
+      nPre: function (c, n) { return c + ': două vizite ratate. Pentru miercuri botul i-a cerut un avans de ' + leis(n) + '.'; },
+      nPreNext: function (c, n) { return c + ': două vizite ratate. La următoarea programare botul cere un avans de ' + leis(n) + '.'; },
+      nBack: function (k) { return 'Invitație trimisă la 3 clienți care n-au mai venit de opt săptămâni. Olesea T. s-a programat ' + slot(k) + '.'; },
+      oOk: function (c, k) { return 'Confirmat la telefon: ' + c + ', ' + slot(k) + '.'; },
+      oDone: function (c, k) { return 'Vizită încheiată: ' + c + ', ' + slot(k) + '.'; },
+      oMiss: function (c, k) { return c + ' n-a venit ' + slot(k) + '.'; },
+      oCancel: function (c, k) { return 'Anulat de administrator: ' + c + ', ' + slot(k) + '.'; },
+      oMove: function (c, a, b) { return c + ', mutat de administrator de ' + slot(a) + ' pe ' + place(b) + '.'; },
+      oAdd: function (c, k, s) { return 'Programare luată la telefon: ' + c + ', ' + place(k) + ', ' + low(svc(s)) + '.'; },
+      oBlock: function (k) { return 'Oră blocată de administrator: ' + place(k) + '.'; },
+      oFree: function (k) { return 'Oră deblocată: ' + place(k) + '.'; },
+      oSvcOff: function (s) { return 'Botul nu mai propune: ' + low(svc(s)) + '.'; },
+      oSvcOn: function (s) { return 'Botul propune din nou: ' + low(svc(s)) + '.'; },
       skips: ['Treci la ziua dinainte', 'Treci la ziua vizitei', 'Treci după vizită', 'Ia-o de la început'],
       nows: ['Programarea a fost făcută chiar acum.', 'E ziua dinaintea vizitei.', 'E ziua vizitei, cu două ore înainte.', 'Vizita s-a încheiat.'],
       pick: 'Alege un răspuns în chat ca să mergi mai departe.',
+      waitNow: 'Ești pe lista de așteptare. Anulează o programare din ziua aceea pe ecranul administratorului și ora eliberată ajunge la cei care așteaptă.',
       off: ' Nu pleacă niciun mesaj: pasul e oprit pe ecranul administratorului.',
-      figs: ['Programări', 'Săptămână ocupată', 'Amintiri cu răspuns', 'Încasări așteptate'],
+      figs: ['Programări', 'Ore ocupate', 'Amintiri cu răspuns', 'Încasări așteptate', 'Vizite ratate', 'Nota medie'],
+      figBot: function (n) { return n + ' prin bot'; },
+      figFree: function (n) { return count(n, 'oră liberă', 'ore libere'); },
+      figAsk: function (n) { return n ? n + ' fără răspuns' : 'toate cu răspuns'; },
+      figTaken: function (m) { return 'din care încasați ' + m; },
+      figPast: 'din vizitele de până acum',
+      figRates: function (n) { return 'din ' + count(n, 'notă', 'note'); },
       of: function (a, b) { return a + ' din ' + b; },
-      svcLine: function (min, price) { return min + ' min, ' + price; },
-      svcCount: function (n) { return count(n, 'programare', 'programări') + ' săptămâna asta'; },
-      rated: function (avg, n) { return 'Nota ' + avg.replace('.', ',') + ' din ' + count(n, 'vizită', 'vizite'); },
+      todayLine: function (d, n, done) { return 'Azi, ' + day(d) + ': ' + count(n, 'programare', 'programări') + ', ' + done + ' încheiate.'; },
+      nextLine: function (h, c, s, name) { return ' Urmează la ' + h + ': ' + c + ', ' + low(svc(s)) + ', la ' + name + '.'; },
+      fullLine: function (d, n) { return ' ' + cap(day(d)) + ' e plin' + (n ? ', iar ' + (n === 1 ? 'o persoană așteaptă' : n + ' persoane așteaptă') + ' o oră.' : '.'); },
       free: 'Liber',
-      states: { done: 'vizită încheiată', ok: 'confirmat', ask: 'amintire trimisă, fără răspuns', set: 'programat' },
+      moveHere: 'Mută aici',
+      block: 'Blocat',
+      heldFor: function (who) { return 'Propusă: ' + who; },
+      lunch: 'Pauză de masă',
+      states: { done: 'vizită încheiată', ok: 'confirmat', ask: 'amintire trimisă, fără răspuns', set: 'programat', miss: 'n-a venit' },
       justNow: 'programat chiar acum',
       todayToo: ', azi',
+      shTaken: function (c, s) { return c + ', ' + low(svc(s)); },
+      shLine: function (k, min, price) { return cap(place(k)) + '. ' + count(min, 'minut', 'minute') + ', ' + price + '.'; },
+      shSrc: { bot: 'Programare făcută prin bot.', phone: 'Programare luată la telefon.', desk: 'Programare trecută la recepție.' },
+      shState: { done: 'Vizita s-a încheiat.', ok: 'Clientul a confirmat.', ask: 'Amintirea a plecat, încă fără răspuns.', set: 'Amintirea pleacă cu o zi înainte.', miss: 'Clientul n-a venit.' },
+      shFree: function (k) { return cap(place(k)); },
+      shFreeSub: 'Oră liberă.',
+      shHeld: function (who) { return 'Oră liberă, propusă lui ' + who + ' de pe lista de așteptare.'; },
+      shBlocked: 'Oră blocată de administrator. Botul n-o mai propune.',
+      shMoving: 'Alege în calendar ora liberă pe care se mută. Poți schimba ziua sau omul din echipă.',
+      shCant: function (name, s) { return name + ' nu face ' + low(svc(s)) + '. Alege altă oră.'; },
+      bOk: 'Confirmă la telefon', bMove: 'Mută', bCancel: 'Anulează programarea', bDone: 'A venit', bMiss: 'N-a venit',
+      bStop: 'Renunță la mutare', bClose: 'Închide', bBlock: 'Blochează ora', bFree: 'Deblochează ora', bAdd: 'Programează',
+      addLegend: 'Programare luată la telefon',
+      addWho: 'Numele clientului', addSvc: 'Serviciul', addErr: 'Scrie numele clientului.',
+      teamLoad: function (a, b) { return a + ' din ' + count(b, 'oră', 'ore'); },
+      teamNext: function (text) { return 'Prima oră liberă: ' + text; },
+      teamNone: 'Nicio oră liberă până vineri',
+      teamSee: 'Vezi programul',
+      teamSeeOf: function (name) { return 'Vezi programul: ' + name; },
+      asTable: 'Arată ca tabel', asChart: 'Arată ca grafic',
+      taken: 'Încasat', due: 'Așteptat', total: 'Total', dayCol: 'Ziua',
+      moneyAll: function (a, b) { return 'Toată săptămâna: ' + a + ' încasați, ' + b + ' așteptați.'; },
+      moneyDay: function (d, a, b) { return cap(day(d)) + ': ' + a + ' încasați, ' + b + ' așteptați.'; },
+      moneyAria: 'Încasări pe zile, încasat și așteptat',
+      sources: function (bot, all, phone, desk) { return bot + ' din ' + count(all, 'programare', 'programări') + ' au venit prin bot, fără niciun telefon. ' + phone + ' au fost luate la telefon, ' + desk + ' la recepție.'; },
+      f5s: function (n) { return cap(leis(n)) + ' țin ora rezervată și se scad din plată'; },
+      svcLine: function (min, price) { return min + ' min, ' + price; },
+      svcCount: function (n, m) { return count(n, 'programare', 'programări') + ', ' + m; },
+      svcOn: function (s) { return 'Botul propune: ' + low(svc(s)); },
       anyTime: function (d) { return cap(day(d)) + ', la orice oră'; },
+      onlyWith: function (d, name) { return cap(day(d)) + ', doar la ' + name; },
       offered: function (k) { return 'I s-a propus ' + slot(k); },
       waits: 'Așteaptă',
+      pNew: 'Client nou',
+      pVisits: function (v, m) { return count(v, 'vizită', 'vizite') + (m ? (m === 1 ? ', una ratată' : ', ' + m + ' ratate') : ''); },
+      pNext: function (k) { return '. Vine ' + slot(k); },
+      pLast: function (w) { return '. Ultima acum ' + count(w, 'săptămână', 'săptămâni'); },
+      tags: { pre: 'Plătește avans', back: 'S-a întors', wait: 'Pe lista de așteptare', often: 'Vine des', fresh: 'Nou', away: 'N-a mai venit', asked: 'Invitat luni' },
+      more: function (n) { return 'Arată toți clienții (' + n + ')'; },
+      less: 'Arată mai puțini',
+      hrs: { 12: '12 ore', 24: '24 de ore', 48: '48 de ore' },
+      rCancelOpt: function (h) { return 'până cu ' + hrs(h) + ' înainte'; },
+      rHoldOpt: { 30: '30 de minute', 60: 'o oră', 120: 'două ore' },
+      keeps: function (h, n, hold) {
+        return [['Mai târziu de ' + hrs(h) + ', botul întreabă întâi administratorul.', 'Clientul primește răspunsul în același chat.'],
+          ['După două vizite ratate se cere avans.', cap(leis(n)) + ' țin ora următoare și se scad din plată.'],
+          ['Ora eliberată ajunge întâi la lista de așteptare.', 'Dacă n-o ia nimeni în ' + T().rHoldOpt[hold] + ', o poate lua oricine.'],
+          ['Între 13:00 și 14:00 nu se fac programări.', 'Pauza de masă nu apare deloc în chat.']];
+      },
       photo: 'Salonul: scaune de coafor, podea de marmură și o canapea de piele.'
     },
     en: {
       sep: ',',
       days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
       dayNames: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      services: ['Haircut', 'Colour', 'Beard trim'],
+      kinds: {
+        salon: { title: 'Salon booking', dash: 'This week at the salon', ask: 'I take the bookings for the salon. What would you like?',
+          roles: ['stylist', 'barber'], services: ['Haircut', 'Colour', 'Beard trim'] },
+        dental: { title: 'Dental booking', dash: 'This week at the practice', ask: 'I take the bookings for the dental practice. What do you need?',
+          roles: ['dentist', 'dentist', 'orthodontist'], services: ['Check-up', 'Cleaning', 'Filling', 'Braces check'] },
+        auto: { title: 'Garage booking', dash: 'This week at the garage', ask: 'I take the bookings for the garage. What does the car need?',
+          roles: ['mechanic', 'car electrician'], services: ['Oil change', 'Diagnostics', 'Brake pads', 'Tyre change', 'Air conditioning'] },
+        fit: { title: 'Gym booking', dash: 'This week at the gym', ask: 'I take the bookings for the trainers. Which session would you like?',
+          roles: ['trainer', 'trainer'], services: ['Personal training', 'First assessment', 'Stretching', 'Training for two'] }
+      },
       slot: function (d, h) { return d + ' at ' + h; },
-      hello: function (c) { return 'Hello, ' + c + '. I take the bookings for the salon. What would you like?'; },
+      todayAt: function (h) { return 'today at ' + h; },
+      withWho: function (name) { return 'with ' + name; },
+      hello: function (c, ask) { return 'Hello, ' + c + '. ' + ask; },
+      whoQ: 'With whom?',
+      anyone: 'Whoever is free',
       whichDay: 'Which day?',
-      dayFull: function (d) { return 'Nothing is free on ' + day(d) + '. Pick another day.'; },
+      dayFull: function (d) { return 'Nothing is free on ' + day(d) + '.'; },
+      waitMe: 'Tell me if a time frees up',
+      waitOk: function (d) { return 'You are on the waiting list for ' + day(d) + '. I will write the moment a time frees up.'; },
+      offerMe: function (k) { return 'A time has freed up: ' + place(k) + '. Do you want it?'; },
+      takeIt: 'Yes, I will take it',
+      leaveIt: 'No, thank you',
+      leftList: 'Understood. You are off the waiting list.',
+      gone: 'That time was taken in the meantime. Pick another one?',
       otherDay: 'Another day',
       freeOn: function (d) { return 'Free times on ' + day(d) + ':'; },
-      booked: function (s, k, remind) { return 'Booked: ' + svc(s) + ', ' + slot(k) + '.' + (remind ? ' I will remind you the day before.' : ''); },
+      booked: function (s, k, remind, h) { return 'Booked: ' + svc(s) + ', ' + place(k) + '.' + (remind ? ' I will remind you the day before.' : '') + ' You can move or cancel until ' + hrs(h) + ' before.'; },
       move: 'Move it',
       cancel: 'Cancel it',
       yes: 'Yes, I am coming',
@@ -214,12 +387,15 @@
       again: 'Book another time',
       outOf: function (n) { return n + ' out of 5'; },
       thanks: 'Thank you. You can book again any time.',
-      remind: function (s, k) { return 'Reminder: ' + svc(s) + ', ' + slot(k) + '. Are you coming?'; },
+      remind: function (s, k) { return 'Reminder: ' + svc(s) + ', ' + place(k) + '. Are you coming?'; },
       twoHours: function (h) { return 'See you today at ' + h + '.'; },
       howWas: function (c) { return 'Thank you for coming, ' + c + '. How was it?'; },
+      ownerCancelled: function (k) { return 'Sorry, your booking on ' + slot(k) + ' was cancelled by the owner. Would you like another time?'; },
+      ownerMoved: function (k) { return 'Your booking was moved: ' + place(k) + '.'; },
+      missedMsg: 'You missed your booking. You can book again any time.',
       now: 'Now',
       mon: 'Mon',
-      nNew: function (c, k, s) { return 'New booking from the bot: ' + c + ', ' + slot(k) + ', ' + svc(s) + '.'; },
+      nNew: function (c, k, s) { return 'New booking from the bot: ' + c + ', ' + place(k) + ', ' + low(svc(s)) + '.'; },
       nOk: function (c, k) { return c + ' confirmed ' + slot(k) + '.'; },
       nMove: function (c, k) { return c + ' is moving the booking. ' + slot(k) + ' is free again.'; },
       nCancel: function (c, k) { return 'Cancelled by the client: ' + c + ', ' + slot(k) + '.'; },
@@ -228,80 +404,136 @@
       nRemindNo: function (c, k) { return 'Reminder sent to ' + c + ' for ' + slot(k) + '. No answer yet.'; },
       nTwo: function (c) { return 'Two-hour reminder sent to ' + c + '.'; },
       nAskRate: function (c) { return 'Rating request sent to ' + c + '.'; },
-      nOffer: function (k, who) { return slot(k) + ' offered to ' + who + ' from the waiting list.'; },
-      nPre: 'Prepayment of 100 lei asked from Tudor P. for Wednesday, after two missed visits.',
-      nBack: 'Invitation sent to 3 clients not seen for eight weeks. Olesea T. booked Thursday at 17:00.',
+      nOffer: function (k, who) { return who + ' from the waiting list was offered ' + place(k) + '.'; },
+      nWaitMe: function (c, d) { return c + ' joined the waiting list for ' + day(d) + '.'; },
+      nTook: function (c, k) { return c + ' took the freed time: ' + place(k) + '.'; },
+      nLeft: function (c) { return c + ' left the waiting list.'; },
+      nMissMon: function (c, k) { return c + ' did not come on ' + slot(k) + ' and gave no word.'; },
+      nPre: function (c, n) { return c + ': two missed visits. For Wednesday the bot asked for a prepayment of ' + leis(n) + '.'; },
+      nPreNext: function (c, n) { return c + ': two missed visits. At the next booking the bot asks for a prepayment of ' + leis(n) + '.'; },
+      nBack: function (k) { return 'Invitation sent to 3 clients not seen for eight weeks. Olesea T. booked ' + slot(k) + '.'; },
+      oOk: function (c, k) { return 'Confirmed by phone: ' + c + ', ' + slot(k) + '.'; },
+      oDone: function (c, k) { return 'Visit done: ' + c + ', ' + slot(k) + '.'; },
+      oMiss: function (c, k) { return c + ' did not come on ' + slot(k) + '.'; },
+      oCancel: function (c, k) { return 'Cancelled by the owner: ' + c + ', ' + slot(k) + '.'; },
+      oMove: function (c, a, b) { return c + ' moved by the owner from ' + slot(a) + ' to ' + place(b) + '.'; },
+      oAdd: function (c, k, s) { return 'Booking taken by phone: ' + c + ', ' + place(k) + ', ' + low(svc(s)) + '.'; },
+      oBlock: function (k) { return 'Hour blocked by the owner: ' + place(k) + '.'; },
+      oFree: function (k) { return 'Hour unblocked: ' + place(k) + '.'; },
+      oSvcOff: function (s) { return 'The bot no longer offers: ' + low(svc(s)) + '.'; },
+      oSvcOn: function (s) { return 'The bot offers again: ' + low(svc(s)) + '.'; },
       skips: ['Skip to the day before', 'Skip to the day of the visit', 'Skip to after the visit', 'Start again'],
       nows: ['The booking was made just now.', 'It is now the day before the visit.', 'It is now the day of the visit, two hours before.', 'The visit is over.'],
       pick: 'Pick an answer in the chat to go on.',
+      waitNow: 'You are on the waiting list. Cancel a booking of that day on the owner\'s screen and the freed time goes to those who wait.',
       off: ' No message goes out: that step is switched off on the owner\'s screen.',
-      figs: ['Bookings', 'Week filled', 'Reminders answered', 'Expected this week'],
+      figs: ['Bookings', 'Hours filled', 'Reminders answered', 'Expected this week', 'Missed visits', 'Average rating'],
+      figBot: function (n) { return n + ' through the bot'; },
+      figFree: function (n) { return count(n, 'free hour', 'free hours'); },
+      figAsk: function (n) { return n ? n + ' not answered' : 'all answered'; },
+      figTaken: function (m) { return m + ' already taken'; },
+      figPast: 'of the visits so far',
+      figRates: function (n) { return 'from ' + count(n, 'rating', 'ratings'); },
       of: function (a, b) { return a + ' of ' + b; },
-      svcLine: function (min, price) { return min + ' min, ' + price; },
-      svcCount: function (n) { return n + (n === 1 ? ' booking' : ' bookings') + ' this week'; },
-      rated: function (avg, n) { return 'Rated ' + avg + ' from ' + n + ' visits'; },
+      todayLine: function (d, n, done) { return 'Today, ' + day(d) + ': ' + count(n, 'booking', 'bookings') + ', ' + done + ' done.'; },
+      nextLine: function (h, c, s, name) { return ' Next at ' + h + ': ' + c + ', ' + low(svc(s)) + ', with ' + name + '.'; },
+      fullLine: function (d, n) { return ' ' + day(d) + ' is full' + (n ? ' and ' + (n === 1 ? 'one person is' : n + ' people are') + ' waiting for a time.' : '.'); },
       free: 'Free',
-      states: { done: 'visit done', ok: 'confirmed', ask: 'reminder sent, no answer yet', set: 'booked' },
+      moveHere: 'Move here',
+      block: 'Blocked',
+      heldFor: function (who) { return 'Offered: ' + who; },
+      lunch: 'Lunch break',
+      states: { done: 'visit done', ok: 'confirmed', ask: 'reminder sent, no answer yet', set: 'booked', miss: 'did not come' },
       justNow: 'booked just now',
       todayToo: ', today',
+      shTaken: function (c, s) { return c + ', ' + low(svc(s)); },
+      shLine: function (k, min, price) { return cap(place(k)) + '. ' + count(min, 'minute', 'minutes') + ', ' + price + '.'; },
+      shSrc: { bot: 'Booked through the bot.', phone: 'Taken by phone.', desk: 'Added at the desk.' },
+      shState: { done: 'The visit is done.', ok: 'The client confirmed.', ask: 'The reminder went out, no answer yet.', set: 'The reminder goes out the day before.', miss: 'The client did not come.' },
+      shFree: function (k) { return cap(place(k)); },
+      shFreeSub: 'A free hour.',
+      shHeld: function (who) { return 'A free hour, offered to ' + who + ' from the waiting list.'; },
+      shBlocked: 'Blocked by the owner. The bot no longer offers it.',
+      shMoving: 'Pick the free hour in the calendar where it goes. You can change the day or the person.',
+      shCant: function (name, s) { return name + ' does not do ' + low(svc(s)) + '. Pick another hour.'; },
+      bOk: 'Confirm by phone', bMove: 'Move', bCancel: 'Cancel the booking', bDone: 'Came', bMiss: 'Did not come',
+      bStop: 'Stop moving', bClose: 'Close', bBlock: 'Block the hour', bFree: 'Unblock the hour', bAdd: 'Book it',
+      addLegend: 'A booking taken by phone',
+      addWho: 'Client\'s name', addSvc: 'Service', addErr: 'Write the client\'s name.',
+      teamLoad: function (a, b) { return a + ' of ' + count(b, 'hour', 'hours'); },
+      teamNext: function (text) { return 'First free hour: ' + text; },
+      teamNone: 'No free hour left this week',
+      teamSee: 'See the week',
+      teamSeeOf: function (name) { return 'See the week of ' + name; },
+      asTable: 'Show as table', asChart: 'Show as chart',
+      taken: 'Taken', due: 'Expected', total: 'Total', dayCol: 'Day',
+      moneyAll: function (a, b) { return 'The whole week: ' + a + ' taken, ' + b + ' expected.'; },
+      moneyDay: function (d, a, b) { return day(d) + ': ' + a + ' taken, ' + b + ' expected.'; },
+      moneyAria: 'Money by day, taken and expected',
+      sources: function (bot, all, phone, desk) { return bot + ' of ' + count(all, 'booking', 'bookings') + ' came through the bot, with no phone call. ' + phone + ' were taken by phone, ' + desk + ' at the desk.'; },
+      f5s: function (n) { return cap(leis(n)) + ' hold the time, taken off the bill'; },
+      svcLine: function (min, price) { return min + ' min, ' + price; },
+      svcCount: function (n, m) { return count(n, 'booking', 'bookings') + ', ' + m; },
+      svcOn: function (s) { return 'The bot offers: ' + low(svc(s)); },
       anyTime: function (d) { return 'Any time on ' + day(d); },
+      onlyWith: function (d, name) { return day(d) + ', only with ' + name; },
       offered: function (k) { return 'Offered ' + slot(k); },
       waits: 'Waiting',
+      pNew: 'New client',
+      pVisits: function (v, m) { return count(v, 'visit', 'visits') + (m ? ', ' + m + ' missed' : ''); },
+      pNext: function (k) { return '. Coming ' + slot(k); },
+      pLast: function (w) { return '. The last one ' + count(w, 'week', 'weeks') + ' ago'; },
+      tags: { pre: 'Prepays first', back: 'Came back', wait: 'On the waiting list', often: 'Regular', fresh: 'New', away: 'Not seen lately', asked: 'Invited on Monday' },
+      more: function (n) { return 'Show all clients (' + n + ')'; },
+      less: 'Show fewer',
+      hrs: { 12: '12 hours', 24: '24 hours', 48: '48 hours' },
+      rCancelOpt: function (h) { return 'until ' + hrs(h) + ' before'; },
+      rHoldOpt: { 30: '30 minutes', 60: 'one hour', 120: 'two hours' },
+      keeps: function (h, n, hold) {
+        return [['Later than ' + hrs(h) + ' before, the bot asks the owner first.', 'The client gets the answer in the same chat.'],
+          ['Two missed visits mean a prepayment.', cap(leis(n)) + ' hold the next time and come off the bill.'],
+          ['A freed time goes to the waiting list first.', 'If nobody takes it in ' + T().rHoldOpt[hold] + ', it is open to everyone again.'],
+          ['No bookings from 13:00 to 14:00.', 'The lunch hour never shows up in the chat.']];
+      },
       photo: 'The salon: styling chairs, a marble floor and a leather sofa.',
       fixed: {
+        kindLegend: 'Kind of business', kSalon: 'Salon', kDental: 'Dental practice', kAuto: 'Car service', kFit: 'Gym with trainers',
         langLegend: 'Language of the app',
-        chatTitle: 'Salon booking', chatSub: 'Bot, on the client\'s phone',
-        dashTitle: 'This week at the salon', dashSub: 'The owner\'s screen',
+        chatSub: 'Bot, on the client\'s phone', dashSub: 'The owner\'s screen',
+        viewLegend: 'What the calendar shows', vWeek: 'Week', vDay: 'Today', staffLegend: 'Whose week',
         marks: 'What the colours mean',
         mDone: 'Visit done', mOk: 'Confirmed by the client', mAsk: 'Reminder sent, no answer yet', mSet: 'Booked', mNew: 'Booked just now',
+        mMiss: 'Did not come', mHeld: 'Hour offered to the waiting list', mBlock: 'Hour blocked',
         swipe: 'Swipe sideways for the whole week.',
+        calHint: 'Press a booking to confirm, move or cancel it. Press a free hour to add a booking taken by phone.',
+        teamTitle: 'The team', teamSub: 'How full each week is',
+        moneyTitle: 'Money by day',
         autoTitle: 'What the bot does alone',
         f1: 'Reminder the day before', f1s: 'With buttons to confirm, move or cancel',
         f2: 'Reminder two hours before', f2s: 'A short message on the day',
         f3: 'Ask for a rating after the visit', f3s: 'One tap, from 1 to 5',
         f4: 'Offer a freed time to the waiting list', f4s: 'When a client cancels or moves',
-        f5: 'Ask for a prepayment after two missed visits', f5s: '100 lei hold the time, taken off the bill',
+        f5: 'Ask for a prepayment after two missed visits',
         f6: 'Invite back clients not seen for eight weeks', f6s: 'One message, with the free times of the week',
-        logTitle: 'What the bot did', logSub: 'Newest first',
-        svcTitle: 'Services',
-        queueTitle: 'Waiting list', queueSub: 'Clients who asked for a full day',
+        logTitle: 'The log of the day', logSub: 'Newest first',
+        svcTitle: 'Services', svcSub: 'This week. Switch one off and the bot stops offering it',
+        queueTitle: 'Waiting list', queueSub: 'Clients waiting for a time on a full day',
         peopleTitle: 'Clients', peopleSub: 'The bot keeps the history of each one',
-        p1: '14 visits, mostly colour. Comes every five weeks', p1t: 'Regular',
-        p2: '4 bookings, 2 missed without a word', p2t: 'Prepays first',
-        p3: '6 visits, the last one nine weeks ago', p3t: 'Came back',
-        p4: '3 visits, always on a Thursday', p4t: 'On the waiting list',
-        rulesTitle: 'Rules the bot keeps', rulesSub: 'Set once by the owner',
-        r1: 'Free to move or cancel until 24 hours before.', r1s: 'Later than that, the bot asks the salon first.',
-        r2: 'Two missed visits mean a prepayment.', r2s: '100 lei hold the next time and come off the bill.',
-        r3: 'A freed time goes to the waiting list first.', r3s: 'If nobody takes it in an hour, it is open to everyone again.',
-        r4: 'No bookings from 13:00 to 14:00.', r4s: 'The lunch hour never shows up in the chat.'
+        findLabel: 'Find a client', nobody: 'No client with that name.',
+        rulesTitle: 'Rules the bot keeps', rulesSub: 'Set by the owner',
+        rCancel: 'Free to move or cancel', rPre: 'Prepayment after two missed visits', rHold: 'A freed time stays with the waiting list for'
       }
     }
   };
 
-  /* Each booking: who, service, state. done: the visit happened. ok: the client confirmed.
+  /* Each booking, under "person-day-hour": who, which service, where it stands, how it came in.
+     done: the visit happened. miss: the client did not come. ok: the client confirmed.
      ask: the reminder went out, no answer yet. set: booked, the reminder is not due yet. */
-  var book = {
-    '0-0': ['Doina C.', 0, 'done'], '0-1': ['Sergiu B.', 2, 'done'], '0-4': ['Natalia R.', 1, 'done'],
-    '1-0': ['Vasile M.', 0, 'done'], '1-2': ['Olesea T.', 1, 'done'], '1-5': ['Andrei L.', 0, 'ok'],
-    '2-1': ['Ludmila S.', 0, 'ok'], '2-3': ['Tudor P.', 2, 'ask'], '2-6': ['Doina C.', 1, 'ok'],
-    '3-0': ['Sergiu B.', 0, 'set'], '3-4': ['Natalia R.', 0, 'set'], '3-5': ['Vasile M.', 2, 'set'], '3-7': ['Olesea T.', 0, 'set'],
-    '4-1': ['Andrei L.', 1, 'set'], '4-2': ['Ludmila S.', 0, 'set'], '4-6': ['Tudor P.', 0, 'set']
-  };
-  var stateMark = { done: '', ok: '✓ ', ask: '? ', set: '' };
-  var waiting = [{ who: 'Aliona G.', day: 3, offer: '' }, { who: 'Ion V.', day: 4, offer: '' }];
-  /* A text is kept as its name and what it speaks about, never as a finished sentence,
-     so the whole screen can be said again in the other language. */
-  var log = [
-    ['12:05', ['nRemindNo', 'Tudor P.', '2-3']],
-    ['12:01', ['nOk', 'Doina C.', '2-6']],
-    ['11:58', ['nOk', 'Ludmila S.', '2-1']],
-    [['mon'], ['nRate', 'Natalia R.', 5]],
-    [['mon'], ['nPre']],
-    [['mon'], ['nBack']]
-  ];
-  var ratings = [5, 5, 4];
-  var chat = [], service = null, day0 = null, mine = null, when = 0, fresh = 0, status = ['pick'];
+  var book, blocked, waiting, log, ratings, svcOff;
+  var rule = { cancel: 24, pre: 100, hold: 60 };
+  var stateMark = { done: '', miss: '✕ ', ok: '✓ ', ask: '? ', set: '' };
+  var chat = [], service = null, who0 = null, day0 = null, mine = null, when = 0, fresh = 0, status = ['pick'];
+  var view = 'week', tab = 0, sel = null, moving = null, sheetNote = null, find = '', showAll = false, asTable = false, moneyAt = null;
   var fixedRo = {};
 
   var $ = function (id) { return document.getElementById(id); };
@@ -314,6 +546,7 @@
   }
 
   function T() { return TX[lang]; }
+  function K() { return KINDS[kind]; }
   function tx(spec) {
     var value;
     if (spec == null || typeof spec === 'string') return spec;
@@ -321,12 +554,77 @@
     return typeof value === 'function' ? value.apply(null, spec.slice(1)) : value;
   }
   function cap(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
+  function low(text) { return text.charAt(0).toLowerCase() + text.slice(1); }
   function day(i) { return T().dayNames[i]; }
-  function svc(i) { return T().services[i]; }
-  function slot(key) { var p = key.split('-'); return T().slot(day(p[0]), hours[p[1]]); }
+  function svc(i) { return T().kinds[kind].services[i]; }
+  function hrs(h) { return T().hrs[h]; }
+  function key(s, d, h) { return s + '-' + d + '-' + h; }
+  function at(k) { var p = k.split('-'); return { s: Number(p[0]), d: Number(p[1]), h: Number(p[2]) }; }
+  function slot(k) { var p = at(k); return T().slot(day(p.d), hours[p.h]); }
+  function place(k) { return slot(k) + ', ' + T().withWho(K().staff[at(k).s]); }
   function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, T().sep) + ' lei'; }
   /* Romanian puts "de" after a number that ends in 00 or in 20 to 99: 3 vizite, 20 de vizite */
-  function count(n, one, many) { return n + (n > 0 && (n % 100 === 0 || n % 100 > 19) ? ' de ' : ' ') + (n === 1 ? one : many); }
+  function de(n) { return lang === 'ro' && n > 0 && (n % 100 === 0 || n % 100 > 19) ? ' de ' : ' '; }
+  function count(n, one, many) { return n + de(n) + (n === 1 ? one : many); }
+  function leis(n) { return n + de(n) + 'lei'; }
+  function past(k) { var p = at(k); return p.d < today || (p.d === today && p.h < nowAt); }
+  function stateAt(d, h) { return d < today || (d === today && h < nowAt) ? 'done' : d <= today + 1 ? 'ok' : 'set'; }
+  function held(k) { var w = waiting.filter(function (x) { return x.offer === k; })[0]; return w ? w.who : ''; }
+  function open(k) { return !book[k] && !blocked[k]; }
+  function missed(name) {
+    var n = (PAST[name] || [0, 0, 0])[1];
+    Object.keys(book).forEach(function (k) { if (book[k].who === name && book[k].state === 'miss') n += 1; });
+    return n;
+  }
+
+  /* The same sample every time: a small generator that starts from a fixed number */
+  function seeded(n) { return function () { n = n * 16807 % 2147483647; return n / 2147483647; }; }
+
+  function put(s, d, h, name, state) {
+    var k = key(s, d, h), old = book[k], other = null;
+    Object.keys(book).forEach(function (x) { if (x !== k && at(x).d === d && book[x].who === name) other = x; });
+    if (other) { if (old) book[other].who = old.who; else delete book[other]; }
+    book[k] = { who: name, svc: old ? old.svc : K().does[s][0], state: state, src: 'bot' };
+    return k;
+  }
+
+  function fill() {
+    var k = K(), rnd = seeded(k.seed), dense = [0.8, 0.62, 0.5, 1, 0.42], n = 0, d, h, s, name, used, tries, r, list, tudor, olesea, wed, mon;
+    book = {}; blocked = {}; svcOff = {};
+    for (d = 0; d < 5; d += 1) {
+      used = {};
+      for (h = 0; h < hours.length; h += 1) {
+        for (s = 0; s < k.staff.length; s += 1) {
+          if (rnd() >= dense[d]) continue;
+          tries = 0;
+          do { name = POOL[n % POOL.length]; n += 7; tries += 1; } while ((used[name] || (d === 3 && (name === 'Aliona G.' || name === 'Ion V.'))) && tries < 60);
+          if (tries >= 60) continue;
+          used[name] = 1;
+          list = k.does[s];
+          r = rnd();
+          book[key(s, d, h)] = { who: name, svc: list[Math.floor(rnd() * list.length)], state: stateAt(d, h), src: r < 0.7 ? 'bot' : r < 0.9 ? 'phone' : 'desk' };
+        }
+      }
+    }
+    /* The people the log and the client list speak about */
+    mon = put(0, 0, 2, 'Tudor P.', 'miss');
+    tudor = put(0, 2, 3, 'Tudor P.', 'ask');
+    olesea = put(0, 3, 7, 'Olesea T.', 'set');
+    put(0, 0, 0, 'Doina C.', 'done');
+    wed = Object.keys(book).filter(function (x) { return at(x).d === 2 && x !== tudor; });
+    waiting = [{ who: 'Aliona G.', day: 3, staff: null, offer: '' }, { who: 'Ion V.', day: 3, staff: 1, offer: '' }];
+    log = [['12:05', ['nRemindNo', 'Tudor P.', tudor]]];
+    wed.slice(0, 2).forEach(function (x, i) { log.push([i ? '11:58' : '12:01', ['nOk', book[x].who, x]]); });
+    log.push([['mon'], ['nMissMon', 'Tudor P.', mon]], [['mon'], ['nPre', 'Tudor P.', 100]], [['mon'], ['nBack', olesea]]);
+    ratings = [5, 5, 4, 5, 4, 5, 5, 4, 5, 5, 4, 5];
+  }
+
+  /* The calendar turns to the week of the person a booking has just landed with */
+  function show(k) {
+    tab = at(k).s;
+    view = 'week';
+    document.querySelector('input[name="view"][value="week"]').checked = true;
+  }
 
   function on(id) { return $(id).checked; }
   function bot(text, taps, cols, photo) { chat.push({ from: 'bot', text: text, taps: taps || [], cols: cols || 1, photo: photo }); }
@@ -334,13 +632,20 @@
   function note(text) { log.unshift([['now'], text]); fresh += 1; }
 
   var moveOrCancel = [['move', ['move']], ['cancel', ['cancel']]];
+  var bookAgain = [['again', ['again']]];
 
   function hello() {
+    var list = [];
     chat = [];
-    service = null; day0 = null;
-    bot(['hello', client], services.map(function (s, i) {
-      return ['service:' + i, ['svcName', i], ['svcPrice', i]];
-    }), 1, true);
+    service = null; who0 = null; day0 = null;
+    K().svc.forEach(function (s, i) { if (!svcOff[i]) list.push(['service:' + i, ['svcName', i], ['svcPrice', i]]); });
+    bot(['helloKind', client], list, 1, kind === 'salon');
+  }
+
+  function askWho() {
+    var list = [['who:any', ['anyone']]];
+    K().staff.forEach(function (name, s) { if (K().does[s].indexOf(service) > -1) list.push(['who:' + s, name, ['roleOf', s]]); });
+    bot(['whoQ'], list, 1);
   }
 
   function askDay(text) {
@@ -349,36 +654,80 @@
     bot(text || ['whichDay'], list, 1);
   }
 
+  /* Who can take this service at this hour: free, not blocked, not held for the waiting list */
+  function freeFor(d, h, s0, sv) {
+    var list = [];
+    K().staff.forEach(function (name, s) {
+      var k = key(s, d, h);
+      if ((s0 == null || s0 === s) && K().does[s].indexOf(sv) > -1 && open(k) && !held(k)) list.push(s);
+    });
+    return list;
+  }
+
   function askTime() {
     var free = [];
-    hours.forEach(function (hour, i) { if (!book[day0 + '-' + i]) free.push(['time:' + i, hour]); });
-    if (!free.length) { askDay(['dayFull', day0]); return; }
+    hours.forEach(function (hour, i) { if (freeFor(day0, i, who0, service).length) free.push(['time:' + i, hour]); });
+    if (!free.length) { bot(['dayFull', day0], [['wait', ['waitMe']], ['days', ['otherDay']]], 1); return; }
     free.push(['days', ['otherDay']]);
     bot(['freeOn', day0], free, 3);
   }
 
-  /* A freed time goes to the first person who waits for that day */
-  function release(key) {
-    var d = Number(key.split('-')[0]), next;
-    delete book[key];
+  function myWait() { return waiting.filter(function (w) { return w.me; })[0]; }
+
+  /* A freed time goes to the first person who waits for that day and can take it */
+  function release(k) {
+    var p = at(k), next;
+    delete book[k];
     if (!on('a-wait')) return;
-    next = waiting.filter(function (w) { return w.day === d && !w.offer; })[0];
-    if (next) { next.offer = key; note(['nOffer', key, next.who]); }
+    next = waiting.filter(function (w) {
+      return w.day === p.d && !w.offer && (w.staff == null || w.staff === p.s) && (!w.me || K().does[p.s].indexOf(w.svc) > -1);
+    })[0];
+    if (!next) return;
+    next.offer = k;
+    note(['nOffer', k, next.who]);
+    if (next.me) bot(['offerMe', k], [['take', ['takeIt']], ['leave', ['leaveIt']]], 2);
   }
 
+  function rateTaps() { return [1, 2, 3, 4, 5].map(function (n) { return ['rate:' + n, String(n), null, ['outOf', n]]; }); }
+
   var acts = {
-    service: function (i) { service = Number(i); say(['svcName', service]); askDay(); },
+    service: function (i) { service = Number(i); say(['svcName', service]); askWho(); },
+    who: function (i) { who0 = i === 'any' ? null : Number(i); say(i === 'any' ? ['anyone'] : K().staff[who0]); askDay(); },
     day: function (i) { day0 = Number(i); say(['dayCap', day0]); askTime(); },
     days: function () { say(['otherDay']); askDay(); },
     time: function (i) {
-      mine = day0 + '-' + i; when = 0;
-      book[mine] = [client, service, 'set'];
+      var s = freeFor(day0, Number(i), who0, service)[0];
+      mine = key(s, day0, i); when = 0;
+      book[mine] = { who: client, svc: service, state: 'set', src: 'bot' };
       say(hours[i]);
+      show(mine);
       note(['nNew', client, mine, service]);
-      bot(['booked', service, mine, on('a-day')], moveOrCancel, 2);
+      bot(['booked', service, mine, on('a-day'), rule.cancel], moveOrCancel, 2);
+    },
+    wait: function () {
+      say(['waitMe']);
+      if (!myWait()) { waiting.push({ who: client, day: day0, staff: who0, svc: service, offer: '', me: true }); note(['nWaitMe', client, day0]); }
+      bot(['waitOk', day0], bookAgain, 1);
+    },
+    take: function () {
+      var w = myWait(), k = w.offer;
+      waiting.splice(waiting.indexOf(w), 1);
+      say(['takeIt']);
+      if (!open(k)) { bot(['gone'], bookAgain, 1); return; }
+      mine = k; when = 0;
+      book[k] = { who: client, svc: w.svc, state: 'set', src: 'bot' };
+      show(k);
+      note(['nTook', client, k]);
+      bot(['booked', w.svc, k, on('a-day'), rule.cancel], moveOrCancel, 2);
+    },
+    leave: function () {
+      waiting.splice(waiting.indexOf(myWait()), 1);
+      say(['leaveIt']);
+      note(['nLeft', client]);
+      bot(['leftList'], bookAgain, 1);
     },
     yes: function () {
-      book[mine][2] = 'ok';
+      book[mine].state = 'ok';
       say(['yes']);
       note(['nOk', client, mine]);
       bot(['seeYou', mine], moveOrCancel, 2);
@@ -387,6 +736,7 @@
       var old = mine;
       say(['move']);
       note(['nMove', client, old]);
+      service = book[old].svc; who0 = null;
       mine = null;
       release(old);
       askDay(['moveAsk']);
@@ -397,44 +747,57 @@
       note(['nCancel', client, old]);
       mine = null;
       release(old);
-      bot(['cancelled'], [['again', ['again']]], 1);
+      bot(['cancelled'], bookAgain, 1);
     },
     rate: function (n) {
       ratings.push(Number(n));
       say(['outOf', n]);
       note(['nRate', client, n]);
-      bot(['thanks'], [['again', ['again']]], 1);
+      bot(['thanks'], bookAgain, 1);
     },
     again: function () { mine = null; when = 0; hello(); }
   };
 
   /* Names that change with the language but are not sentences */
-  TX.ro.svcName = TX.en.svcName = function (i) { return svc(i); };
-  TX.ro.svcPrice = TX.en.svcPrice = function (i) { return T().svcLine(services[i].min, money(services[i].price)); };
-  TX.ro.dayCap = TX.en.dayCap = function (i) { return cap(day(i)); };
-  TX.ro.nowAt = TX.en.nowAt = function (n, off) { return T().nows[n] + (off ? T().off : ''); };
+  ['ro', 'en'].forEach(function (code) {
+    TX[code].svcName = function (i) { return svc(i); };
+    TX[code].svcPrice = function (i) { return T().svcLine(K().svc[i].min, money(K().svc[i].price)); };
+    TX[code].roleOf = function (s) { return T().kinds[kind].roles[s]; };
+    TX[code].dayCap = function (i) { return cap(day(i)); };
+    TX[code].nowAt = function (n, off) { return T().nows[n] + (off ? T().off : ''); };
+    TX[code].helloKind = function (c) { return T().hello(c, T().kinds[kind].ask); };
+    /* A name such as "Irina M." already ends in a full stop: the sentence does not add a second one */
+    Object.keys(TX[code]).forEach(function (name) {
+      var make = TX[code][name];
+      if (typeof make !== 'function') return;
+      TX[code][name] = function () {
+        var text = make.apply(null, arguments);
+        return typeof text === 'string' ? text.replace(/\.\.(?!\.)/g, '.').replace(/\.([?,])/g, '.$1') : text;
+      };
+    });
+  });
 
   function skip() {
     var sent = false, s;
     if (!mine) return;
     if (when === 3) { acts.again(); return; }
-    s = book[mine][1];
+    s = book[mine].svc;
     when += 1;
     if (when === 1 && on('a-day')) {
-      book[mine][2] = 'ask';
+      book[mine].state = 'ask';
       bot(['remind', s, mine], [['yes', ['yes']]].concat(moveOrCancel), 1);
       note(['nRemind', client, mine]);
       sent = true;
     }
     if (when === 2 && on('a-two')) {
-      bot(['twoHours', hours[mine.split('-')[1]]]);
+      bot(['twoHours', hours[at(mine).h]]);
       note(['nTwo', client]);
       sent = true;
     }
     if (when === 3) {
-      book[mine][2] = 'done';
+      book[mine].state = 'done';
       if (on('a-rate')) {
-        bot(['howWas', client], [1, 2, 3, 4, 5].map(function (n) { return ['rate:' + n, String(n), null, ['outOf', n]]; }), 5);
+        bot(['howWas', client], rateTaps(), 5);
         note(['nAskRate', client]);
         sent = true;
       }
@@ -442,17 +805,77 @@
     return sent;
   }
 
+  /* What the owner does from the calendar. Each step is also told to the client when it touches her booking. */
+  var own = {
+    ok: function (k) { book[k].state = 'ok'; note(['oOk', book[k].who, k]); },
+    done: function (k) {
+      book[k].state = 'done';
+      note(['oDone', book[k].who, k]);
+      if (k !== mine) return;
+      when = 3;
+      if (on('a-rate')) { bot(['howWas', client], rateTaps(), 5); note(['nAskRate', client]); } else bot(['thanks'], bookAgain, 1);
+    },
+    miss: function (k) {
+      var name = book[k].who;
+      book[k].state = 'miss';
+      note(['oMiss', name, k]);
+      if (missed(name) === 2 && on('a-pre')) note(['nPreNext', name, rule.pre]);
+      if (k === mine) { mine = null; when = 0; bot(['missedMsg'], bookAgain, 1); }
+    },
+    cancel: function (k) {
+      note(['oCancel', book[k].who, k]);
+      if (k === mine) { mine = null; when = 0; bot(['ownerCancelled', k], bookAgain, 1); }
+      release(k);
+    },
+    move: function (k) { moving = k; sheetNote = null; },
+    stop: function () { moving = null; sheetNote = null; },
+    drop: function (to) {
+      var from = moving, b = book[from], p = at(to);
+      if (K().does[p.s].indexOf(b.svc) < 0) { sheetNote = ['shCant', K().staff[p.s], b.svc]; return; }
+      waiting.forEach(function (w) { if (w.offer === to) w.offer = ''; });
+      book[to] = b;
+      b.state = p.d <= today + 1 ? 'ok' : 'set';
+      note(['oMove', b.who, from, to]);
+      if (from === mine) { mine = to; when = 0; bot(['ownerMoved', to], moveOrCancel, 2); }
+      release(from);
+      moving = null; sheetNote = null; sel = to;
+      show(to);
+    },
+    add: function (k, name, sv) {
+      waiting.forEach(function (w) { if (w.offer === k) w.offer = ''; });
+      book[k] = { who: name, svc: sv, state: at(k).d <= today + 1 ? 'ok' : 'set', src: 'phone' };
+      if (!PAST[name]) PAST[name] = [0, 0, 0];
+      note(['oAdd', name, k, sv]);
+    },
+    block: function (k) {
+      waiting.forEach(function (w) { if (w.offer === k) w.offer = ''; });
+      blocked[k] = 1;
+      note(['oBlock', k]);
+    },
+    free: function (k) { delete blocked[k]; note(['oFree', k]); },
+    close: function () { sel = null; moving = null; sheetNote = null; }
+  };
+
   function drawChat() {
-    var list = $('chat');
+    var list = $('chat'), face = $('face'), img;
     list.textContent = '';
+    face.textContent = '';
+    if (kind === 'salon') {
+      img = el('img');
+      img.src = '/img/app-salon.webp'; img.width = 720; img.height = 309; img.alt = ''; img.decoding = 'async';
+      face.appendChild(img);
+    } else {
+      face.textContent = K().mark;
+    }
+    $('chat-title').textContent = T().kinds[kind].title;
     chat.forEach(function (m, n) {
-      var li = el('div', 'msg ' + m.from), last = n === chat.length - 1, taps, img;
+      var li = el('div', 'msg ' + m.from), last = n === chat.length - 1, taps, shot;
       if (m.photo) {
-        img = el('img', 'shot');
-        img.src = '/img/app-salon.webp';
-        img.width = 720; img.height = 309;
-        img.alt = T().photo;
-        li.appendChild(img);
+        shot = el('img', 'shot');
+        shot.src = '/img/app-salon.webp';
+        shot.width = 720; shot.height = 309;
+        shot.alt = T().photo;
+        li.appendChild(shot);
       }
       li.appendChild(el('p', '', tx(m.text)));
       if (last && m.taps && m.taps.length) {
@@ -472,61 +895,333 @@
     list.scrollTop = list.scrollHeight;
   }
 
+  function slots() { return K().staff.length * T().days.length * hours.length - Object.keys(blocked).length; }
+
   function drawFigs() {
-    var keys = Object.keys(book), sent = 0, answered = 0, sum = 0, box = $('figs'), names = T().figs;
+    var keys = Object.keys(book), sent = 0, answered = 0, sum = 0, got = 0, viaBot = 0, miss = 0, seen = 0, rated = 0, box = $('figs'), names = T().figs, rows;
     keys.forEach(function (k) {
-      var b = book[k];
-      sum += services[b[1]].price;
-      if (b[2] !== 'set') sent += 1;
-      if (b[2] === 'ok' || b[2] === 'done') answered += 1;
+      var b = book[k], price = K().svc[b.svc].price;
+      if (b.state === 'miss') miss += 1; else sum += price;
+      if (b.state === 'done') got += price;
+      if (b.state === 'done' || b.state === 'miss') seen += 1;
+      if (b.state !== 'set') sent += 1;
+      if (b.state === 'ok' || b.state === 'done') answered += 1;
+      if (b.src === 'bot') viaBot += 1;
     });
+    ratings.forEach(function (r) { rated += r; });
+    rows = [
+      [String(keys.length), T().figBot(viaBot)],
+      [Math.round(keys.length / slots() * 100) + '%', T().figFree(slots() - keys.length)],
+      [T().of(answered, sent), T().figAsk(sent - answered)],
+      [money(sum), T().figTaken(money(got))],
+      [T().of(miss, seen), T().figPast],
+      [(rated / ratings.length).toFixed(1).replace('.', lang === 'ro' ? ',' : '.'), T().figRates(ratings.length)]
+    ];
     box.textContent = '';
-    [String(keys.length), Math.round(keys.length / (T().days.length * hours.length) * 100) + '%', T().of(answered, sent), money(sum)].forEach(function (value, i) {
-      var div = el('div');
+    rows.forEach(function (row, i) {
+      var div = el('div'), dd = el('dd', '', row[0]);
       div.appendChild(el('dt', '', names[i]));
-      div.appendChild(el('dd', '', value));
+      dd.appendChild(el('small', '', row[1]));
+      div.appendChild(dd);
       box.appendChild(div);
     });
   }
 
+  function drawToday() {
+    var all = 0, done = 0, next = null, text, d, h, s, full, queue;
+    Object.keys(book).forEach(function (k) {
+      var p = at(k), b = book[k];
+      if (p.d !== today) return;
+      all += 1;
+      if (b.state === 'done') done += 1;
+      if (!past(k) && b.state !== 'miss' && (!next || p.h < at(next).h)) next = k;
+    });
+    text = T().todayLine(today, all, done);
+    if (next) text += T().nextLine(hours[at(next).h], book[next].who, book[next].svc, K().staff[at(next).s]);
+    for (d = today + 1; d < 5; d += 1) {
+      full = true;
+      for (h = 0; h < hours.length; h += 1) for (s = 0; s < K().staff.length; s += 1) if (open(key(s, d, h))) full = false;
+      if (full) {
+        queue = waiting.filter(function (w) { return w.day === d && !w.offer; }).length;
+        text += T().fullLine(d, queue);
+        break;
+      }
+    }
+    $('todayline').textContent = text;
+  }
+
+  function drawTabs() {
+    var box = $('staff-tabs');
+    box.textContent = '';
+    K().staff.forEach(function (name, s) {
+      var label = el('label'), input = el('input');
+      input.type = 'radio'; input.name = 'staff'; input.value = String(s); input.checked = s === tab;
+      label.appendChild(input);
+      label.appendChild(el('span', '', name));
+      box.appendChild(label);
+    });
+    $('staff-set').hidden = view !== 'week';
+  }
+
+  function cell(k) {
+    var b = book[k], td, btn, isNew = k === mine && when === 0, who = held(k), old = past(k), label;
+    if (b) {
+      td = el('td', 'taken ' + b.state + (isNew ? ' fresh' : ''));
+      btn = el('button', 'slotb');
+      btn.appendChild(el('b', '', stateMark[b.state] + b.who));
+      btn.appendChild(document.createTextNode(svc(b.svc)));
+      label = b.who + ', ' + low(svc(b.svc)) + ', ' + place(k) + ', ' + (isNew ? T().justNow : T().states[b.state]);
+    } else if (old) {
+      return el('td', 'past');
+    } else if (blocked[k]) {
+      td = el('td', 'blocked');
+      btn = el('button', 'slotb', T().block);
+      label = T().block + ', ' + place(k);
+    } else {
+      td = el('td', (who ? 'kept' : 'open') + (moving ? ' drop' : ''));
+      btn = el('button', 'slotb', moving ? T().moveHere : who ? T().heldFor(who) : T().free);
+      label = (moving ? T().moveHere : who ? T().heldFor(who) : T().free) + ', ' + place(k);
+    }
+    btn.type = 'button';
+    btn.setAttribute('data-key', k);
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('aria-pressed', k === sel || k === moving ? 'true' : 'false');
+    td.appendChild(btn);
+    return td;
+  }
+
   function drawWeek() {
-    var table = $('week'), head = el('thead'), row = el('tr'), body = el('tbody');
+    var table = $('week'), head = el('thead'), row = el('tr'), body = el('tbody'), cols = view === 'week' ? T().days : K().staff;
     table.textContent = '';
+    table.className = 'week ' + view + ' n' + cols.length;
     row.appendChild(el('td', 'corner'));
-    T().days.forEach(function (name, i) {
-      var th = el('th', i === today ? 'today' : ''), short = el('abbr', '', name);
+    cols.forEach(function (name, i) {
+      var th = el('th', view === 'week' && i === today ? 'today' : ''), short;
       th.scope = 'col';
-      short.title = cap(day(i)) + (i === today ? T().todayToo : '');
-      th.appendChild(short);
+      if (view === 'week') {
+        short = el('abbr', '', name);
+        short.title = cap(day(i)) + (i === today ? T().todayToo : '');
+        th.appendChild(short);
+      } else {
+        th.appendChild(el('span', '', name));
+        th.appendChild(el('small', '', T().kinds[kind].roles[i]));
+      }
       row.appendChild(th);
     });
     head.appendChild(row);
     hours.forEach(function (hour, h) {
-      var line = el('tr'), th = el('th', '', hour);
+      var line = el('tr'), th = el('th', '', hour), rest, pause;
+      if (h === 4) {
+        rest = el('tr', 'lunch');
+        pause = el('th', '', '13:00');
+        pause.scope = 'row';
+        rest.appendChild(pause);
+        pause = el('td', '', T().lunch);
+        pause.colSpan = cols.length;
+        rest.appendChild(pause);
+        body.appendChild(rest);
+      }
       th.scope = 'row';
       line.appendChild(th);
-      T().days.forEach(function (name, d) {
-        var key = d + '-' + h, b = book[key], cell, isNew = key === mine && when === 0;
-        if (b) {
-          cell = el('td', 'taken ' + b[2] + (isNew ? ' fresh' : ''));
-          cell.appendChild(el('b', '', stateMark[b[2]] + b[0]));
-          cell.appendChild(document.createTextNode(svc(b[1])));
-          cell.appendChild(el('span', 'vh', ', ' + (isNew ? T().justNow : T().states[b[2]])));
-        } else {
-          cell = el('td', '', T().free);
-        }
-        line.appendChild(cell);
-      });
+      cols.forEach(function (name, i) { line.appendChild(cell(view === 'week' ? key(tab, i, h) : key(i, today, h))); });
       body.appendChild(line);
     });
     table.appendChild(head);
     table.appendChild(body);
   }
 
+  function button(text, act, quiet) {
+    var b = el('button', 'btn' + (quiet ? ' quiet' : ''), text);
+    b.type = 'button';
+    b.setAttribute('data-own', act);
+    return b;
+  }
+
+  /* One line about a client: the visits so far and, in the list of clients, the next one */
+  function personLine(name, short) {
+    var p = PAST[name] || [0, 0, 0], v = p[0], next = null;
+    Object.keys(book).forEach(function (k) {
+      if (book[k].who !== name) return;
+      if (book[k].state === 'done') v += 1;
+      if (short || past(k) || book[k].state === 'miss') return;
+      if (!next || at(k).d * 10 + at(k).h < at(next).d * 10 + at(next).h) next = k;
+    });
+    if (!v && !missed(name)) return T().pNew + (next ? T().pNext(next) : '');
+    return T().pVisits(v, missed(name)) + (next ? T().pNext(next) : p[2] && !short ? T().pLast(p[2]) : '');
+  }
+
+  function drawSheet() {
+    var box = $('sheet'), k = moving || sel, b, p, row, form, field, input, select, list, who;
+    box.textContent = '';
+    box.hidden = !k;
+    if (!k) return;
+    b = book[k]; p = at(k); row = el('div', 'btn-row');
+    if (b) {
+      box.appendChild(el('h4', '', T().shTaken(b.who, b.svc)));
+      box.appendChild(el('p', '', T().shLine(k, K().svc[b.svc].min, money(K().svc[b.svc].price))));
+      box.appendChild(el('p', 'dim', T().shSrc[b.src] + ' ' + T().shState[b.state] + ' ' + personLine(b.who, true) + '.'));
+      if (moving) {
+        box.appendChild(el('p', 'movehint', T().shMoving));
+        if (sheetNote) box.appendChild(el('p', 'error', tx(sheetNote)));
+        row.appendChild(button(T().bStop, 'stop', true));
+      } else if (past(k)) {
+        if (b.state !== 'done') row.appendChild(button(T().bDone, 'done'));
+        if (b.state !== 'miss') row.appendChild(button(T().bMiss, 'miss', b.state !== 'done'));
+        row.appendChild(button(T().bClose, 'close', true));
+      } else {
+        if (b.state !== 'ok') row.appendChild(button(T().bOk, 'ok'));
+        row.appendChild(button(T().bMove, 'move', b.state !== 'ok'));
+        row.appendChild(button(T().bCancel, 'cancel', true));
+        row.appendChild(button(T().bClose, 'close', true));
+      }
+      box.appendChild(row);
+      return;
+    }
+    box.appendChild(el('h4', '', T().shFree(k)));
+    if (blocked[k]) {
+      box.appendChild(el('p', 'dim', T().shBlocked));
+      row.appendChild(button(T().bFree, 'free'));
+      row.appendChild(button(T().bClose, 'close', true));
+      box.appendChild(row);
+      return;
+    }
+    who = held(k);
+    box.appendChild(el('p', 'dim', who ? T().shHeld(who) : T().shFreeSub));
+    form = el('form');
+    form.id = 'add';
+    form.noValidate = true;
+    form.appendChild(el('p', 'legend', T().addLegend));
+    field = el('div', 'field');
+    input = el('label', '', T().addWho); input.htmlFor = 'add-who';
+    field.appendChild(input);
+    input = el('input'); input.id = 'add-who'; input.type = 'text'; input.autocomplete = 'off'; input.spellcheck = false;
+    input.setAttribute('list', 'add-names'); input.setAttribute('aria-describedby', 'add-err');
+    field.appendChild(input);
+    list = el('datalist'); list.id = 'add-names';
+    POOL.forEach(function (name) { var o = el('option'); o.value = name; list.appendChild(o); });
+    field.appendChild(list);
+    input = el('p', 'error'); input.id = 'add-err';
+    field.appendChild(input);
+    form.appendChild(field);
+    field = el('div', 'field');
+    input = el('label', '', T().addSvc); input.htmlFor = 'add-svc';
+    field.appendChild(input);
+    select = el('select'); select.id = 'add-svc';
+    K().does[p.s].forEach(function (i) { var o = el('option', '', svc(i) + ', ' + money(K().svc[i].price)); o.value = String(i); select.appendChild(o); });
+    field.appendChild(select);
+    form.appendChild(field);
+    input = el('button', 'btn', T().bAdd); input.type = 'submit';
+    row.appendChild(input);
+    row.appendChild(button(T().bBlock, 'block', true));
+    row.appendChild(button(T().bClose, 'close', true));
+    form.appendChild(row);
+    box.appendChild(form);
+  }
+
+  function drawTeam() {
+    var box = $('team');
+    box.textContent = '';
+    K().staff.forEach(function (name, s) {
+      var li = el('li'), head = el('div', 'who'), meter = el('span', 'gauge'), bar = el('span'), n = 0, all = 0, first = null, d, h, k, b;
+      for (d = 0; d < 5; d += 1) for (h = 0; h < hours.length; h += 1) {
+        k = key(s, d, h);
+        if (blocked[k]) continue;
+        all += 1;
+        if (book[k]) n += 1; else if (!first && !past(k) && !held(k)) first = k;
+      }
+      head.appendChild(el('b', '', name));
+      head.appendChild(el('small', '', T().kinds[kind].roles[s]));
+      li.appendChild(head);
+      bar.style.width = Math.round(n / all * 100) + '%';
+      meter.appendChild(bar);
+      li.appendChild(meter);
+      li.appendChild(el('small', 'n', T().teamLoad(n, all)));
+      li.appendChild(el('small', '', first ? T().teamNext(at(first).d === today ? T().todayAt(hours[at(first).h]) : slot(first)) : T().teamNone));
+      b = el('button', 'btn quiet small', T().teamSee);
+      b.type = 'button';
+      b.setAttribute('data-staff', String(s));
+      b.setAttribute('aria-label', T().teamSeeOf(name));
+      li.appendChild(b);
+      box.appendChild(li);
+    });
+  }
+
+  function byDay() {
+    var rows = T().days.map(function () { return [0, 0]; }), src = { bot: 0, phone: 0, desk: 0 };
+    Object.keys(book).forEach(function (k) {
+      var b = book[k], price = K().svc[b.svc].price;
+      src[b.src] += 1;
+      if (b.state === 'done') rows[at(k).d][0] += price;
+      else if (b.state !== 'miss') rows[at(k).d][1] += price;
+    });
+    return { rows: rows, src: src };
+  }
+
+  function drawMoney() {
+    var box = $('money'), data = byDay(), top = 1, got = 0, due = 0, table, tr, body, legend, read;
+    data.rows.forEach(function (r) { top = Math.max(top, r[0] + r[1]); got += r[0]; due += r[1]; });
+    box.textContent = '';
+    $('money-as').textContent = asTable ? T().asChart : T().asTable;
+    $('money-as').setAttribute('aria-pressed', asTable ? 'true' : 'false');
+    if (asTable) {
+      table = el('table', 'bill');
+      tr = el('tr');
+      [T().dayCol, T().taken, T().due, T().total].forEach(function (name) { var th = el('th', '', name); th.scope = 'col'; tr.appendChild(th); });
+      body = el('thead'); body.appendChild(tr); table.appendChild(body);
+      body = el('tbody');
+      data.rows.forEach(function (r, d) {
+        var line = el('tr'), th = el('th', '', cap(day(d)));
+        th.scope = 'row';
+        line.appendChild(th);
+        [r[0], r[1], r[0] + r[1]].forEach(function (n) { line.appendChild(el('td', '', money(n))); });
+        body.appendChild(line);
+      });
+      table.appendChild(body);
+      body = el('tfoot'); tr = el('tr');
+      tr.appendChild(el('th', '', T().total));
+      [got, due, got + due].forEach(function (n) { tr.appendChild(el('td', '', money(n))); });
+      body.appendChild(tr); table.appendChild(body);
+      /* On a narrow screen the table scrolls sideways in its own box, and the keyboard can reach it */
+      body = el('div', 'scroll');
+      body.tabIndex = 0;
+      body.setAttribute('role', 'group');
+      body.setAttribute('aria-label', T().moneyAria);
+      body.appendChild(table);
+      box.appendChild(body);
+    } else {
+      body = el('ul', 'daybars');
+      body.setAttribute('aria-label', T().moneyAria);
+      data.rows.forEach(function (r, d) {
+        var li = el('li'), track = el('span', 'track'), a = el('span', 'got'), b = el('span', 'due');
+        li.tabIndex = 0;
+        li.setAttribute('data-day', String(d));
+        li.setAttribute('aria-label', T().moneyDay(d, money(r[0]), money(r[1])));
+        li.appendChild(el('span', 'dayname' + (d === today ? ' today' : ''), T().days[d]));
+        a.style.width = r[0] / top * 100 + '%';
+        b.style.width = r[1] / top * 100 + '%';
+        if (r[0]) track.appendChild(a);
+        if (r[1]) track.appendChild(b);
+        li.appendChild(track);
+        li.appendChild(el('span', 'amt', money(r[0] + r[1])));
+        body.appendChild(li);
+      });
+      box.appendChild(body);
+      legend = el('ul', 'marks');
+      legend.appendChild(el('li', 'm-got', T().taken));
+      legend.appendChild(el('li', 'm-due', T().due));
+      box.appendChild(legend);
+      read = el('p', 'read');
+      read.id = 'money-read';
+      read.textContent = moneyAt == null ? T().moneyAll(money(got), money(due)) : T().moneyDay(moneyAt, money(data.rows[moneyAt][0]), money(data.rows[moneyAt][1]));
+      box.appendChild(read);
+    }
+    $('sources').textContent = T().sources(data.src.bot, Object.keys(book).length, data.src.phone, data.src.desk);
+  }
+
   function drawLists() {
-    var list = $('log'), sum = 0;
+    var list = $('log'), left = 0;
     list.textContent = '';
-    log.slice(0, 6).forEach(function (item, i) {
+    log.slice(0, 7).forEach(function (item, i) {
       var li = el('li', i < fresh ? 'fresh' : '');
       li.appendChild(el('span', 'dim', tx(item[0])));
       li.appendChild(el('span', '', tx(item[1])));
@@ -534,64 +1229,149 @@
     });
 
     $('svc').textContent = '';
-    services.forEach(function (s, i) {
-      var li = el('li'), img = el('img'), text = el('div'), n = 0;
-      Object.keys(book).forEach(function (k) { if (book[k][1] === i) n += 1; });
-      img.src = '/img/app-' + s.id + '.webp';
-      img.width = 400; img.height = 300; img.alt = ''; img.decoding = 'async';
+    K().svc.forEach(function (s, i) { if (!svcOff[i]) left += 1; });
+    K().svc.forEach(function (s, i) {
+      var li = el('li', s.img ? 'has-pic' : ''), img, text = el('div'), n = 0, sum = 0, input = el('input');
+      Object.keys(book).forEach(function (k) { if (book[k].svc === i) { n += 1; if (book[k].state !== 'miss') sum += s.price; } });
+      if (s.img) {
+        img = el('img');
+        img.src = '/img/app-' + s.img + '.webp';
+        img.width = 400; img.height = 300; img.alt = ''; img.decoding = 'async';
+        li.appendChild(img);
+      }
       text.appendChild(el('b', '', svc(i)));
       text.appendChild(el('small', '', T().svcLine(s.min, money(s.price))));
-      text.appendChild(el('small', 'n', T().svcCount(n)));
-      li.appendChild(img);
+      text.appendChild(el('small', 'n', T().svcCount(n, money(sum))));
+      li.appendChild(text);
+      input.type = 'checkbox';
+      input.id = 'svc-' + i;
+      input.setAttribute('role', 'switch');
+      input.setAttribute('aria-label', T().svcOn(i));
+      input.setAttribute('data-svc', String(i));
+      input.checked = !svcOff[i];
+      input.disabled = !svcOff[i] && left === 1;
+      text = el('label', 'flip');
+      text.appendChild(input);
       li.appendChild(text);
       $('svc').appendChild(li);
     });
-    ratings.forEach(function (r) { sum += r; });
-    $('rated').textContent = T().rated((sum / ratings.length).toFixed(1), ratings.length);
 
     $('queue').textContent = '';
     waiting.forEach(function (w) {
       var li = el('li'), text = el('div');
       text.appendChild(el('b', '', w.who));
-      text.appendChild(el('small', '', T().anyTime(w.day)));
+      text.appendChild(el('small', '', w.staff == null ? T().anyTime(w.day) : T().onlyWith(w.day, K().staff[w.staff])));
       li.appendChild(text);
       li.appendChild(el('span', w.offer ? 'tagged' : 'dim', w.offer ? T().offered(w.offer) : T().waits));
       $('queue').appendChild(li);
     });
   }
 
+  function tagOf(name) {
+    var p = PAST[name] || [0, 0, 0], here = false, done = 0;
+    Object.keys(book).forEach(function (k) { if (book[k].who === name) { here = true; if (book[k].state === 'done') done += 1; } });
+    if (missed(name) >= 2) return ['pre', 1];
+    if (waiting.some(function (w) { return w.who === name; })) return ['wait', 0];
+    if (p[2] >= 8) return here ? ['back', 1] : [on('a-back') ? 'asked' : 'away', 0];
+    if (!p[0] && !done) return ['fresh', 1];
+    if (p[0] + done >= 10) return ['often', 0];
+    return null;
+  }
+
+  function drawPeople() {
+    var box = $('people'), names = {}, list, shown, q = find.trim().toLowerCase();
+    POOL.forEach(function (n) { names[n] = 1; });
+    Object.keys(book).forEach(function (k) { names[book[k].who] = 1; });
+    waiting.forEach(function (w) { names[w.who] = 1; });
+    list = Object.keys(names).sort(function (a, b) {
+      var ta = tagOf(a), tb = tagOf(b);
+      return (tb ? 1 : 0) - (ta ? 1 : 0) || a.localeCompare(b, lang);
+    });
+    shown = q ? list.filter(function (n) { return n.toLowerCase().indexOf(q) > -1; }) : showAll ? list : list.slice(0, 5);
+    box.textContent = '';
+    shown.forEach(function (name) {
+      var li = el('li'), text = el('div'), tag = tagOf(name);
+      text.appendChild(el('b', '', name));
+      text.appendChild(el('small', '', personLine(name)));
+      li.appendChild(text);
+      if (tag) li.appendChild(el('span', tag[1] ? 'tagged' : 'dim', T().tags[tag[0]]));
+      box.appendChild(li);
+    });
+    $('nobody').hidden = shown.length > 0;
+    $('more').hidden = Boolean(q);
+    $('more').textContent = showAll ? T().less : T().more(list.length);
+    $('more').setAttribute('aria-expanded', showAll ? 'true' : 'false');
+  }
+
+  function drawRules() {
+    var box = $('keeps');
+    Array.prototype.forEach.call($('r-cancel').options, function (o) { o.textContent = T().rCancelOpt(Number(o.value)); });
+    Array.prototype.forEach.call($('r-pre').options, function (o) { o.textContent = leis(Number(o.value)); });
+    Array.prototype.forEach.call($('r-hold').options, function (o) { o.textContent = T().rHoldOpt[o.value]; });
+    $('f5s').textContent = T().f5s(rule.pre);
+    box.textContent = '';
+    T().keeps(rule.cancel, rule.pre, rule.hold).forEach(function (pair) {
+      var li = el('li');
+      li.appendChild(el('b', '', pair[0]));
+      li.appendChild(document.createTextNode(' ' + pair[1]));
+      box.appendChild(li);
+    });
+  }
+
   /* The fixed texts of the page: Romanian is what the markup holds, English comes from the list */
   function drawFixed() {
     Array.prototype.forEach.call(document.querySelectorAll('#app [data-t]'), function (node) {
-      var key = node.getAttribute('data-t');
-      if (!(key in fixedRo)) fixedRo[key] = node.textContent;
-      node.textContent = lang === 'ro' ? fixedRo[key] : TX.en.fixed[key];
+      var k = node.getAttribute('data-t');
+      if (!(k in fixedRo)) fixedRo[k] = node.textContent;
+      node.textContent = lang === 'ro' ? fixedRo[k] : TX.en.fixed[k];
     });
     Array.prototype.forEach.call(document.querySelectorAll('#app [data-t-label]'), function (node) {
-      var key = node.getAttribute('data-t-label');
-      if (!(key in fixedRo)) fixedRo[key] = node.getAttribute('aria-label');
-      node.setAttribute('aria-label', lang === 'ro' ? fixedRo[key] : TX.en.fixed[key]);
+      var k = node.getAttribute('data-t-label');
+      if (!(k in fixedRo)) fixedRo[k] = node.getAttribute('aria-label');
+      node.setAttribute('aria-label', lang === 'ro' ? fixedRo[k] : TX.en.fixed[k]);
     });
   }
 
   function draw() {
-    var button = $('skip');
+    var b = $('skip');
     drawChat();
     drawFigs();
+    drawToday();
+    drawTabs();
     drawWeek();
+    drawSheet();
+    drawTeam();
+    drawMoney();
     drawLists();
-    button.hidden = !mine;
-    button.textContent = T().skips[when];
+    drawPeople();
+    drawRules();
+    $('dash-title').textContent = T().kinds[kind].dash;
+    b.hidden = !mine;
+    b.textContent = T().skips[when];
     $('status').textContent = tx(status);
   }
 
+  function chatStatus(was, sent) {
+    if (mine) return ['nowAt', when, was != null && was < 3 && !sent];
+    return myWait() ? ['waitNow'] : ['pick'];
+  }
+
+  function start() {
+    fill();
+    mine = null; when = 0; fresh = 0; status = ['pick'];
+    view = 'week'; tab = 0; sel = null; moving = null; sheetNote = null; find = ''; showAll = false; moneyAt = null;
+    $('find').value = '';
+    document.querySelector('input[name="view"][value="week"]').checked = true;
+    hello();
+  }
+
   $('chat').addEventListener('click', function (event) {
-    var button = event.target.closest('.tap'), parts, next;
-    if (!button) return;
-    parts = button.getAttribute('data-act').split(':');
+    var b = event.target.closest('.tap'), parts, next;
+    if (!b) return;
+    parts = b.getAttribute('data-act').split(':');
     fresh = 0;
     acts[parts[0]](parts[1]);
-    status = mine ? ['nowAt', when] : ['pick'];
+    status = chatStatus();
     draw();
     next = document.querySelector('#chat .tap') || ($('skip').hidden ? $('chat') : $('skip'));
     next.focus();
@@ -601,24 +1381,130 @@
     var was = when, sent;
     fresh = 0;
     sent = skip();
-    status = mine ? ['nowAt', when, was < 3 && !sent] : ['pick'];
+    status = chatStatus(was, sent);
     draw();
     if ($('skip').hidden) $('chat').focus();
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll('.app-lang input'), function (radio) {
-    radio.addEventListener('change', function () {
-      lang = radio.value;
-      $('app').lang = lang;
-      drawFixed();
-      draw();
-    });
+  /* The calendar: a press opens the hour under it, or, while a booking is being moved, drops it there */
+  $('week').addEventListener('click', function (event) {
+    var b = event.target.closest('.slotb'), k, title;
+    if (!b) return;
+    k = b.getAttribute('data-key');
+    fresh = 0;
+    if (moving && open(k)) own.drop(k);
+    else if (moving && k === moving) own.stop();
+    else if (!moving) sel = k === sel ? null : k;
+    else return;
+    status = chatStatus();
+    draw();
+    title = $('sheet').querySelector('h4');
+    if (title) { title.tabIndex = -1; title.focus(); } else (document.querySelector('.slotb[data-key="' + k + '"]') || $('week')).focus();
   });
 
-  /* After a reload the browser may keep the other language ticked */
+  $('sheet').addEventListener('click', function (event) {
+    var b = event.target.closest('[data-own]'), act, k = sel, title;
+    if (!b) return;
+    act = b.getAttribute('data-own');
+    fresh = 0;
+    own[act](k);
+    status = chatStatus();
+    draw();
+    /* Moving starts in the calendar: the first free hour takes the focus, and the page scrolls to it */
+    if (act === 'move' && document.querySelector('#week .drop .slotb')) { document.querySelector('#week .drop .slotb').focus(); return; }
+    title = $('sheet').querySelector('h4');
+    if (title) { title.tabIndex = -1; title.focus(); } else (document.querySelector('.slotb[data-key="' + k + '"]') || $('week')).focus();
+  });
+
+  /* Escape closes the card of an hour, or gives up a move, and the focus goes back to that hour */
+  document.querySelector('.agenda').addEventListener('keydown', function (event) {
+    var k = moving || sel;
+    if (event.key !== 'Escape' || !k) return;
+    own.close();
+    draw();
+    (document.querySelector('.slotb[data-key="' + k + '"]') || $('week')).focus();
+  });
+
+  function addError(show) {
+    var input = $('add-who'), bad = !input.value.trim();
+    input.setAttribute('aria-invalid', bad && show ? 'true' : 'false');
+    $('add-err').textContent = bad && show ? T().addErr : '';
+    return bad;
+  }
+
+  $('sheet').addEventListener('submit', function (event) {
+    var name, title;
+    event.preventDefault();
+    if (addError(true)) { $('add-who').focus(); return; }
+    name = $('add-who').value.trim();
+    fresh = 0;
+    own.add(sel, name, Number($('add-svc').value));
+    draw();
+    title = $('sheet').querySelector('h4');
+    title.tabIndex = -1; title.focus();
+  });
+  $('sheet').addEventListener('focusout', function (event) { if (event.target.id === 'add-who') addError(true); });
+  $('sheet').addEventListener('input', function (event) { if (event.target.id === 'add-who' && event.target.value.trim()) addError(false); });
+
+  $('team').addEventListener('click', function (event) {
+    var b = event.target.closest('[data-staff]');
+    if (!b) return;
+    tab = Number(b.getAttribute('data-staff'));
+    view = 'week';
+    document.querySelector('input[name="view"][value="week"]').checked = true;
+    if (!moving) sel = null;
+    draw();
+    document.querySelector('input[name="staff"]:checked').focus();
+  });
+
+  $('app').addEventListener('change', function (event) {
+    var t = event.target, i;
+    if (t.name === 'lang') { lang = t.value; $('app').lang = lang; drawFixed(); draw(); return; }
+    if (t.name === 'kind') { kind = t.value; start(); draw(); return; }
+    if (t.name === 'view') { view = t.value; if (!moving) sel = null; draw(); return; }
+    if (t.name === 'staff') { tab = Number(t.value); if (!moving) sel = null; draw(); document.querySelector('input[name="staff"]:checked').focus(); return; }
+    if (t.hasAttribute('data-svc')) {
+      i = Number(t.getAttribute('data-svc'));
+      svcOff[i] = !t.checked;
+      fresh = 0;
+      note([t.checked ? 'oSvcOn' : 'oSvcOff', i]);
+      if (!mine && chat.length === 1) hello();
+      draw();
+      $('svc-' + i).focus();
+      return;
+    }
+    if (t.id === 'r-cancel') { rule.cancel = Number(t.value); draw(); return; }
+    if (t.id === 'r-pre') { rule.pre = Number(t.value); draw(); return; }
+    if (t.id === 'r-hold') { rule.hold = Number(t.value); draw(); return; }
+    if (t.id === 'a-back') drawPeople();
+  });
+
+  $('find').addEventListener('input', function () { find = $('find').value; drawPeople(); });
+  $('more').addEventListener('click', function () { showAll = !showAll; drawPeople(); });
+  $('money-as').addEventListener('click', function () { asTable = !asTable; moneyAt = null; drawMoney(); });
+
+  /* The bars answer the mouse and the keyboard: the line under them says the day in words */
+  function readBar(event) {
+    var li = event.target.closest('.daybars li'), data = byDay(), got = 0, due = 0, d;
+    if (!$('money-read')) return;
+    if (li && (event.type === 'mouseover' || event.type === 'focusin')) {
+      d = Number(li.getAttribute('data-day'));
+      moneyAt = d;
+      $('money-read').textContent = T().moneyDay(d, money(data.rows[d][0]), money(data.rows[d][1]));
+      return;
+    }
+    moneyAt = null;
+    data.rows.forEach(function (r) { got += r[0]; due += r[1]; });
+    $('money-read').textContent = T().moneyAll(money(got), money(due));
+  }
+  ['mouseover', 'mouseleave', 'focusin', 'focusout'].forEach(function (name) { $('money').addEventListener(name, readBar); });
+
+  /* After a reload the browser may keep other choices ticked */
   lang = document.querySelector('.app-lang input:checked').value;
+  kind = document.querySelector('input[name="kind"]:checked').value;
+  rule.cancel = Number($('r-cancel').value); rule.pre = Number($('r-pre').value); rule.hold = Number($('r-hold').value);
   $('app').lang = lang;
-  hello();
+  start();
   drawFixed();
   draw();
   $('app').hidden = false;
