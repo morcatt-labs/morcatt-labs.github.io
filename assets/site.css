@@ -475,6 +475,8 @@ h1 {
 .float-head { display: flex; justify-content: space-between; font-size: 1.1em; font-weight: 700; }
 .float-head span + span { font-weight: 500; color: var(--ui-ink-2); }
 .float-chart svg { display: block; width: 100%; height: 6.4em; margin-top: .8em; overflow: visible; }
+/* A notice inside the picture, not a control: it is a white card like the other floating pieces,
+   so nothing in the picture wears the fill of the green button next to it. */
 .float-note {
   left: -10%;
   top: 8%;
@@ -482,12 +484,9 @@ h1 {
   align-items: center;
   gap: .7em;
   padding: .85em 1.3em .85em .9em;
-  background: var(--accent);
-  color: var(--on-accent);
   font-size: 1.25em;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: -1.5em 2em 3.2em rgb(0 0 0 / .5), 0 0 0 1px rgb(255 255 255 / .3) inset;
   transform: translateZ(7.5em);
 }
 .float-note svg { width: 1.9em; height: 1.9em; }
@@ -1247,7 +1246,7 @@ a.entry:hover { background: var(--surface); }
   /* Room under the row of languages, so a long first line of the headline does not run into it */
   .langs { top: 0; }
   .hero { padding: 56px 0 136px; }
-  .hero .wrap { grid-template-columns: 1fr; gap: 8px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 32px; }
   .scene { min-height: 340px; }
   .obj { width: min(100%, 318px); font-size: 6.7px; }
   .float-note { left: 3%; top: -6%; font-size: 1.65em; }
@@ -1258,6 +1257,9 @@ a.entry:hover { background: var(--surface); }
   .wrap { padding: 0 24px; }
   .hero h1 { font-size: clamp(1.875rem, calc((100vw - 48px) / 9.5), 2.5rem); }
   .mailbar { min-height: 56px; padding: 0 20px; border-radius: 20px; font-size: 1.125rem; }
+  /* On a phone the first screen is taller than the window, so the room kept for the dial is not needed.
+     A very tall window still fits the whole first screen, and there the room comes back (see below). */
+  .hero { padding-bottom: 24px; }
   .showcase {
     padding: 72px 0 96px;
     background: radial-gradient(80% 130px at 50% 130px, var(--glow-work), transparent) no-repeat;
@@ -1313,6 +1315,10 @@ a.entry:hover { background: var(--surface); }
 @media (max-width: 560px) {
   .top nav a { padding: 0 8px; font-size: .9375rem; }
   .top nav a::after { left: 8px; right: 8px; }
+}
+
+@media (max-width: 760px) and (min-height: 860px) {
+  .hero { padding-bottom: 136px; }
 }
 
 @media (max-width: 359px) {
