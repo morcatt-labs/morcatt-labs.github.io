@@ -12,12 +12,12 @@
     {"id": "ro", "name": "Română", "locale": "ro_RO"},
     {"id": "ru", "name": "Русский", "locale": "ru_RU"}
   ],
-  "same": ["Morcatt", "Morcatt Labs", "contact@morcatt.com", "labs.morcatt.com", "ProKinetic", "CattSEO", "Cattdeck", "Cattport", "Perestroika", "MedScopeX", "Smart TV"],
+  "same": ["Morcatt", "Morcatt Labs", "contact@morcatt.com", "ProKinetic", "CattSEO", "Cattdeck", "Cattport", "Perestroika", "MedScopeX", "Smart TV"],
   "text": {
     "Language": {"ro": "Limbă", "ru": "Язык"},
     "Skip to content": {"ro": "Sari la conținut", "ru": "Перейти к содержимому"},
     "Main": {"ro": "Meniu principal", "ru": "Главное меню"},
-    "Morcatt Labs is the part of Morcatt where I make my own apps. It has its own site:": {"ro": "Morcatt Labs e partea din Morcatt unde fac aplicațiile mele. Are un site separat:", "ru": "Свои приложения я делаю в Morcatt Labs, это часть Morcatt. У неё отдельный сайт:"},
+    "Apps by": {"ro": "Aplicații de la", "ru": "Приложения"},
     "Home": {"ro": "Acasă", "ru": "Главная"},
     "Morcatt, home": {"ro": "Morcatt, acasă", "ru": "Morcatt, главная"},
     "Work": {"ro": "Lucrări", "ru": "Работы"},
