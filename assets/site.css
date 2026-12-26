@@ -1411,16 +1411,20 @@ a.entry:hover { background: var(--surface); }
   color: var(--text-2);
   font-size: .9375rem;
 }
-.foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 10px; text-align: center; }
+.foot p { margin: 0; }
 .foot a {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 44px;
+  color: var(--text);
   text-decoration: underline;
   text-decoration-color: rgb(238 240 243 / .35);
   text-underline-offset: 4px;
 }
-.foot a:hover { color: var(--text); }
+.foot a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.foot svg { flex: none; width: .85em; height: .85em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Binary trail behind the mouse. Added by the script, so it only exists with a mouse and with motion allowed. */
 
@@ -1680,7 +1684,6 @@ a.entry:hover { background: var(--surface); }
 .sec-more a:hover,
 .facts a:hover { color: var(--accent); }
 .mail:active,
-:is(.all-work, .sec-more, .facts, .work-ask) a:active { color: var(--accent-press); }
-.back:active,
-.foot a:active { color: var(--accent); }
+:is(.all-work, .sec-more, .facts, .work-ask, .foot) a:active { color: var(--accent-press); }
+.back:active { color: var(--accent); }
 a.entry:active { background: var(--surface-hi); }
