@@ -288,7 +288,7 @@
     "A Synology NAS in your pocket": {"ro": "Un NAS Synology în buzunar", "ru": "Synology NAS у вас в кармане"},
     "Android and iPhone app": {"ro": "Aplicație de Android și iPhone", "ru": "Приложение для Android и iPhone"},
     "A Synology NAS manager for the phone: files, Docker, packages, settings, alerts and a security check, in four languages. Free on Google Play; iPhone comes next.": {"ro": "Un manager de NAS Synology pentru telefon: fișiere, Docker, pachete, setări, alerte și o verificare de securitate, în patru limbi. Gratuit în Google Play; urmează varianta de iPhone.", "ru": "Менеджер Synology NAS для телефона: файлы, Docker, пакеты, настройки, оповещения и проверка безопасности, на четырёх языках. Бесплатно в Google Play; версия для iPhone будет следующей."},
-    "The Cattdeck home screen on a phone: the health of the NAS, processor, memory and a security check.": {"ro": "Ecranul principal Cattdeck pe telefon: starea NAS-ului, procesorul, memoria și o verificare de securitate.", "ru": "Главный экран Cattdeck на телефоне: состояние NAS, процессор, память и проверка безопасности."},
+    "The Cattdeck home screen on a phone: the health of the NAS, processor, memory, temperature and storage.": {"ro": "Ecranul principal Cattdeck pe telefon: starea NAS-ului, procesorul, memoria, temperatura și spațiul de stocare.", "ru": "Главный экран Cattdeck на телефоне: состояние NAS, процессор, память, температура и хранилище."},
     "The Cattdeck Docker screen on a phone: a list of containers with their load.": {"ro": "Ecranul Docker din Cattdeck pe telefon: o listă de containere cu încărcarea lor.", "ru": "Экран Docker в Cattdeck на телефоне: список контейнеров с их нагрузкой."},
     "Go to the Cattdeck page": {"ro": "Mergi la pagina Cattdeck", "ru": "Перейти на страницу Cattdeck"},
 
@@ -527,7 +527,7 @@
       "year": 2026,
       "featured": 2,
       "summary": "A Synology NAS manager for the phone: files, Docker, packages, settings, alerts and a security check, in four languages. Free on Google Play; iPhone comes next.",
-      "pic": {"type": "phones", "shots": [{"base": "/img/cattdeck-home", "widths": [260, 500], "formats": ["webp"], "width": 500, "height": 1021, "alt": "The Cattdeck home screen on a phone: the health of the NAS, processor, memory and a security check."}, {"base": "/img/cattdeck-docker", "widths": [260, 500], "formats": ["webp"], "width": 500, "height": 1021, "alt": "The Cattdeck Docker screen on a phone: a list of containers with their load."}]},
+      "pic": {"type": "phones", "shots": [{"base": "/img/cattdeck-home", "widths": [260, 500], "formats": ["webp"], "width": 500, "height": 1093, "alt": "The Cattdeck home screen on a phone: the health of the NAS, processor, memory, temperature and storage."}, {"base": "/img/cattdeck-docker", "widths": [260, 500], "formats": ["webp"], "width": 500, "height": 1093, "alt": "The Cattdeck Docker screen on a phone: a list of containers with their load."}]},
       "href": "https://labs.morcatt.com/cattdeck/",
       "stores": [{"name": "Google Play", "href": "https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck"}],
       "go": "Go to the Cattdeck page"
