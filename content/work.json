@@ -127,8 +127,6 @@
     "Copied": {"ro": "Copiat", "ru": "Скопировано"},
     "Address copied.": {"ro": "Adresa a fost copiată.", "ru": "Адрес скопирован."},
     "A few lines are enough: what's wrong now, what you'd like instead, and a deadline or budget if you have one. I answer quickly.": {"ro": "Câteva rânduri sunt de ajuns: ce nu merge acum, ce ți-ai dori în loc și un termen sau un buget, dacă există. Răspund repede.", "ru": "Достаточно нескольких строк: что не так сейчас, что вы хотели бы вместо этого, и срок или бюджет, если они есть. Отвечаю быстро."},
-    "Cattdeck privacy": {"ro": "Cattdeck: confidențialitate", "ru": "Cattdeck: конфиденциальность"},
-    "Cattdeck support": {"ro": "Cattdeck: asistență", "ru": "Cattdeck: поддержка"},
 
     "Work: web apps, websites and tools | Morcatt": {"ro": "Lucrări: aplicații web, site-uri și unelte | Morcatt", "ru": "Работы: веб-приложения, сайты и инструменты | Morcatt"},
     "Web apps, websites, phone apps and bots. Some of it is work for clients, most of it shown without their names.": {"ro": "Aplicații web, site-uri, aplicații de telefon și boți. O parte sunt lucrări pentru clienți, cele mai multe arătate fără numele lor.", "ru": "Веб-приложения, сайты, мобильные приложения и боты. Часть сделана для клиентов, и большинство таких работ показано без их названий."},
