@@ -205,6 +205,10 @@ def load():
                         if not shot.get(key):
                             fail(f"{where}: every phone shot needs {key}")
                     check_set(shot, f"{where}: phone shot")
+                    for lang in shot.get("own", []):
+                        if lang not in known or lang == DEFAULT:
+                            fail(f"{where}: a phone shot has its own files for {lang!r}, which is not another language of the site")
+                        check_set({**shot, "base": f'{shot["base"]}-{lang}'}, f"{where}: phone shot in {lang!r}")
                     if "webp" not in shot["formats"]:
                         fail(f"{where}: a phone shot needs a webp file")
             if pic["type"] == "drawn" and pic.get("screen") not in SCREENS:
@@ -284,6 +288,13 @@ def check_set(group, where):
                 fail(f"{where}: {name} not found")
 
 
+def spoken(group):
+    """A screen with words on it can have its own files in some languages: <base>-<language>-<width>.<format>."""
+    if LANG in group.get("own", []):
+        return {**group, "base": f'{group["base"]}-{LANG}'}
+    return group
+
+
 def srcset(group, fmt):
     return ", ".join(f'{group["base"]}-{width}.{fmt} {width}w' for width in group["widths"])
 
@@ -327,7 +338,7 @@ def picture(item, extra="", style="", lead=False):
         return f'<div class="card-pic{mid}{fade}{extra}"{style}>{img}</div>'
     if kind == "phones":
         shots = []
-        for shot in pic["shots"]:
+        for shot in map(spoken, pic["shots"]):
             inner = "".join(
                 f'<source type="{PIC_FORMATS[fmt]}" srcset="{e(srcset(shot, fmt))}" sizes="(max-width: 760px) 130px, 200px">'
                 for fmt in shot["formats"] if fmt != "webp"
@@ -557,7 +568,7 @@ def piece_picture(item):
             f'<picture><img src="{e(shot["base"])}-{max(shot["widths"])}.webp" srcset="{e(srcset(shot, "webp"))}" '
             f'sizes="(max-width: 760px) 130px, 200px" alt="{e(t(shot["alt"]))}" width="{shot["width"]}" '
             f'height="{shot["height"]}" loading="lazy" decoding="async"></picture>'
-            for shot in pic["shots"]
+            for shot in map(spoken, pic["shots"])
         )
         return f'<div class="piece-pic phones">{shots}</div>'
     if kind == "plate":
