@@ -28,7 +28,7 @@ def fetch(url, path, max_age=None):
         if max_age is None or time.time() - os.path.getmtime(path) < max_age:
             return open(path, encoding="utf-8").read()
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    subprocess.run(["curl", "-s", "-L", "-f", "-m", "60", "-A", "Mozilla/5.0 (Morcatt Labs pack builder)", "-o", path, url], check=True)
+    subprocess.run(["curl", "-sS", "-L", "-f", "-m", "60", "--retry", "3", "--retry-delay", "15", "--retry-all-errors", "-A", "Mozilla/5.0 (Morcatt Labs pack builder)", "-o", path, url], check=True)
     time.sleep(1)  # politicos cu serverul Synology
     return open(path, encoding="utf-8").read()
 

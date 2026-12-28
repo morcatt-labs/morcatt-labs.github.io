@@ -56,12 +56,18 @@ def main():
         # Mai bine o zi fără actualizare decât o breșă citită greșit: pachetul vechi rămâne pe site.
         print("Avertismente pe care nu le-am putut citi:", *problems, sep="\n  ", file=sys.stderr)
         sys.exit(2)
-    exploited.annotate(adv, args.cache)
-    now = int(time.time())
 
     def previous(name):
         path = os.path.join(args.out, name)
         return open(path, "rb").read() if os.path.exists(path) else None
+
+    old_adv = previous("advisories.json")
+    try:
+        yesterday = json.loads(old_adv)["advisories"] if old_adv else []
+    except (ValueError, KeyError):
+        yesterday = []
+    exploited.annotate(adv, args.cache, yesterday)
+    now = int(time.time())
 
     # Listele de adrese și țările: dacă o sursă nu răspunde azi, rămâne fișierul de ieri.
     extra, notes = {}, []
@@ -77,7 +83,6 @@ def main():
             extra[name] = old
 
     # Aceleași date ca în pachetul publicat: nu facem altul. Telefonul nu are ce lua nou, iar istoricul site-ului rămâne curat.
-    old_adv = previous("advisories.json")
     same_adv = False
     if old_adv is not None:
         try:
